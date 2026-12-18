@@ -1,0 +1,633 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="category">
+    <category>
+      <text>$course$/top/Prevención de riesgos en almacén para operarios nuevos/Lección 1. Riesgos habituales en el almacén</text>
+    </category>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>L1 P1. Vas con una carretilla cargada por un pasillo y de pronto ve</text>
+    </name>
+    <questiontext format="html">
+      <text>Vas con una carretilla cargada por un pasillo y de pronto ves que un palé de cajas asoma por el lateral del pasillo. ¿Qué es lo más adecuado?</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>La lección insiste en mirar por dónde vas y por dónde viene el resto antes de moverte, y en avisar de la situación en lugar de dejarla como está. La trampa más tentadora es intentar resolverlo tú con la carretilla, lo que puede tirar cajas o provocar un golpe; avisar no implica esperar al final del turno.</text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="html">
+      <text>Acelerar un poco para pasar antes de que el palé te alcance</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>Frenar, mirar por dónde viene el resto y avisar del palé mal colocado</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Empujar el palé con la carretilla para apartarlo del camino</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Seguir despacio y ya comunicarlo cuando termines el turno</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>L1 P2. Estás en el muelle y tienes que cruzar cerca del borde de la</text>
+    </name>
+    <questiontext format="html">
+      <text>Estás en el muelle y tienes que cruzar cerca del borde de la rampa, donde hay un camión maniobrando. ¿Qué debes hacer antes de moverte?</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>En el muelle la lección destaca el borde de la rampa, el hueco entre camión y plataforma y los vehículos que maniobran, y pide mirar antes de moverte tanto por dónde vas como por dónde viene el resto. La trampa es creer que basta con confiar en que te han visto o aprovechar un hueco, cuando el riesgo está precisamente en la maniobra.</text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="html">
+      <text>Cruzar rápido aprovechando un hueco en la maniobra del camión</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Confiar en que el conductor del camión te ha visto</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>Mirar por dónde vas y si hay vehículos maniobrando</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Cruzar por el hueco entre el camión y la plataforma para ahorrar tiempo</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>L1 P3. Hay una zona en la que podrías quedar atrapado entre el palé</text>
+    </name>
+    <questiontext format="html">
+      <text>Hay una zona en la que podrías quedar atrapado entre el palé y la pared. ¿Qué señal te ayuda a detectar un obstáculo o borde peligroso?</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>La lección indica que las franjas amarillas y negras marcan obstáculos o bordes peligrosos. Los carteles azules dan obligaciones y los rojos prohíben algo, así que no sirven para señalar un borde; y la falta de marcas no garantiza que el paso esté libre.</text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="html">
+      <text>Un cartel azul con una flecha de dirección</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Un cartel rojo sin texto colocado en la estantería</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>La ausencia de marcas en el suelo, que indica que el paso está libre</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>Las franjas amarillas y negras</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>L1 P4. Al revisar el almacén encuentras una señal que no se entiend</text>
+    </name>
+    <questiontext format="html">
+      <text>Al revisar el almacén encuentras una señal que no se entiende bien porque está medio tapada por un palé. ¿Qué debes hacer?</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>La lección dice que si una señal no está clara no se debe ignorar, sino avisar, y que lo que tú puedes hacer es avisar y no dejar que quede como está. La trampa es asumir que otro ya lo habrá comunicado o que la zona parece segura, cuando el riesgo sigue ahí.</text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text>Avisar a tu responsable para que la revise</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Ignorarla si la zona parece tranquila, porque seguro que no es importante</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Retirar tú el palé y leer la señal sin decir nada</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Esperar a que alguien más se dé cuenta por si ya la conoce</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>L1 P5. Quieres practicar la mirada de riesgo con una foto del almac</text>
+    </name>
+    <questiontext format="html">
+      <text>Quieres practicar la mirada de riesgo con una foto del almacén. ¿Qué rutina propone el texto?</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>El texto propone tres preguntas concretas para revisar una imagen: qué hay en el suelo, qué está al alcance de un vehículo y qué señal falta o está tapada. La trampa es pensar que hay que memorizar normas o fijarse solo en un tipo de elemento, cuando la rutina es observar la situación completa.</text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text>Mirar el suelo, el alcance de los vehículos y las señales</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Memorizar todas las normas de la empresa antes de mirar la foto</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Contar cuántas personas aparecen en la imagen y dónde están</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Fijarte solo en las estanterías más altas, donde suelen caerse las cargas</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+  </question>
+  <question type="category">
+    <category>
+      <text>$course$/top/Prevención de riesgos en almacén para operarios nuevos/Lección 2. Orden, almacenaje y zonas de paso</text>
+    </category>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>L2 P1. Estás terminando una tarea y una caja de cartón ha quedado e</text>
+    </name>
+    <questiontext format="html">
+      <text>Estás terminando una tarea y una caja de cartón ha quedado en mitad del pasillo. Tu responsable te ha dicho que hay mucho trabajo. ¿Qué es lo que mejor encaja con lo que indica la lección?</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>La lección insiste en que el orden forma parte del trabajo y que al terminar cada tarea la zona debe quedar como la encontraste o mejor. La trampa tentadora es el 'después', que muchas veces no llega; empujar la caja a otro punto de la zona de paso tampoco soluciona el obstáculo.</text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="html">
+      <text>Dejarla ahí y recogerla en cuanto tengas un hueco, porque ya la tienes localizada</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Apartarla a un lado del pasillo y dejarla para que la recoja el siguiente turno</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Empujarla hasta el final del pasillo para que no moleste, y avisar después a quien corresponda</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>Llevarla a su sitio antes de dar la tarea por terminada</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>L2 P2. Acabas de montar una pila de cajas en un palé. Al comprobarl</text>
+    </name>
+    <questiontext format="html">
+      <text>Acabas de montar una pila de cajas en un palé. Al comprobarla, notas que la última capa sobresale ligeramente hacia el pasillo y que la pila se mueve cuando la empujas con la mano. ¿Qué debes hacer?</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>La lección indica que la pila no debe tener voladizos ni invadir la circulación, y que si se mueve al empujarla no está estable: hay que avisar y corregir según el procedimiento y la altura máxima de tu empresa. La trampa es improvisar una solución (calzar o quitar una caja) sin avisar, cuando lo que se pide es parar y corregir de forma controlada.</text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text>Avisar y corregir la colocación según el procedimiento</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Dejarla así, porque si está bien apoyada en la base no pasa nada</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Colocar un calzo en el lado que sobresale y seguir con el resto de la carga</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Reducir un poco la altura de la pila retirando la caja superior y continuar sin avisar</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>L2 P3. Mientras caminas por un pasillo ves un charco de aceite junt</text>
+    </name>
+    <questiontext format="html">
+      <text>Mientras caminas por un pasillo ves un charco de aceite junto a un palé. Tienes un trapo a mano y parece un derrame pequeño. ¿Cuál es la actuación correcta según la lección?</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>La lección pide no intentar limpiar un derrame sin saber qué es ni con qué material: hay que señalizar, apartar a las personas y avisar. La trampa es subestimar un derrame pequeño de aceite, que puede resbalar igualmente; cubrirlo o esquivarlo sin avisar deja el riesgo activo.</text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="html">
+      <text>Limpiarlo con el trapo, porque los derrames pequeños se recogen en un momento</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>Señalizar la zona, apartar a la gente y avisar a tu responsable</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Pisar con cuidado alrededor del charco para que nadie resbale mientras terminas tu tarea</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Cubrirlo con una caja vacía para que no se vea y avisar al final del turno</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>L2 P4. Llevas un transpalé y necesitas dejarlo un momento porque la</text>
+    </name>
+    <questiontext format="html">
+      <text>Llevas un transpalé y necesitas dejarlo un momento porque la zona marcada del suelo para depósitos temporales está llena. ¿Qué debes hacer?</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>La lección señala que las zonas de paso sirven para circular y que, si una zona marcada está llena, no debe usarse como almacén provisional: hay que buscar el sitio indicado o pedir ayuda. La trampa es pensar que un momento en un cruce o en un hueco contiguo no molesta, cuando la lección dice que se convierte en obstáculo para quien llega detrás.</text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="html">
+      <text>Dejarlo en el cruce más cercano, que solo será un momento</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Usar el hueco libre al lado de la zona marcada, porque no supone un problema para nadie</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>Buscar el sitio que marque el procedimiento o preguntar</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Dejarlo en la zona marcada encima de lo que haya, ya que la señalización no impide apilar</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>L2 P5. Estás a punto de terminar tu puesto y tu turno. ¿Qué comprob</text>
+    </name>
+    <questiontext format="html">
+      <text>Estás a punto de terminar tu puesto y tu turno. ¿Qué comprobación indica la lección antes de salir?</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>La lección indica que, antes de salir de tu puesto, hay que mirar hacia atrás y comprobar que la zona queda libre, como parte del criterio de dejar el lugar como lo encontraste o mejor. Las otras opciones son tareas administrativas o de cierre habituales, pero no son la comprobación que plantea la lección sobre el espacio de trabajo.</text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text>Mirar hacia atrás y comprobar que tu zona queda libre de obstáculos</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Revisar que el ordenador o la carretilla han quedado apagados y cargando</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Confirmar con tu compañero que la última carga ha salido del almacén</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Anotar en el parte cualquier incidencia que hayas visto durante la jornada</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+  </question>
+  <question type="category">
+    <category>
+      <text>$course$/top/Prevención de riesgos en almacén para operarios nuevos/Lección 3. Equipo de protección y actuación ante emergencias</text>
+    </category>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>L3 P1. Llegas a tu puesto y notas que la suela de tu calzado tiene </text>
+    </name>
+    <questiontext format="html">
+      <text>Llegas a tu puesto y notas que la suela de tu calzado tiene una grieta y que los guantes tienen un pequeño agujero. ¿Qué debes hacer antes de empezar a trabajar?</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>La lección indica que si el calzado tiene un corte, grieta o ha perdido agarre no debes entrar a trabajar con él, y que los guantes con agujeros se cambian. La trampa más tentadora es seguir trabajando con cuidado, como si el riesgo se pudiera controlar a mano, o dejarlo para otro turno, cuando el texto pide actuar antes de empezar.</text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text>No entrar a trabajar con el calzado dañado, cambiar los guantes y pedir material nuevo a tu responsable</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Empezar a trabajar con cuidado y cambiar el calzado al final del turno si sigue igual</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Usar los guantes solo para las tareas ligeras y cubrir la grieta del calzado con cinta</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Avisar al compañero del turno siguiente para que revise el material cuando llegue</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>L3 P2. Al revisar tu chaleco de cara al turno, ves que está tan suc</text>
+    </name>
+    <questiontext format="html">
+      <text>Al revisar tu chaleco de cara al turno, ves que está tan sucio que apenas se distinguen las bandas reflectantes. ¿Qué es lo correcto?</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>La lección dice que el chaleco debe estar limpio y las bandas visibles, y que si no lo está es un fallo de equipo que hay que avisar y pedir otro a tu responsable. La trampa es intentar apañarlo tú o usarlo porque 'algo se ve', cuando lo que hace falta es que los conductores de carretilla te distingan.</text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="html">
+      <text>Limpiarlo con un trapo y seguir trabajando si las bandas se ven un poco</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Usarlo igual, porque lo importante es que lo lleves puesto durante la jornada</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Esperar a que alguien del turno de tarde te diga si puede servir</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>Pedir otro a tu responsable y avisar del fallo de equipo</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>L3 P3. Acabas de incorporarte a una nueva zona del almacén. ¿Cuál e</text>
+    </name>
+    <questiontext format="html">
+      <text>Acabas de incorporarte a una nueva zona del almacén. ¿Cuál es la forma correcta de conocer las salidas de emergencia y los extintores?</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>La lección pide que te enseñe el responsable la ruta desde tu puesto a la salida más cercana, fijándote en que el camino esté libre, y que sepas dónde están los tres elementos de tu zona sin basta con verlos una vez. La trampa es quedarse con un plano o con lo que te cuente un compañero, sin comprobar la ruta real.</text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="html">
+      <text>Fijarte en el plano colgado junto a la puerta de entrada y memorizar los símbolos</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>Pedir a tu responsable que recorra contigo la ruta de salida</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Preguntar a un compañero con experiencia cuál es la salida y dónde están los extintores</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Recorrer la zona una vez durante el primer día y confiar en recordarlo si surge algo</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>L3 P4. Durante tu turno ves un derrame de aceite junto a una carret</text>
+    </name>
+    <questiontext format="html">
+      <text>Durante tu turno ves un derrame de aceite junto a una carretilla. ¿Qué debes hacer?</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>La lección indica que no debes limpiar el derrame con la mano ni cruzar el charco, sino avisar, señalizar si el procedimiento lo indica y esperar instrucciones. La trampa más tentadora es intentar solucionarlo tú porque parece sencillo, o mover la carretilla por tu cuenta, cuando no te han formado para ello.</text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="html">
+      <text>Limpiarlo rápidamente con un trapo para que nadie resbale</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Cruzar el charco con cuidado para colocarte en el lado de la carretilla y vigilar la zona</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>Avisar según el procedimiento de la empresa, señalizar si está previsto y esperar instrucciones</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Apartar la carretilla de la zona del derrame antes de avisar para evitar que alguien se acerque</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>L3 P5. Se produce un incidente en tu zona y un compañero parece her</text>
+    </name>
+    <questiontext format="html">
+      <text>Se produce un incidente en tu zona y un compañero parece herido. ¿Qué orden de actuación es el correcto?</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text>La lección establece que lo primero es estar a salvo, después avisar siguiendo el procedimiento de la empresa, y al avisar decir qué ha pasado, dónde y si hay heridos. La trampa es lanzarse a ayudar sin asegurarse de que el entorno es seguro, o dar el aviso por un canal que no es el de la empresa.</text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text>Ponerte a salvo, avisar por el procedimiento y decir si hay heridos</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Acercarte de inmediato a ayudar al compañero herido y avisar después si no hay respuesta</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Avisar primero a tu responsable de turno por teléfono personal y esperar a que decida qué hacer</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Intentar arreglar la situación tú mismo antes de avisar para no alarmar a los demás</text>
+      <feedback format="html">
+        <text />
+      </feedback>
+    </answer>
+  </question>
+</quiz>

@@ -55,7 +55,9 @@ def lineas(texto: str) -> list[str]:
 
 def errores_validacion(e: ValidationError) -> str:
     return "\n".join(
-        f"- {'.'.join(str(p) for p in err['loc']) or 'general'}: {err['msg']}"
+        # Pydantic antepone "Value error, " a los mensajes de los validadores propios
+        f"- {'.'.join(str(p) for p in err['loc']) or 'general'}: "
+        f"{err['msg'].removeprefix('Value error, ')}"
         for err in e.errors()
     )
 

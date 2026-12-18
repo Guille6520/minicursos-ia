@@ -1,0 +1,252 @@
+{
+  "generado": "2026-12-18T22:30:41+00:00",
+  "cambio_usd_por_eur": 1.0704,
+  "fuente_cambio": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml (2026-12-18)",
+  "total": {
+    "llamadas": 48,
+    "errores": 1,
+    "tokens_entrada": 16606,
+    "tokens_salida": 13957,
+    "caracteres": 13386,
+    "neuronas": 230.4,
+    "segundos": 311.993,
+    "coste_usd": 0.011173,
+    "coste_eur": 0.010439
+  },
+  "por_operacion": {
+    "imagen": {
+      "llamadas": 4,
+      "errores": 0,
+      "tokens_entrada": 0,
+      "tokens_salida": 0,
+      "caracteres": 0,
+      "neuronas": 230.4,
+      "segundos": 15.733,
+      "coste_usd": 0.002534,
+      "coste_eur": 0.002368
+    },
+    "texto": {
+      "llamadas": 8,
+      "errores": 1,
+      "tokens_entrada": 16606,
+      "tokens_salida": 13957,
+      "caracteres": 0,
+      "neuronas": 0,
+      "segundos": 72.523,
+      "coste_usd": 0.008639,
+      "coste_eur": 0.008071
+    },
+    "video": {
+      "llamadas": 6,
+      "errores": 0,
+      "tokens_entrada": 0,
+      "tokens_salida": 0,
+      "caracteres": 0,
+      "neuronas": 0,
+      "segundos": 65.634,
+      "coste_usd": 0.0,
+      "coste_eur": 0.0
+    },
+    "voz": {
+      "llamadas": 30,
+      "errores": 0,
+      "tokens_entrada": 0,
+      "tokens_salida": 0,
+      "caracteres": 13386,
+      "neuronas": 0,
+      "segundos": 158.103,
+      "coste_usd": 0.0,
+      "coste_eur": 0.0
+    }
+  },
+  "por_pieza": {
+    "leccion_1.imagen": {
+      "llamadas": 1,
+      "errores": 0,
+      "tokens_entrada": 0,
+      "tokens_salida": 0,
+      "caracteres": 0,
+      "neuronas": 57.6,
+      "segundos": 2.36,
+      "coste_usd": 0.000634,
+      "coste_eur": 0.000592
+    },
+    "leccion_1.test": {
+      "llamadas": 1,
+      "errores": 0,
+      "tokens_entrada": 2178,
+      "tokens_salida": 1549,
+      "caracteres": 0,
+      "neuronas": 0,
+      "segundos": 8.85,
+      "coste_usd": 0.000992,
+      "coste_eur": 0.000927
+    },
+    "leccion_1.texto": {
+      "llamadas": 1,
+      "errores": 0,
+      "tokens_entrada": 1705,
+      "tokens_salida": 1434,
+      "caracteres": 0,
+      "neuronas": 0,
+      "segundos": 8.244,
+      "coste_usd": 0.000888,
+      "coste_eur": 0.000829
+    },
+    "leccion_1.video": {
+      "llamadas": 2,
+      "errores": 0,
+      "tokens_entrada": 0,
+      "tokens_salida": 0,
+      "caracteres": 0,
+      "neuronas": 0,
+      "segundos": 18.522,
+      "coste_usd": 0.0,
+      "coste_eur": 0.0
+    },
+    "leccion_1.voz": {
+      "llamadas": 10,
+      "errores": 0,
+      "tokens_entrada": 0,
+      "tokens_salida": 0,
+      "caracteres": 3850,
+      "neuronas": 0,
+      "segundos": 55.906,
+      "coste_usd": 0.0,
+      "coste_eur": 0.0
+    },
+    "leccion_2.imagen": {
+      "llamadas": 1,
+      "errores": 0,
+      "tokens_entrada": 0,
+      "tokens_salida": 0,
+      "caracteres": 0,
+      "neuronas": 57.6,
+      "segundos": 2.632,
+      "coste_usd": 0.000634,
+      "coste_eur": 0.000592
+    },
+    "leccion_2.test": {
+      "llamadas": 1,
+      "errores": 0,
+      "tokens_entrada": 2351,
+      "tokens_salida": 1803,
+      "caracteres": 0,
+      "neuronas": 0,
+      "segundos": 9.113,
+      "coste_usd": 0.001137,
+      "coste_eur": 0.001062
+    },
+    "leccion_2.texto": {
+      "llamadas": 2,
+      "errores": 1,
+      "tokens_entrada": 4720,
+      "tokens_salida": 4373,
+      "caracteres": 0,
+      "neuronas": 0,
+      "segundos": 19.041,
+      "coste_usd": 0.002659,
+      "coste_eur": 0.002484
+    },
+    "leccion_2.video": {
+      "llamadas": 2,
+      "errores": 0,
+      "tokens_entrada": 0,
+      "tokens_salida": 0,
+      "caracteres": 0,
+      "neuronas": 0,
+      "segundos": 23.737,
+      "coste_usd": 0.0,
+      "coste_eur": 0.0
+    },
+    "leccion_2.voz": {
+      "llamadas": 10,
+      "errores": 0,
+      "tokens_entrada": 0,
+      "tokens_salida": 0,
+      "caracteres": 4876,
+      "neuronas": 0,
+      "segundos": 43.883,
+      "coste_usd": 0.0,
+      "coste_eur": 0.0
+    },
+    "leccion_3.imagen": {
+      "llamadas": 1,
+      "errores": 0,
+      "tokens_entrada": 0,
+      "tokens_salida": 0,
+      "caracteres": 0,
+      "neuronas": 57.6,
+      "segundos": 7.079,
+      "coste_usd": 0.000634,
+      "coste_eur": 0.000592
+    },
+    "leccion_3.test": {
+      "llamadas": 1,
+      "errores": 0,
+      "tokens_entrada": 2338,
+      "tokens_salida": 1741,
+      "caracteres": 0,
+      "neuronas": 0,
+      "segundos": 9.062,
+      "coste_usd": 0.001104,
+      "coste_eur": 0.001032
+    },
+    "leccion_3.texto": {
+      "llamadas": 1,
+      "errores": 0,
+      "tokens_entrada": 1837,
+      "tokens_salida": 2279,
+      "caracteres": 0,
+      "neuronas": 0,
+      "segundos": 12.788,
+      "coste_usd": 0.001323,
+      "coste_eur": 0.001236
+    },
+    "leccion_3.video": {
+      "llamadas": 2,
+      "errores": 0,
+      "tokens_entrada": 0,
+      "tokens_salida": 0,
+      "caracteres": 0,
+      "neuronas": 0,
+      "segundos": 23.375,
+      "coste_usd": 0.0,
+      "coste_eur": 0.0
+    },
+    "leccion_3.voz": {
+      "llamadas": 10,
+      "errores": 0,
+      "tokens_entrada": 0,
+      "tokens_salida": 0,
+      "caracteres": 4660,
+      "neuronas": 0,
+      "segundos": 58.314,
+      "coste_usd": 0.0,
+      "coste_eur": 0.0
+    },
+    "portada.imagen": {
+      "llamadas": 1,
+      "errores": 0,
+      "tokens_entrada": 0,
+      "tokens_salida": 0,
+      "caracteres": 0,
+      "neuronas": 57.6,
+      "segundos": 3.662,
+      "coste_usd": 0.000634,
+      "coste_eur": 0.000592
+    },
+    "temario": {
+      "llamadas": 1,
+      "errores": 0,
+      "tokens_entrada": 1477,
+      "tokens_salida": 778,
+      "caracteres": 0,
+      "neuronas": 0,
+      "segundos": 5.425,
+      "coste_usd": 0.000537,
+      "coste_eur": 0.000501
+    }
+  },
+  "nota_cloudflare": "Coste a precio de lista. Se gastaron 230 neuronas; las primeras 10000 de cada día son gratis, así que el coste real puede ser menor."
+}

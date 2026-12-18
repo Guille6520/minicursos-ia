@@ -1,0 +1,27 @@
+:root { --tinta: #1c2026; --suave: #5b6270; --acento: #c98f00; --fondo: #f5f2ec; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; color: var(--tinta);
+       background: var(--fondo); line-height: 1.6; }
+main { max-width: 820px; margin: 0 auto; padding: 32px 20px 64px; background: #fff;
+       min-height: 100vh; }
+h1 { line-height: 1.2; margin-top: 0; }
+h2 { margin-top: 40px; border-bottom: 3px solid var(--acento); padding-bottom: 4px; }
+.etiqueta { color: var(--acento); font-weight: 700; letter-spacing: .08em;
+            text-transform: uppercase; font-size: .85em; }
+.portada { width: 100%; max-height: 360px; object-fit: cover; border-radius: 8px; }
+video, audio { width: 100%; border-radius: 8px; margin: 12px 0; }
+.navegacion { display: flex; justify-content: space-between; margin-bottom: 24px; }
+.navegacion a, a.boton { color: var(--tinta); }
+.lecciones li { margin-bottom: 12px; }
+.puntos { color: var(--suave); font-size: .95em; }
+.pregunta { border: 1px solid #ddd; border-radius: 8px; padding: 12px 16px; margin: 16px 0; }
+.pregunta label { display: block; padding: 4px 0; cursor: pointer; }
+.pregunta .explicacion { display: none; color: var(--suave); margin-top: 8px; }
+.pregunta.corregida .explicacion { display: block; }
+.pregunta.acierto { border-color: #2e7d32; }
+.pregunta.fallo { border-color: #c62828; }
+button { background: var(--acento); color: #fff; border: 0; border-radius: 6px;
+         padding: 10px 18px; font-size: 1em; cursor: pointer; }
+.resultado { font-weight: 700; margin-top: 12px; }
+html.en-lms .navegacion { display: none; }
+footer { margin-top: 48px; color: var(--suave); font-size: .85em; }

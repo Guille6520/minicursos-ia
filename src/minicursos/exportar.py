@@ -194,10 +194,11 @@ def _html_leccion(
 
     imagen = recursos.get(f"leccion_{n}.imagen")
     if f"leccion_{n}.video" in recursos:
-        poster = f' poster="{imagen}"' if imagen else ""
+        # Sin póster: el primer fotograma ya es la portada de la lección en 16:9, y la
+        # imagen cuadrada dejaba el reproductor demasiado alto antes de darle al play
         partes.append(
-            f'<video controls preload="metadata"{poster} '
-            f'src="{recursos[f"leccion_{n}.video"]}"></video>'
+            f'<video controls preload="metadata" '
+            f'src="{recursos[f"leccion_{n}.video"]}#t=0.1"></video>'
         )
     else:
         if imagen:
