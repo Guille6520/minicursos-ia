@@ -1,0 +1,45 @@
+# Precios oficiales que uso para estimar el coste de cada llamada.
+# Todos están en dólares, que es como los publican los proveedores.
+# Cada bloque dice de dónde sale el dato y cuándo lo consulté. Si un precio cambia,
+# se toca aquí y en el README, y en ningún otro sitio.
+
+[cambio]
+# Tipo de referencia del BCE: 1 euro = 1,0704 dólares
+fuente = "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml"
+fecha = "2026-12-18"
+usd_por_eur = 1.0704
+
+# Claude. Precio por millón de tokens.
+# Fuente: https://platform.claude.com/docs/en/about-claude/pricing (consultado 2026-12-18)
+[anthropic."claude-haiku-5-5"]
+# Estos precios valen para prompts de hasta 100.000 tokens; los míos se quedan muy lejos
+entrada_usd_mtok = 0.10
+salida_usd_mtok = 0.50
+
+[anthropic."claude-sonnet-5-5"]
+entrada_usd_mtok = 2.00
+salida_usd_mtok = 10.00
+
+[anthropic."claude-opus-5-5"]
+entrada_usd_mtok = 4.00
+salida_usd_mtok = 20.00
+
+# Cloudflare Workers AI. Se paga en neuronas.
+# Fuente: https://developers.cloudflare.com/workers-ai/platform/pricing/ (consultado 2026-12-18)
+[cloudflare]
+usd_por_1000_neuronas = 0.011
+# Cada día (se reinicia a las 00:00 UTC) las primeras 10.000 neuronas son gratis.
+# El informe enseña el precio de lista y, aparte, cuántas neuronas se han gastado.
+neuronas_gratis_dia = 10000
+
+[cloudflare."@cf/black-forest-labs/flux-1-schnell"]
+neuronas_por_tile_512 = 4.80
+neuronas_por_paso = 9.60
+
+[cloudflare."@cf/deepgram/aura-2-es"]
+neuronas_por_1000_caracteres = 2727.27
+
+# Edge TTS no tiene precio: es un cliente no oficial del servicio de lectura de Edge.
+# Fuente: https://github.com/rany2/edge-tts (consultado 2026-12-18)
+[edge]
+usd_por_1000_caracteres = 0.0

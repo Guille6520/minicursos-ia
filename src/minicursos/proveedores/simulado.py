@@ -1,0 +1,86 @@
+"""Proveedores falsos para los tests y para probar el flujo sin gastar.
+
+No hacen ninguna llamada de red. Devuelven siempre lo mismo para que los tests sean
+repetibles, y pueden fallar a propósito para probar los reintentos.
+"""
+
+from __future__ import annotations
+
+import base64
+from collections.abc import Callable
+
+from minicursos.precios import Uso
+from minicursos.proveedores.base import RespuestaImagen, RespuestaTexto, RespuestaVoz
+
+# PNG válido de 1x1 píxel gris, suficiente para comprobar que se guarda un archivo
+PNG_MINIMO = base64.b64decode(
+    "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAAAAAA6fptVAAAACklEQVR4nGNoAAAAggCBd81ytgAAAABJRU5ErkJggg=="
+)
+
+
+class ErrorSimulado(RuntimeError):
+    pass
+
+
+def _contar_tokens(texto: str) -> int:
+    # Aproximación tosca: una palabra, un token. Solo sirve para que el informe no salga a cero
+    return len(texto.split())
+
+
+class TextoSimulado:
+    def __init__(
+        self,
+        respuestas: list[str] | Callable[[str, str], str] | None = None,
+        fallos_iniciales: int = 0,
+        proveedor: str = "simulado",
+        modelo: str = "texto-simulado",
+    ):
+        # Con proveedor y modelo reales, el registro calcula el coste como si la llamada
+        # hubiera ido al modelo de verdad. Útil para ver cómo quedará el informe.
+        self.proveedor = proveedor
+        self.modelo = modelo
+        self._respuestas = respuestas or ["Texto de prueba."]
+        self._fallos_pendientes = fallos_iniciales
+        self.llamadas: list[tuple[str, str]] = []
+
+    def generar_texto(
+        self, sistema: str, mensaje: str, *, max_tokens: int = 4000
+    ) -> RespuestaTexto:
+        self.llamadas.append((sistema, mensaje))
+        if self._fallos_pendientes > 0:
+            self._fallos_pendientes -= 1
+            raise ErrorSimulado("fallo provocado en el proveedor simulado")
+
+        if callable(self._respuestas):
+            texto = self._respuestas(sistema, mensaje)
+        else:
+            # Va devolviendo las respuestas en orden y repite la última cuando se acaban
+            i = min(len(self.llamadas) - 1, len(self._respuestas) - 1)
+            texto = self._respuestas[i]
+
+        uso = Uso(
+            tokens_entrada=_contar_tokens(sistema) + _contar_tokens(mensaje),
+            tokens_salida=_contar_tokens(texto),
+        )
+        return RespuestaTexto(texto=texto, uso=uso)
+
+
+class ImagenSimulada:
+    def __init__(self, proveedor: str = "simulado", modelo: str = "imagen-simulada"):
+        self.proveedor = proveedor
+        self.modelo = modelo
+
+    def generar_imagen(self, prompt: str, *, ancho: int, alto: int) -> RespuestaImagen:
+        return RespuestaImagen(
+            datos=PNG_MINIMO, extension="png", uso=Uso(ancho=ancho, alto=alto, pasos=4)
+        )
+
+
+class VozSimulada:
+    def __init__(self, proveedor: str = "simulado", modelo: str = "voz-simulada"):
+        self.proveedor = proveedor
+        self.modelo = modelo
+
+    def generar_voz(self, texto: str) -> RespuestaVoz:
+        # No es un MP3 que suene; en la fase de vídeo lo cambiaré por un silencio real
+        return RespuestaVoz(datos=b"ID3", extension="mp3", uso=Uso(caracteres=len(texto)))

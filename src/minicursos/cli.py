@@ -1,0 +1,110 @@
+"""Línea de comandos.
+
+    uv run minicursos prueba-registro   # flujo simulado, sin red, para ver el informe
+    uv run minicursos informe <carpeta>  # rehace el informe.json de un curso
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+from minicursos.config import cargar_ajustes, cargar_precios
+from minicursos.precios import TablaPrecios
+from minicursos.proveedores.base import llamar_registrando
+from minicursos.proveedores.simulado import ImagenSimulada, TextoSimulado, VozSimulada
+from minicursos.registro import Registro, guardar_informe
+
+
+def _resumen(ruta_informe: Path) -> str:
+    informe = json.loads(ruta_informe.read_text(encoding="utf-8"))
+    t = informe["total"]
+    lineas = [
+        f"Informe: {ruta_informe}",
+        f"  llamadas: {t['llamadas']} (errores: {t['errores']})",
+        f"  tokens: {t['tokens_entrada']} entrada / {t['tokens_salida']} salida",
+        f"  caracteres de voz: {t['caracteres']}  neuronas: {t['neuronas']}",
+        f"  segundos en llamadas: {t['segundos']}",
+        f"  coste: {t['coste_usd']:.6f} USD = {t['coste_eur']:.6f} EUR",
+    ]
+    for pieza, datos in informe["por_pieza"].items():
+        lineas.append(f"    {pieza}: {datos['coste_eur']:.6f} EUR, {datos['segundos']} s")
+    return "\n".join(lineas)
+
+
+def prueba_registro(carpeta: Path) -> Path:
+    """Simula las llamadas de un curso de una lección con los precios de los modelos reales.
+
+    Los textos son de mentira, pero el coste se calcula con las tarifas de los modelos
+    elegidos, así que sirve para ver el formato del informe sin gastar nada.
+    """
+    ajustes = cargar_ajustes()
+    datos = cargar_precios()
+    registro = Registro(carpeta, TablaPrecios(datos), ajustes.secretos())
+
+    texto = TextoSimulado(
+        respuestas=["palabra " * 550],
+        fallos_iniciales=1,
+        proveedor="anthropic",
+        modelo=ajustes.claude_modelo_borrador,
+    )
+    imagen = ImagenSimulada(proveedor="cloudflare", modelo=ajustes.modelo_imagen)
+    if ajustes.proveedor_voz == "cloudflare":
+        voz = VozSimulada(proveedor="cloudflare", modelo="@cf/deepgram/aura-2-es")
+    else:
+        voz = VozSimulada(proveedor="edge", modelo=ajustes.voz_edge)
+
+    # El primer intento falla a propósito para que se vea cómo queda un error en el informe
+    for intento in (1, 2):
+        try:
+            llamar_registrando(
+                registro, "leccion_1.texto", "texto", texto,
+                lambda: texto.generar_texto("Eres un formador.", "Escribe la lección 1."),
+                intento=intento,
+            )
+            break
+        except RuntimeError:
+            continue
+
+    llamar_registrando(
+        registro, "leccion_1.imagen", "imagen", imagen,
+        lambda: imagen.generar_imagen("almacén ordenado", ancho=1024, alto=1024),
+    )
+    llamar_registrando(
+        registro, "leccion_1.voz", "voz", voz,
+        lambda: voz.generar_voz("x" * 2700),
+    )
+    return guardar_informe(registro, datos)
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="minicursos")
+    sub = parser.add_subparsers(dest="orden", required=True)
+
+    p = sub.add_parser("prueba-registro", help="flujo simulado sin red para ver el informe")
+    p.add_argument("--carpeta", type=Path, default=Path("salida/prueba-registro"))
+
+    p = sub.add_parser("informe", help="rehace el informe.json de un curso")
+    p.add_argument("carpeta", type=Path)
+
+    args = parser.parse_args(argv)
+
+    if args.orden == "prueba-registro":
+        # Empiezo de cero para que el informe no acumule pruebas anteriores
+        (args.carpeta / "llamadas.jsonl").unlink(missing_ok=True)
+        ruta = prueba_registro(args.carpeta)
+    else:
+        if not (args.carpeta / "llamadas.jsonl").exists():
+            print(f"No hay llamadas.jsonl en {args.carpeta}", file=sys.stderr)
+            return 1
+        datos = cargar_precios()
+        ruta = guardar_informe(Registro(args.carpeta, TablaPrecios(datos)), datos)
+
+    print(_resumen(ruta))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

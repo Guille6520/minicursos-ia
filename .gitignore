@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
+
+# Claves: solo se sube el ejemplo
+.env
+
+# Salidas de trabajo. El curso de ejemplo vive en ejemplos/ y sí se sube.
+salida/
