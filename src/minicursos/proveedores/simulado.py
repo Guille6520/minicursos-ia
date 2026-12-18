@@ -9,6 +9,7 @@ from __future__ import annotations
 import base64
 from collections.abc import Callable
 
+from minicursos.audio import silencio_mp3
 from minicursos.precios import Uso
 from minicursos.proveedores.base import RespuestaImagen, RespuestaTexto, RespuestaVoz
 
@@ -87,5 +88,10 @@ class VozSimulada:
         self.modelo = modelo
 
     def generar_voz(self, texto: str) -> RespuestaVoz:
-        # No es un MP3 que suene; en la fase de vídeo lo cambiaré por un silencio real
-        return RespuestaVoz(datos=b"ID3", extension="mp3", uso=Uso(caracteres=len(texto)))
+        # Silencio con el mismo formato que Edge y aura, y con una duración parecida
+        # a la de la lectura real (unos 15 caracteres por segundo)
+        return RespuestaVoz(
+            datos=silencio_mp3(len(texto) / 15),
+            extension="mp3",
+            uso=Uso(caracteres=len(texto)),
+        )

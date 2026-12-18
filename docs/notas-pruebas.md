@@ -20,3 +20,18 @@ Problemas que encontré en la primera generación y cómo los resolví:
 Lo que no resolví:
 
 - **La opción correcta suele ser la más larga** y eso regala la respuesta. Pasó en 12 de 15 preguntas con Haiku. Probé los mismos tres tests con Sonnet 5.5 y fue igual o peor: 13 de 15, con la correcta un 31 % más larga de media (Haiku, un 25 %), y costó 0,054 € frente a unos 0,003 €. Como cambiar de modelo no lo arregla, dejé Haiku y el código marca esas preguntas para que las corrija quien revisa. En el curso de prueba salieron 8 avisos.
+
+## Fase 3: voz (18 de diciembre de 2026)
+
+Mismo curso, Edge TTS con la voz es-ES-ElviraNeural.
+
+| Lección | Diapositivas | Duración | Segundos de generación |
+|---|---|---|---|
+| 1 | 5 | 172,0 s | 30,6 |
+| 2 | 5 | 158,7 s | 31,4 |
+| 3 | 5 | 165,1 s | 29,1 |
+
+- 15 llamadas sin errores, 7.013 caracteres, 0 €.
+- Comprobé que ninguna pista se cortó: las secciones se leen a 14-15 caracteres por segundo, todas parecidas. Las portadas van a unos 9,5 porque son frases cortas con pausas.
+- Antes probé aura-2-es en Cloudflare con una frase: funciona, devuelve el mismo formato que Edge y tardó 2,8 segundos.
+- Cada lección dura menos de 3 minutos, por debajo de los 5 que puse en el prompt del temario. Para un curso de inducción me parece bien; si hiciera falta más, se sube el número de palabras por lección.

@@ -115,9 +115,35 @@ class TestLeccion(BaseModel):
     )
 
 
+class Diapositiva(BaseModel):
+    """Lo que se ve (título y puntos) y lo que se oye (narración) a la vez."""
+
+    indice: int
+    titulo: str
+    puntos: list[str]
+    narracion: str
+
+
+class Pista(BaseModel):
+    diapositiva: int
+    archivo: str = Field(description="Ruta relativa a la carpeta del curso")
+    duracion_s: float
+
+
+class AudioLeccion(BaseModel):
+    numero: int
+    proveedor: str
+    voz: str
+    pistas: list[Pista]
+    pausa_s: float
+    archivo: str = Field(description="Narración completa de la lección")
+    duracion_s: float
+
+
 class Curso(BaseModel):
     tema: str
     publico: str
     temario: Temario | None = None
     lecciones: list[Leccion] = []
     tests: list[TestLeccion] = []
+    audios: list[AudioLeccion] = []

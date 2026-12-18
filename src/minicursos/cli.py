@@ -2,6 +2,7 @@
 
     uv run minicursos generar --tema "..." --publico "..."   # genera el texto del curso
     uv run minicursos generar ... --simulado                  # lo mismo, sin red ni gasto
+    uv run minicursos voz <carpeta> [--simulado]                # narración de cada lección
     uv run minicursos prueba-registro   # flujo simulado, sin red, para ver el informe
     uv run minicursos informe <carpeta>  # rehace el informe.json de un curso
 """
@@ -15,7 +16,8 @@ from pathlib import Path
 
 from minicursos.calidad import avisos_test
 from minicursos.config import cargar_ajustes, cargar_precios
-from minicursos.generacion.curso import generar_texto_curso, nombre_carpeta
+from minicursos.generacion.curso import cargar_curso, generar_texto_curso, nombre_carpeta
+from minicursos.generacion.voz import generar_voz_curso
 from minicursos.precios import TablaPrecios
 from minicursos.proveedores import curso_falso
 from minicursos.proveedores.base import llamar_registrando
@@ -125,6 +127,38 @@ def generar(tema: str, publico: str, carpeta: Path | None, simulado: bool) -> Pa
     return guardar_informe(registro, datos)
 
 
+def crear_proveedor_voz(ajustes, simulado: bool):
+    if simulado:
+        if ajustes.proveedor_voz == "cloudflare":
+            return VozSimulada(proveedor="cloudflare", modelo="@cf/deepgram/aura-2-es")
+        return VozSimulada(proveedor="edge", modelo=ajustes.voz_edge)
+    if ajustes.proveedor_voz == "cloudflare":
+        from minicursos.proveedores.cloudflare import ClienteCloudflare, CloudflareVoz
+
+        cliente = ClienteCloudflare(ajustes.cloudflare_account_id, ajustes.cloudflare_api_token)
+        return CloudflareVoz(cliente, voz=ajustes.voz_cloudflare)
+    from minicursos.proveedores.edge import EdgeVoz
+
+    return EdgeVoz(ajustes.voz_edge)
+
+
+def voz(carpeta: Path, simulado: bool) -> Path:
+    ajustes = cargar_ajustes()
+    datos = cargar_precios()
+    curso = cargar_curso(carpeta)
+    # El registro se añade al del texto: el informe es del curso entero
+    registro = Registro(carpeta, TablaPrecios(datos), ajustes.secretos())
+    proveedor = crear_proveedor_voz(ajustes, simulado)
+
+    curso = generar_voz_curso(curso, carpeta, registro, proveedor)
+    for a in curso.audios:
+        print(
+            f"  Lección {a.numero}: {a.archivo} ({a.duracion_s:.1f} s, "
+            f"{len(a.pistas)} diapositivas, voz {a.voz})"
+        )
+    return guardar_informe(registro, datos)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="minicursos")
     sub = parser.add_subparsers(dest="orden", required=True)
@@ -134,6 +168,10 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--publico", required=True)
     p.add_argument("--carpeta", type=Path, default=None)
     p.add_argument("--simulado", action="store_true", help="sin red: respuestas de prueba")
+
+    p = sub.add_parser("voz", help="genera la narración de cada lección")
+    p.add_argument("carpeta", type=Path)
+    p.add_argument("--simulado", action="store_true", help="sin red: silencios de prueba")
 
     p = sub.add_parser("prueba-registro", help="flujo simulado sin red para ver el informe")
     p.add_argument("--carpeta", type=Path, default=Path("salida/prueba-registro"))
@@ -145,6 +183,8 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.orden == "generar":
         ruta = generar(args.tema, args.publico, args.carpeta, args.simulado)
+    elif args.orden == "voz":
+        ruta = voz(args.carpeta, args.simulado)
     elif args.orden == "prueba-registro":
         # Empiezo de cero para que el informe no acumule pruebas anteriores
         (args.carpeta / "llamadas.jsonl").unlink(missing_ok=True)

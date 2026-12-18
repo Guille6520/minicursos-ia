@@ -1,0 +1,71 @@
+# Por qué elegí cada herramienta
+
+Apunto cada decisión cuando la tomo, con las cifras y los enlaces que la justificaron. Las fechas son de cuando lo consulté o lo medí.
+
+## Python 3.11 y uv
+
+- **uv** gestiona el entorno y las dependencias con un solo archivo de bloqueo (`uv.lock`). La CI instala exactamente lo mismo que yo en local con `uv sync --locked`, y en segundos.
+- **Python 3.11** porque trae `tomllib` de serie (leo los precios de un TOML sin dependencias extra) y porque todas las librerías que uso lo soportan.
+
+## Pydantic para todo lo que genera el modelo
+
+- Lo que sale de un modelo de lenguaje no es fiable por defecto. Con Pydantic, las reglas del curso (3 lecciones, 5 preguntas, 4 opciones, entre 320 y 520 palabras, puntos clave de 90 caracteres como mucho) viven en código y no dependen de que el modelo haga caso al prompt.
+- Uso además la salida estructurada de la API de Claude (`output_config.format`), que garantiza que la respuesta es un JSON con la forma del esquema. Lo que ese formato no admite (mínimos, máximos, número de palabras) lo vuelve a comprobar Pydantic. Si falla, reintento una vez enseñándole al modelo su respuesta y el error.
+
+## Claude Haiku 5.5 para el texto
+
+Precios oficiales por millón de tokens, consultados el 18 de diciembre de 2026 en https://platform.claude.com/docs/en/about-claude/pricing:
+
+| Modelo | Entrada | Salida |
+|---|---|---|
+| Haiku 5.5 | 0,10 $ | 0,50 $ |
+| Sonnet 5.5 | 2 $ | 10 $ |
+| Opus 5.5 | 4 $ | 20 $ |
+
+- Con Haiku, el texto de un curso completo (temario, 3 lecciones y 3 tests) me costó 0,0087 € y 80 segundos. La calidad es buena para un borrador que luego revisa una persona.
+- **Dónde merecería la pena un modelo mejor:** en las preguntas del test, que es donde un error se nota más. Lo dejo configurable (`CLAUDE_MODELO_TEST`). Lo probé con Sonnet 5.5 y no resolvió el problema que tenía (la opción correcta suele ser la más larga), mientras que los tres tests pasaron de unos 0,003 € a 0,054 €. Por eso sigo con Haiku y marco esas preguntas para la revisión humana.
+- **Esfuerzo bajo** (`CLAUDE_ESFUERZO=low`): Haiku 5.5 siempre piensa antes de responder y ese pensamiento se cobra como tokens de salida. Para borradores, pensar poco basta.
+
+## Cloudflare Workers AI, flux-1-schnell, para las imágenes
+
+- Cloudflare da 10.000 neuronas gratis al día (https://developers.cloudflare.com/workers-ai/platform/pricing/). Una imagen de 1024×1024 con `flux-1-schnell` a 4 pasos gasta unas 58 neuronas (unos 0,0006 $ a precio de lista), así que las 4 imágenes de un curso entran de sobra en la capa gratuita.
+- Los otros modelos de imagen del catálogo (`flux-2-*`, `phoenix-1.0`, `lucid-origin`) dan más calidad, pero los de Leonardo gastan unas 40 veces más por imagen. Para ilustrar un curso interno, schnell basta.
+- En la prueba real, una imagen tardó 2,6 segundos.
+
+## Edge TTS para la voz, con Deepgram aura-2-es como alternativa
+
+| Opción | Castellano | Coste de un curso (unos 8.000 caracteres) | Pegas |
+|---|---|---|---|
+| Edge TTS (https://github.com/rany2/edge-tts) | Voces es-ES: Elvira, Alvaro, Ximena | Gratis, sin cuenta | No es oficial: usa el servicio de lectura en voz alta de Edge sin respaldo de Microsoft. Puede fallar o bloquear si se abusa |
+| `@cf/deepgram/aura-2-es` en Cloudflare | Sí, por el nombre y las voces, aunque la página no lo dice expresamente | 0,030 $ por 1.000 caracteres, unos 0,24 $. Gasta unas 21.800 neuronas, más del doble de lo gratuito al día | De pago a partir de la capa gratuita |
+
+- En la prueba real, las 3 lecciones (7.013 caracteres, unos 8 minutos de audio) se narraron con Edge en 91 segundos y gratis. Con aura-2-es ese mismo curso habría costado unos 0,21 $ (19.100 neuronas: casi el doble de la capa gratuita de un día).
+- Elegí Edge TTS por defecto porque es gratis y suena natural en castellano, y dejé aura-2-es detrás de la misma interfaz (`PROVEEDOR_VOZ`) por si Edge falla o hace falta un proveedor con contrato.
+- `melotts`, que antes estaba en Workers AI, ya no tiene página en el catálogo, así que lo descarté.
+
+## mutagen para medir los audios
+
+- Para sincronizar cada diapositiva con su narración necesito la duración exacta de cada MP3. mutagen la lee en Python puro, sin depender de ffmpeg, y así los tests corren en la CI sin instalar nada más.
+
+## Audio por diapositiva, no por lección
+
+- Genero un MP3 por diapositiva y luego los uno con una pausa de 0,6 segundos. Así sé exactamente cuánto dura cada diapositiva y el vídeo cambia en el momento justo, sin tener que deducirlo de subtítulos.
+- Edge y aura-2-es devuelven exactamente el mismo formato (MPEG-2 capa III, 24 kHz, 48 kbps, mono, sin cabeceras), así que unir pistas es concatenar bytes, y el silencio de las pausas lo fabrico con tramas vacías del mismo formato. No necesito ffmpeg para la voz.
+- Como Edge puede devolver un audio cortado sin dar error, compruebo la velocidad de lectura: lee unos 15 caracteres por segundo, y si una pista sale a más de 30, la generación se para.
+
+## Diseño del curso
+
+- **Cada sección de una lección es una diapositiva.** El texto de la sección es lo que se narra y sus puntos clave lo que se ve. Así la voz y el vídeo salen del mismo dato y no se desincronizan.
+- **La posición de la respuesta correcta la reparto en código**, porque los modelos tienden a ponerla casi siempre en la segunda opción y pedirles lo contrario no bastó.
+
+## Medición del coste
+
+- **Precios en `config/precios.toml`, cada uno con su fuente y su fecha.** Si un modelo no tiene precio, la llamada falla antes de hacerse en vez de inventarse un coste.
+- **Euros con el tipo de referencia del BCE** (1 € = 1,0704 $ el 18 de diciembre de 2026), apuntado con su fecha.
+- **Cada llamada se guarda en `llamadas.jsonl` en cuanto termina**, también las fallidas. Si el proceso se corta a medias, lo ya gastado no se pierde del informe.
+
+## Pendiente de decidir
+
+- ffmpeg para montar el vídeo (fase 5).
+- Streamlit para la app de revisión (fase 6).
+- Formato de exportación: HTML estático, XML de Moodle y, si da tiempo, SCORM 1.2 (fase 7).

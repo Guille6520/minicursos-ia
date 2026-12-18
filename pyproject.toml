@@ -6,6 +6,8 @@ readme = "README.md"
 requires-python = ">=3.11,<3.12"
 dependencies = [
     "anthropic>=1.0",
+    "edge-tts>=7.4",
+    "mutagen>=1.47",
     "pydantic>=2.9",
     "python-dotenv>=1.0",
 ]
