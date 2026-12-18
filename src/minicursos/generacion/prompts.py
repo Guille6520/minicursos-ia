@@ -26,6 +26,18 @@ puede hacer qué): no las des como norma general, di que se siga lo que marque l
 Responde solo con el JSON que se te pide."""
 
 
+# Los modelos de imagen dibujan mal las posturas y los procedimientos: en la primera
+# prueba, la imagen de "manipulación segura de cargas" enseñaba a levantar una caja
+# girando la espalda. Por eso pido escenas en las que no haya nada que hacer bien o mal.
+REGLAS_IMAGEN = (
+    "La descripción {que} va en inglés y es para un modelo de imagen que dibuja mal las "
+    "posturas. Describe una escena donde no se vea a nadie haciendo una tarea que pueda "
+    "hacerse mal (levantar, conducir, cruzar, subir): mejor el entorno ordenado, el "
+    "material o el equipo de protección en primer plano, o personas quietas y a distancia "
+    "segura. Sin texto escrito en la imagen."
+)
+
+
 def temario(tema: str, publico: str) -> str:
     return f"""Diseña el temario de un minicurso.
 
@@ -36,8 +48,7 @@ El curso tiene exactamente {NUM_LECCIONES} lecciones, numeradas del 1 al {NUM_LE
 que se hacen en ese orden. Cada lección dura unos 5 minutos.
 Los objetivos deben ser observables (identificar, aplicar, comprobar...), no "conocer" \
 ni "entender".
-La descripción de la portada va en inglés: una escena realista relacionada con el tema, \
-sin texto escrito en la imagen."""
+{REGLAS_IMAGEN.format(que="de la portada")}"""
 
 
 def leccion(t: Temario, plan: LeccionPlan, anteriores: list[Leccion], publico: str) -> str:
@@ -74,8 +85,7 @@ secciones.
 paréntesis largos ni siglas sin explicar.
 - Cada sección tiene de 2 a 4 puntos clave de menos de 90 caracteres para la diapositiva.
 - Usa al menos un ejemplo concreto de la situación de trabajo del público.
-- La descripción de la imagen va en inglés: una escena realista que ilustre la lección, \
-sin texto escrito en la imagen."""
+- {REGLAS_IMAGEN.format(que="de la imagen")}"""
 
 
 def test(t: Temario, x: Leccion) -> str:

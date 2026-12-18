@@ -58,7 +58,10 @@ class ProveedorImagen(Protocol):
     proveedor: str
     modelo: str
 
-    def generar_imagen(self, prompt: str, *, ancho: int, alto: int) -> RespuestaImagen: ...
+    def generar_imagen(self, prompt: str) -> RespuestaImagen:
+        """Sin tamaño: flux-1-schnell en Cloudflare no lo admite y siempre da 1024x1024.
+        El proveedor mide la imagen que llega y la apunta en el uso."""
+        ...
 
 
 class ProveedorVoz(Protocol):

@@ -30,7 +30,10 @@ Precios oficiales por millón de tokens, consultados el 18 de diciembre de 2026 
 
 - Cloudflare da 10.000 neuronas gratis al día (https://developers.cloudflare.com/workers-ai/platform/pricing/). Una imagen de 1024×1024 con `flux-1-schnell` a 4 pasos gasta unas 58 neuronas (unos 0,0006 $ a precio de lista), así que las 4 imágenes de un curso entran de sobra en la capa gratuita.
 - Los otros modelos de imagen del catálogo (`flux-2-*`, `phoenix-1.0`, `lucid-origin`) dan más calidad, pero los de Leonardo gastan unas 40 veces más por imagen. Para ilustrar un curso interno, schnell basta.
-- En la prueba real, una imagen tardó 2,6 segundos.
+- En la prueba real, las 4 imágenes del curso tardaron entre 1,9 y 5,9 segundos cada una y gastaron 230 neuronas en total.
+- **Lo que admite de verdad:** en Cloudflare, schnell solo acepta `prompt` y `steps`. Si le paso `width`, `height` o `seed` responde con un 400, y siempre devuelve un JPEG de 1024×1024. Por eso la interfaz `generar_imagen` no pide tamaño: el proveedor mide la imagen que llega y con eso se calcula el coste. El encuadre para el vídeo lo resuelvo yo al montar las diapositivas.
+- **Sin semilla no hay imágenes reproducibles.** Cada regeneración da una imagen distinta; si una sale bien, hay que guardarla.
+- **No sabe dibujar posturas.** En la primera prueba, la imagen de "manipulación segura de cargas" enseñaba a levantar una caja girando la espalda y la de riesgos ponía a un operario delante de una carretilla en marcha (`docs/img/imagenes-primer-intento.jpg`). Pedir en el prompt "safe working practices shown correctly" no sirvió. Lo que hice fue cambiar lo que se pide: escenas sin nadie haciendo una tarea que pueda hacerse mal (el entorno, el material, el equipo de protección, personas quietas a distancia segura). La revisión humana sigue siendo necesaria para esto.
 
 ## Edge TTS para la voz, con Deepgram aura-2-es como alternativa
 

@@ -35,3 +35,23 @@ Mismo curso, Edge TTS con la voz es-ES-ElviraNeural.
 - Comprobé que ninguna pista se cortó: las secciones se leen a 14-15 caracteres por segundo, todas parecidas. Las portadas van a unos 9,5 porque son frases cortas con pausas.
 - Antes probé aura-2-es en Cloudflare con una frase: funciona, devuelve el mismo formato que Edge y tardó 2,8 segundos.
 - Cada lección dura menos de 3 minutos, por debajo de los 5 que puse en el prompt del temario. Para un curso de inducción me parece bien; si hiciera falta más, se sube el número de palabras por lección.
+
+## Fase 4: imágenes (18 de diciembre de 2026)
+
+flux-1-schnell en Cloudflare, 4 pasos, 1024×1024.
+
+**Primer intento** (`docs/img/imagenes-primer-intento.jpg`): 4 imágenes en 12 segundos y 230 neuronas, dentro de la capa gratuita. La portada y la lección 3 estaban bien, pero:
+
+- La imagen de "manipulación segura de cargas" mostraba a un operario levantando una caja girando el tronco, sin doblar las rodillas y con zapatos de calle: justo lo contrario de lo que decía la lección.
+- La de "riesgos habituales" ponía a un operario de pie delante de una carretilla en marcha.
+
+Añadir "safe working practices shown correctly" al prompt no sirvió. Cambié lo que se pide a Claude al escribir las descripciones: escenas sin nadie haciendo una tarea que pueda hacerse mal.
+
+**Segundo intento** (`docs/img/imagenes-segundo-intento.jpg`), regenerando el curso entero con el prompt nuevo:
+
+- Ninguna imagen muestra una postura o una conducta insegura: pasillos ordenados, equipos de protección colgados o sobre un banco, un cono junto a un pequeño derrame.
+- Quedan detalles para la revisión humana: el cono lleva un texto sin sentido y la salida de emergencia pone "EXIT", en inglés, aunque el prompt pide que no haya texto.
+
+En esa misma regeneración el reintento de validación funcionó con el modelo real: la primera versión de la lección 3 salió con 270 palabras, Pydantic la rechazó y el segundo intento ya cumplía. Ese intento fallido costó 0,0007 € y queda en el informe como error.
+
+Curso completo (texto, voz e imágenes) en esta regeneración: 27 llamadas, 179 segundos sumando las llamadas y 0,0116 €.

@@ -140,6 +140,14 @@ class AudioLeccion(BaseModel):
     duracion_s: float
 
 
+class Imagen(BaseModel):
+    pieza: str = Field(description='"portada" o "leccion_N"')
+    archivo: str = Field(description="Ruta relativa a la carpeta del curso")
+    prompt: str
+    ancho: int
+    alto: int
+
+
 class Curso(BaseModel):
     tema: str
     publico: str
@@ -147,3 +155,7 @@ class Curso(BaseModel):
     lecciones: list[Leccion] = []
     tests: list[TestLeccion] = []
     audios: list[AudioLeccion] = []
+    imagenes: list[Imagen] = []
+
+    def imagen(self, pieza: str) -> Imagen | None:
+        return next((x for x in self.imagenes if x.pieza == pieza), None)

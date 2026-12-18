@@ -82,7 +82,7 @@ def test_informe_agrupa_por_pieza_y_operacion(registro, datos_precios):
     llamar_registrando(registro, "leccion_1.texto", "texto", texto,
                        lambda: texto.generar_texto("s", "m"))
     llamar_registrando(registro, "leccion_1.imagen", "imagen", imagen,
-                       lambda: imagen.generar_imagen("p", ancho=1024, alto=1024))
+                       lambda: imagen.generar_imagen("p"))
     llamar_registrando(registro, "leccion_1.voz", "voz", voz,
                        lambda: voz.generar_voz("hola"))
 

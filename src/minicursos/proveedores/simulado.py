@@ -6,17 +6,21 @@ repetibles, y pueden fallar a propósito para probar los reintentos.
 
 from __future__ import annotations
 
-import base64
+import io
 from collections.abc import Callable
+
+from PIL import Image
 
 from minicursos.audio import silencio_mp3
 from minicursos.precios import Uso
 from minicursos.proveedores.base import RespuestaImagen, RespuestaTexto, RespuestaVoz
 
-# PNG válido de 1x1 píxel gris, suficiente para comprobar que se guarda un archivo
-PNG_MINIMO = base64.b64decode(
-    "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAAAAAA6fptVAAAACklEQVR4nGNoAAAAggCBd81ytgAAAABJRU5ErkJggg=="
-)
+
+def jpeg_gris(ancho: int = 1024, alto: int = 1024) -> bytes:
+    """JPEG liso del mismo tamaño que los de flux-1-schnell, para que el coste cuadre."""
+    salida = io.BytesIO()
+    Image.new("RGB", (ancho, alto), (128, 128, 128)).save(salida, "JPEG", quality=60)
+    return salida.getvalue()
 
 
 class ErrorSimulado(RuntimeError):
@@ -76,9 +80,9 @@ class ImagenSimulada:
         self.proveedor = proveedor
         self.modelo = modelo
 
-    def generar_imagen(self, prompt: str, *, ancho: int, alto: int) -> RespuestaImagen:
+    def generar_imagen(self, prompt: str) -> RespuestaImagen:
         return RespuestaImagen(
-            datos=PNG_MINIMO, extension="png", uso=Uso(ancho=ancho, alto=alto, pasos=4)
+            datos=jpeg_gris(), extension="jpg", uso=Uso(ancho=1024, alto=1024, pasos=4)
         )
 
 

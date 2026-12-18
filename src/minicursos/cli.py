@@ -3,6 +3,7 @@
     uv run minicursos generar --tema "..." --publico "..."   # genera el texto del curso
     uv run minicursos generar ... --simulado                  # lo mismo, sin red ni gasto
     uv run minicursos voz <carpeta> [--simulado]                # narración de cada lección
+    uv run minicursos imagenes <carpeta> [--simulado]           # portada e imagen por lección
     uv run minicursos prueba-registro   # flujo simulado, sin red, para ver el informe
     uv run minicursos informe <carpeta>  # rehace el informe.json de un curso
 """
@@ -17,6 +18,7 @@ from pathlib import Path
 from minicursos.calidad import avisos_test
 from minicursos.config import cargar_ajustes, cargar_precios
 from minicursos.generacion.curso import cargar_curso, generar_texto_curso, nombre_carpeta
+from minicursos.generacion.imagenes import generar_imagenes_curso
 from minicursos.generacion.voz import generar_voz_curso
 from minicursos.precios import TablaPrecios
 from minicursos.proveedores import curso_falso
@@ -77,7 +79,7 @@ def prueba_registro(carpeta: Path) -> Path:
 
     llamar_registrando(
         registro, "leccion_1.imagen", "imagen", imagen,
-        lambda: imagen.generar_imagen("almacén ordenado", ancho=1024, alto=1024),
+        lambda: imagen.generar_imagen("almacén ordenado"),
     )
     llamar_registrando(
         registro, "leccion_1.voz", "voz", voz,
@@ -159,6 +161,25 @@ def voz(carpeta: Path, simulado: bool) -> Path:
     return guardar_informe(registro, datos)
 
 
+def imagenes(carpeta: Path, simulado: bool) -> Path:
+    ajustes = cargar_ajustes()
+    datos = cargar_precios()
+    curso = cargar_curso(carpeta)
+    registro = Registro(carpeta, TablaPrecios(datos), ajustes.secretos())
+    if simulado:
+        proveedor = ImagenSimulada(proveedor="cloudflare", modelo=ajustes.modelo_imagen)
+    else:
+        from minicursos.proveedores.cloudflare import ClienteCloudflare, CloudflareImagen
+
+        cliente = ClienteCloudflare(ajustes.cloudflare_account_id, ajustes.cloudflare_api_token)
+        proveedor = CloudflareImagen(cliente, modelo=ajustes.modelo_imagen)
+
+    curso = generar_imagenes_curso(curso, carpeta, registro, proveedor)
+    for im in curso.imagenes:
+        print(f"  {im.pieza}: {im.archivo} ({im.ancho}x{im.alto})")
+    return guardar_informe(registro, datos)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="minicursos")
     sub = parser.add_subparsers(dest="orden", required=True)
@@ -173,6 +194,10 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("carpeta", type=Path)
     p.add_argument("--simulado", action="store_true", help="sin red: silencios de prueba")
 
+    p = sub.add_parser("imagenes", help="genera la portada y una imagen por lección")
+    p.add_argument("carpeta", type=Path)
+    p.add_argument("--simulado", action="store_true", help="sin red: imágenes grises")
+
     p = sub.add_parser("prueba-registro", help="flujo simulado sin red para ver el informe")
     p.add_argument("--carpeta", type=Path, default=Path("salida/prueba-registro"))
 
@@ -185,6 +210,8 @@ def main(argv: list[str] | None = None) -> int:
         ruta = generar(args.tema, args.publico, args.carpeta, args.simulado)
     elif args.orden == "voz":
         ruta = voz(args.carpeta, args.simulado)
+    elif args.orden == "imagenes":
+        ruta = imagenes(args.carpeta, args.simulado)
     elif args.orden == "prueba-registro":
         # Empiezo de cero para que el informe no acumule pruebas anteriores
         (args.carpeta / "llamadas.jsonl").unlink(missing_ok=True)
