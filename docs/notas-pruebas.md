@@ -55,3 +55,18 @@ Añadir "safe working practices shown correctly" al prompt no sirvió. Cambié l
 En esa misma regeneración el reintento de validación funcionó con el modelo real: la primera versión de la lección 3 salió con 270 palabras, Pydantic la rechazó y el segundo intento ya cumplía. Ese intento fallido costó 0,0007 € y queda en el informe como error.
 
 Curso completo (texto, voz e imágenes) en esta regeneración: 27 llamadas, 179 segundos sumando las llamadas y 0,0116 €.
+
+## Fase 5: vídeo (18 de diciembre de 2026)
+
+ffmpeg 9.1, H.264 a 25 fps + AAC a 96 kbps, 1280×720.
+
+| Lección | Pista de vídeo | Pista de audio | Tamaño | Montaje |
+|---|---|---|---|---|
+| 1 | 140,12 s | 140,11 s | 3,6 MB | unos 10 s |
+| 2 | 158,96 s | 158,95 s | 3,9 MB | unos 11 s |
+| 3 | 143,40 s | 143,38 s | 3,1 MB | unos 10 s |
+
+- Al primer montaje, en la lección 1 la pista de vídeo duraba 137,2 s y el audio 140,1 s: el demuxer concat recortaba la última diapositiva. En los tests con duraciones inventadas pasaba lo contrario si repetía la última imagen. Lo resolví con `tpad` y `-t` (ver `decisiones.md`).
+- Sincronía comprobada fotograma a fotograma: en las 15 diapositivas, el vídeo 0,3 s después de cada cambio coincide con el PNG esperado (diferencia media de 0,5 a 1,3 sobre 255), y 0,3 s antes del final se sigue viendo la última.
+- Con ffmpeg pude confirmar algo de la fase 3: la narración unida concatenando bytes se decodifica sin errores y dura lo mismo que calcula mutagen.
+- El informe suma todas las veces que se ha ejecutado cada pieza. Monté los vídeos dos veces y el informe enseña unos 20 s por lección en vez de 10. Es correcto como gasto real, pero para el "coste de un curso" del README tengo que generar uno limpio de principio a fin.

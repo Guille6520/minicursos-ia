@@ -13,6 +13,8 @@ jobs:
       - uses: astral-sh/setup-uv@v6
         with:
           python-version: "3.11"
+      - name: Instalar ffmpeg y fuentes para los tests de vídeo
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
       - name: Instalar dependencias
         run: uv sync --locked
       - name: Lint

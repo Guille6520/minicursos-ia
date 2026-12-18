@@ -4,6 +4,7 @@
     uv run minicursos generar ... --simulado                  # lo mismo, sin red ni gasto
     uv run minicursos voz <carpeta> [--simulado]                # narración de cada lección
     uv run minicursos imagenes <carpeta> [--simulado]           # portada e imagen por lección
+    uv run minicursos video <carpeta>                           # MP4 por lección con ffmpeg
     uv run minicursos prueba-registro   # flujo simulado, sin red, para ver el informe
     uv run minicursos informe <carpeta>  # rehace el informe.json de un curso
 """
@@ -180,6 +181,18 @@ def imagenes(carpeta: Path, simulado: bool) -> Path:
     return guardar_informe(registro, datos)
 
 
+def video(carpeta: Path) -> Path:
+    from minicursos.video import duracion_video, generar_videos_curso
+
+    ajustes = cargar_ajustes()
+    datos = cargar_precios()
+    curso = cargar_curso(carpeta)
+    registro = Registro(carpeta, TablaPrecios(datos), ajustes.secretos())
+    for ruta in generar_videos_curso(curso, carpeta, registro):
+        print(f"  {ruta.relative_to(carpeta).as_posix()} ({duracion_video(ruta):.1f} s)")
+    return guardar_informe(registro, datos)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="minicursos")
     sub = parser.add_subparsers(dest="orden", required=True)
@@ -198,6 +211,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("carpeta", type=Path)
     p.add_argument("--simulado", action="store_true", help="sin red: imágenes grises")
 
+    p = sub.add_parser("video", help="monta un MP4 por lección con diapositivas y voz")
+    p.add_argument("carpeta", type=Path)
+
     p = sub.add_parser("prueba-registro", help="flujo simulado sin red para ver el informe")
     p.add_argument("--carpeta", type=Path, default=Path("salida/prueba-registro"))
 
@@ -212,6 +228,8 @@ def main(argv: list[str] | None = None) -> int:
         ruta = voz(args.carpeta, args.simulado)
     elif args.orden == "imagenes":
         ruta = imagenes(args.carpeta, args.simulado)
+    elif args.orden == "video":
+        ruta = video(args.carpeta)
     elif args.orden == "prueba-registro":
         # Empiezo de cero para que el informe no acumule pruebas anteriores
         (args.carpeta / "llamadas.jsonl").unlink(missing_ok=True)

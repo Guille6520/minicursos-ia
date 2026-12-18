@@ -44,7 +44,8 @@ class TablaPrecios:
             raise PrecioDesconocido(f"No tengo precio para {proveedor}/{modelo}") from e
 
     def calcular(self, proveedor: str, modelo: str, uso: Uso) -> Coste:
-        if proveedor == "simulado":
+        # Lo que se hace en local (montar el vídeo con ffmpeg) no cuesta nada: solo se mide
+        if proveedor in ("simulado", "local"):
             return self._a_coste(0.0)
 
         if proveedor == "anthropic":

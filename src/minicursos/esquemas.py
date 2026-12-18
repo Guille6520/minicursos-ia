@@ -156,6 +156,7 @@ class Curso(BaseModel):
     tests: list[TestLeccion] = []
     audios: list[AudioLeccion] = []
     imagenes: list[Imagen] = []
+    videos: list[str] = Field(default=[], description="Rutas relativas de los MP4")
 
     def imagen(self, pieza: str) -> Imagen | None:
         return next((x for x in self.imagenes if x.pieza == pieza), None)

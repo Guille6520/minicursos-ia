@@ -20,7 +20,7 @@ from pydantic import BaseModel
 
 from minicursos.precios import TablaPrecios, Uso
 
-Operacion = Literal["texto", "imagen", "voz"]
+Operacion = Literal["texto", "imagen", "voz", "video"]
 
 
 class LlamadaModelo(BaseModel):

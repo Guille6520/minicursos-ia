@@ -67,8 +67,16 @@ Precios oficiales por millón de tokens, consultados el 18 de diciembre de 2026 
 - **Euros con el tipo de referencia del BCE** (1 € = 1,0704 $ el 18 de diciembre de 2026), apuntado con su fecha.
 - **Cada llamada se guarda en `llamadas.jsonl` en cuanto termina**, también las fallidas. Si el proceso se corta a medias, lo ya gastado no se pierde del informe.
 
+## Vídeo con Pillow y ffmpeg, sin modelos de vídeo
+
+- **Pillow dibuja las diapositivas** a 1280×720: una portada con la imagen de la lección oscurecida, el título y los objetivos, y una diapositiva por sección con la imagen a la izquierda y el título y los puntos clave a la derecha. Con Segoe UI en Windows y DejaVu en Linux, que tienen tildes y eñes.
+- **ffmpeg 9.1** (instalado con `winget install Gyan.FFmpeg`) las monta con su narración en un MP4 H.264 + AAC. Un vídeo de unos 2,5 minutos ocupa entre 3 y 4 MB y tarda unos 10 segundos en montarse.
+- **Los modelos de vídeo no me hacían falta.** Para un curso de formación interesa que el texto clave se lea bien y que cambie justo cuando cambia la narración. Eso lo da un montaje determinista, gratis y repetible; un modelo de vídeo sería caro, lento y dibujaría las mismas posturas incorrectas que el de imagen.
+- **La duración de cada diapositiva sale de la pista de audio que la narra** (más la pausa de 0,6 s), no de subtítulos ni de estimaciones.
+- **Lo que me costó**: el demuxer `concat` de ffmpeg no respeta del todo la duración de la última imagen. El truco de repetirla que aparece en muchas guías, con ffmpeg 9.1, alarga el vídeo lo que dura la última diapositiva (30 s de más en una prueba) y `-shortest` no lo recorta. Sin el truco, en una lección real la pista de vídeo se quedaba 3 s corta. La solución que funciona en los dos casos: alargar la última imagen con el filtro `tpad` y cortar con `-t` a la duración exacta de la narración.
+- **Compruebo la sincronía de forma automática**: saco un fotograma del vídeo 0,3 s después de cada cambio y lo comparo con el PNG que debería verse. Una diapositiva correcta da una diferencia media de 0,5 a 1,3 (sobre 255); una equivocada daría decenas. Hay un test que lo hace con diapositivas de colores, y la CI instala ffmpeg para ejecutarlo.
+
 ## Pendiente de decidir
 
-- ffmpeg para montar el vídeo (fase 5).
 - Streamlit para la app de revisión (fase 6).
 - Formato de exportación: HTML estático, XML de Moodle y, si da tiempo, SCORM 1.2 (fase 7).
