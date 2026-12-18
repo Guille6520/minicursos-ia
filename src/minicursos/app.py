@@ -412,6 +412,32 @@ st.progress(r["aprobadas"] / r["total"] if r["total"] else 0.0)
 if aviso := st.session_state.pop("aviso_global", None):
     st.info(aviso)
 
+with st.expander("Exportar lo aprobado (web, Moodle y SCORM 1.2)"):
+    st.write("Solo sale lo aprobado. Lo pendiente o desactualizado se queda fuera.")
+    if st.button("Exportar", key="exportar"):
+        from minicursos.exportar import NadaQueExportar, exportar
+
+        try:
+            hecho = exportar(curso, carpeta, revision)
+        except NadaQueExportar as e:
+            st.error(str(e))
+        else:
+            st.success(
+                f"Exportadas las lecciones {hecho.lecciones} en {hecho.carpeta}. "
+                f"Preguntas para Moodle: {hecho.preguntas_moodle}."
+            )
+            if hecho.omitidas:
+                st.warning("Se han quedado fuera: " + ", ".join(hecho.omitidas))
+            st.download_button(
+                "Descargar el paquete SCORM 1.2", hecho.scorm.read_bytes(),
+                file_name=hecho.scorm.name, mime="application/zip",
+            )
+            if hecho.moodle:
+                st.download_button(
+                    "Descargar las preguntas para Moodle (XML)", hecho.moodle.read_bytes(),
+                    file_name=hecho.moodle.name, mime="application/xml",
+                )
+
 pestanas = st.tabs(
     ["Temario y portada"] + [f"Lección {x.numero}" for x in curso.lecciones]
     + ["Coste y tiempo"]

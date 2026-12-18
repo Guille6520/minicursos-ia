@@ -50,6 +50,7 @@ def generar_validado(
     ultimo_error = ""
 
     for intento in range(1, INTENTOS + 1):
+        r = None
         try:
             # La validación va dentro de la medición para que, si falla, el registro
             # apunte la llamada con su coste y con el motivo del fallo
@@ -66,11 +67,12 @@ def generar_validado(
         except (ValidationError, RespuestaIncompleta, json.JSONDecodeError) as e:
             ultimo_error = _resumir_error(e)
             # En el reintento le enseño al modelo su respuesta y qué estaba mal
+            # Si el fallo llegó antes de tener respuesta, no hay nada que enseñarle
+            anterior = f"Respuesta anterior:\n{r.texto}\n\n" if r is not None else ""
             peticion = (
                 f"{mensaje}\n\n"
                 f"Tu respuesta anterior no era válida por esto:\n{ultimo_error}\n\n"
-                f"Respuesta anterior:\n{r.texto}\n\n"
-                "Devuelve la respuesta completa corregida."
+                f"{anterior}Devuelve la respuesta completa corregida."
             )
 
     raise GeneracionFallida(pieza, ultimo_error)

@@ -128,3 +128,18 @@ def test_prompt_de_leccion_lleva_temario_y_cierre():
     assert 'es "Lección de prueba 2"' in p1
     p3 = prompts.leccion(t, t.lecciones[2], [], "operarios")
     assert "última lección" in p3
+
+
+def test_error_del_proveedor_antes_de_responder_no_rompe_el_reintento(registro):
+    import json
+
+    from minicursos.esquemas import Temario
+    from minicursos.generacion.validado import GeneracionFallida, generar_validado
+    from minicursos.proveedores.simulado import TextoSimulado
+
+    def falla(sistema, mensaje, esquema):
+        raise json.JSONDecodeError("roto", "", 0)
+
+    with pytest.raises(GeneracionFallida):
+        generar_validado(registro, "temario", TextoSimulado(falla), Temario, "s", "m")
+    assert [x.intento for x in registro.leer()] == [1, 2]

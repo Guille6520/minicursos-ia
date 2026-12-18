@@ -7,6 +7,7 @@
     uv run minicursos video <carpeta>                           # MP4 por lección con ffmpeg
     uv run minicursos todo --tema "..." --publico "..."       # todo lo anterior seguido
     uv run minicursos revisar                                   # app de revisión (Streamlit)
+    uv run minicursos exportar <carpeta>                        # web, Moodle y SCORM de lo aprobado
     uv run minicursos prueba-registro   # flujo simulado, sin red, para ver el informe
     uv run minicursos informe <carpeta>  # rehace el informe.json de un curso
 """
@@ -16,6 +17,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import time
 from pathlib import Path
 
 from minicursos.calidad import avisos_test
@@ -170,12 +172,39 @@ def todo(tema: str, publico: str, carpeta: Path | None, simulado: bool) -> Path:
     carpeta.mkdir(parents=True, exist_ok=True)
     (carpeta / "llamadas.jsonl").unlink(missing_ok=True)
     registro = Registro(carpeta, TablaPrecios(datos), ajustes.secretos())
+    inicio = time.perf_counter()
     curso = generar_curso_completo(
         tema, publico, carpeta, registro, crear_proveedores(ajustes, simulado),
         avisar=lambda paso: print(f"- {paso}...", flush=True),
     )
+    reloj = time.perf_counter() - inicio
     print(f"Curso: {curso.temario.titulo} en {carpeta}")
-    return guardar_informe(registro, datos)
+    ruta = guardar_informe(registro, datos)
+    # El informe suma latencias; aquí apunto además el tiempo de reloj de principio a fin
+    informe = json.loads(ruta.read_text(encoding="utf-8"))
+    informe["tiempo_reloj_s"] = round(reloj, 1)
+    ruta.write_text(json.dumps(informe, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"Tiempo de reloj: {reloj / 60:.1f} min")
+    return ruta
+
+
+def exportar(carpeta: Path) -> int:
+    from minicursos.exportar import NadaQueExportar
+    from minicursos.exportar import exportar as exportar_curso
+    from minicursos.revision import cargar_revision
+
+    try:
+        r = exportar_curso(cargar_curso(carpeta), carpeta, cargar_revision(carpeta))
+    except NadaQueExportar as e:
+        print(e, file=sys.stderr)
+        return 1
+    print(f"Web estática: {r.carpeta / 'index.html'} (lecciones {r.lecciones})")
+    if r.moodle:
+        print(f"Moodle: {r.moodle} ({r.preguntas_moodle} preguntas)")
+    print(f"SCORM 1.2: {r.scorm}")
+    if r.omitidas:
+        print("Sin aprobar, se quedan fuera: " + ", ".join(r.omitidas))
+    return 0
 
 
 def revisar() -> int:
@@ -218,6 +247,9 @@ def main(argv: list[str] | None = None) -> int:
 
     sub.add_parser("revisar", help="abre la app de revisión en el navegador")
 
+    p = sub.add_parser("exportar", help="exporta lo aprobado: web, Moodle XML y SCORM 1.2")
+    p.add_argument("carpeta", type=Path)
+
     p = sub.add_parser("prueba-registro", help="flujo simulado sin red para ver el informe")
     p.add_argument("--carpeta", type=Path, default=Path("salida/prueba-registro"))
 
@@ -238,6 +270,8 @@ def main(argv: list[str] | None = None) -> int:
         ruta = todo(args.tema, args.publico, args.carpeta, args.simulado)
     elif args.orden == "revisar":
         return revisar()
+    elif args.orden == "exportar":
+        return exportar(args.carpeta)
     elif args.orden == "prueba-registro":
         # Empiezo de cero para que el informe no acumule pruebas anteriores
         (args.carpeta / "llamadas.jsonl").unlink(missing_ok=True)
