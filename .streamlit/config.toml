@@ -1,0 +1,10 @@
+# Sin el botón de "Deploy" ni el menú de desarrollador: la app es para revisar cursos
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+base = "light"
+primaryColor = "#c98f00"

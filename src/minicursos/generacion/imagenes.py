@@ -25,7 +25,7 @@ def prompt_imagen(descripcion: str) -> str:
     return f"{descripcion.strip().rstrip('.')}. {ESTILO}"
 
 
-def _generar(
+def generar_imagen_pieza(
     pieza: str, descripcion: str, carpeta: Path, registro: Registro, proveedor: ProveedorImagen
 ) -> Imagen:
     prompt = prompt_imagen(descripcion)
@@ -54,6 +54,7 @@ def generar_imagenes_curso(
     ]
     curso.imagenes = []
     for pieza, descripcion in encargos:
-        curso.imagenes.append(_generar(pieza, descripcion, carpeta, registro, proveedor))
+        imagen = generar_imagen_pieza(pieza, descripcion, carpeta, registro, proveedor)
+        curso.imagenes.append(imagen)
         guardar_curso(curso, carpeta)
     return curso

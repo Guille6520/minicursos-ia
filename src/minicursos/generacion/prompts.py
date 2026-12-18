@@ -38,6 +38,16 @@ REGLAS_IMAGEN = (
 )
 
 
+def con_indicaciones(mensaje: str, indicaciones: str) -> str:
+    """Añade lo que pide quien revisa al regenerar una pieza ("más corto", "sin jerga")."""
+    if not indicaciones.strip():
+        return mensaje
+    return (
+        f"{mensaje}\n\nIndicaciones de la persona que revisa el curso (tienen prioridad "
+        f"sobre el estilo, pero no sobre los requisitos):\n{indicaciones.strip()}"
+    )
+
+
 def temario(tema: str, publico: str) -> str:
     return f"""Diseña el temario de un minicurso.
 

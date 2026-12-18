@@ -70,3 +70,10 @@ ffmpeg 9.1, H.264 a 25 fps + AAC a 96 kbps, 1280×720.
 - Sincronía comprobada fotograma a fotograma: en las 15 diapositivas, el vídeo 0,3 s después de cada cambio coincide con el PNG esperado (diferencia media de 0,5 a 1,3 sobre 255), y 0,3 s antes del final se sigue viendo la última.
 - Con ffmpeg pude confirmar algo de la fase 3: la narración unida concatenando bytes se decodifica sin errores y dura lo mismo que calcula mutagen.
 - El informe suma todas las veces que se ha ejecutado cada pieza. Monté los vídeos dos veces y el informe enseña unos 20 s por lección en vez de 10. Es correcto como gasto real, pero para el "coste de un curso" del README tengo que generar uno limpio de principio a fin.
+
+## Fase 6: app de revisión (18 de diciembre de 2026)
+
+- Tests con el `AppTest` de Streamlit, sin navegador y sin red: carga del curso, aprobar y devolver a pendiente, una edición que no valida (no se guarda y se explica), una edición válida (la voz queda desactualizada y su botón de aprobar, desactivado) y una regeneración simulada.
+- Prueba a mano en el navegador con el curso real y las claves reales: aprobé el temario, regeneré la imagen de la lección 2 con Cloudflare (57,6 neuronas, 3 segundos) y el vídeo de esa lección pasó a desactualizado. Lo regeneré desde la app (11 segundos con ffmpeg) y volvió a poder aprobarse, ya con la imagen nueva.
+- Fallos de presentación que vi en el navegador y corregí: los botones se cortaban en pantallas estrechas con columnas fijas (ahora van en una fila flexible), la etiqueta del tiempo no cabía, la columna del coste quedaba fuera de la tabla y se veía el botón "Deploy" de Streamlit.
+- Un detalle de Streamlit que me costó: no deja cambiar el valor de un widget después de pintarlo, así que para cerrar el modo edición al guardar dejo una marca y la aplico al principio de la siguiente pasada.

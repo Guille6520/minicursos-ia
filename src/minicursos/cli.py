@@ -5,6 +5,8 @@
     uv run minicursos voz <carpeta> [--simulado]                # narración de cada lección
     uv run minicursos imagenes <carpeta> [--simulado]           # portada e imagen por lección
     uv run minicursos video <carpeta>                           # MP4 por lección con ffmpeg
+    uv run minicursos todo --tema "..." --publico "..."       # todo lo anterior seguido
+    uv run minicursos revisar                                   # app de revisión (Streamlit)
     uv run minicursos prueba-registro   # flujo simulado, sin red, para ver el informe
     uv run minicursos informe <carpeta>  # rehace el informe.json de un curso
 """
@@ -22,8 +24,14 @@ from minicursos.generacion.curso import cargar_curso, generar_texto_curso, nombr
 from minicursos.generacion.imagenes import generar_imagenes_curso
 from minicursos.generacion.voz import generar_voz_curso
 from minicursos.precios import TablaPrecios
-from minicursos.proveedores import curso_falso
 from minicursos.proveedores.base import llamar_registrando
+from minicursos.proveedores.fabrica import (
+    MODELO_AURA,
+    crear_imagen,
+    crear_proveedores,
+    crear_texto,
+    crear_voz,
+)
 from minicursos.proveedores.simulado import ImagenSimulada, TextoSimulado, VozSimulada
 from minicursos.registro import Registro, guardar_informe
 
@@ -62,7 +70,7 @@ def prueba_registro(carpeta: Path) -> Path:
     )
     imagen = ImagenSimulada(proveedor="cloudflare", modelo=ajustes.modelo_imagen)
     if ajustes.proveedor_voz == "cloudflare":
-        voz = VozSimulada(proveedor="cloudflare", modelo="@cf/deepgram/aura-2-es")
+        voz = VozSimulada(proveedor="cloudflare", modelo=MODELO_AURA)
     else:
         voz = VozSimulada(proveedor="edge", modelo=ajustes.voz_edge)
 
@@ -98,25 +106,7 @@ def generar(tema: str, publico: str, carpeta: Path | None, simulado: bool) -> Pa
     (carpeta / "llamadas.jsonl").unlink(missing_ok=True)
     registro = Registro(carpeta, TablaPrecios(datos), ajustes.secretos())
 
-    if simulado:
-        # Simula los modelos configurados para que el informe enseñe su coste aproximado
-        texto = TextoSimulado(
-            curso_falso.responder, proveedor="anthropic", modelo=ajustes.claude_modelo_borrador
-        )
-        texto_test = TextoSimulado(
-            curso_falso.responder, proveedor="anthropic", modelo=ajustes.claude_modelo_test
-        )
-    else:
-        # Importo aquí para que los tests y el modo simulado no dependan del SDK
-        from minicursos.proveedores.claude import ClaudeTexto
-
-        texto = ClaudeTexto(
-            ajustes.claude_modelo_borrador, ajustes.anthropic_api_key, ajustes.claude_esfuerzo
-        )
-        texto_test = ClaudeTexto(
-            ajustes.claude_modelo_test, ajustes.anthropic_api_key, ajustes.claude_esfuerzo
-        )
-
+    texto, texto_test = crear_texto(ajustes, simulado)
     curso = generar_texto_curso(tema, publico, carpeta, registro, texto, texto_test)
     print(f"Curso: {curso.temario.titulo}")
     for leccion, test in zip(curso.lecciones, curso.tests, strict=True):
@@ -130,28 +120,13 @@ def generar(tema: str, publico: str, carpeta: Path | None, simulado: bool) -> Pa
     return guardar_informe(registro, datos)
 
 
-def crear_proveedor_voz(ajustes, simulado: bool):
-    if simulado:
-        if ajustes.proveedor_voz == "cloudflare":
-            return VozSimulada(proveedor="cloudflare", modelo="@cf/deepgram/aura-2-es")
-        return VozSimulada(proveedor="edge", modelo=ajustes.voz_edge)
-    if ajustes.proveedor_voz == "cloudflare":
-        from minicursos.proveedores.cloudflare import ClienteCloudflare, CloudflareVoz
-
-        cliente = ClienteCloudflare(ajustes.cloudflare_account_id, ajustes.cloudflare_api_token)
-        return CloudflareVoz(cliente, voz=ajustes.voz_cloudflare)
-    from minicursos.proveedores.edge import EdgeVoz
-
-    return EdgeVoz(ajustes.voz_edge)
-
-
 def voz(carpeta: Path, simulado: bool) -> Path:
     ajustes = cargar_ajustes()
     datos = cargar_precios()
     curso = cargar_curso(carpeta)
     # El registro se añade al del texto: el informe es del curso entero
     registro = Registro(carpeta, TablaPrecios(datos), ajustes.secretos())
-    proveedor = crear_proveedor_voz(ajustes, simulado)
+    proveedor = crear_voz(ajustes, simulado)
 
     curso = generar_voz_curso(curso, carpeta, registro, proveedor)
     for a in curso.audios:
@@ -167,14 +142,7 @@ def imagenes(carpeta: Path, simulado: bool) -> Path:
     datos = cargar_precios()
     curso = cargar_curso(carpeta)
     registro = Registro(carpeta, TablaPrecios(datos), ajustes.secretos())
-    if simulado:
-        proveedor = ImagenSimulada(proveedor="cloudflare", modelo=ajustes.modelo_imagen)
-    else:
-        from minicursos.proveedores.cloudflare import ClienteCloudflare, CloudflareImagen
-
-        cliente = ClienteCloudflare(ajustes.cloudflare_account_id, ajustes.cloudflare_api_token)
-        proveedor = CloudflareImagen(cliente, modelo=ajustes.modelo_imagen)
-
+    proveedor = crear_imagen(ajustes, simulado)
     curso = generar_imagenes_curso(curso, carpeta, registro, proveedor)
     for im in curso.imagenes:
         print(f"  {im.pieza}: {im.archivo} ({im.ancho}x{im.alto})")
@@ -191,6 +159,34 @@ def video(carpeta: Path) -> Path:
     for ruta in generar_videos_curso(curso, carpeta, registro):
         print(f"  {ruta.relative_to(carpeta).as_posix()} ({duracion_video(ruta):.1f} s)")
     return guardar_informe(registro, datos)
+
+
+def todo(tema: str, publico: str, carpeta: Path | None, simulado: bool) -> Path:
+    from minicursos.generacion.completo import generar_curso_completo
+
+    ajustes = cargar_ajustes()
+    datos = cargar_precios()
+    carpeta = carpeta or ajustes.carpeta_salida / nombre_carpeta(tema)
+    carpeta.mkdir(parents=True, exist_ok=True)
+    (carpeta / "llamadas.jsonl").unlink(missing_ok=True)
+    registro = Registro(carpeta, TablaPrecios(datos), ajustes.secretos())
+    curso = generar_curso_completo(
+        tema, publico, carpeta, registro, crear_proveedores(ajustes, simulado),
+        avisar=lambda paso: print(f"- {paso}...", flush=True),
+    )
+    print(f"Curso: {curso.temario.titulo} en {carpeta}")
+    return guardar_informe(registro, datos)
+
+
+def revisar() -> int:
+    """Arranca la app de revisión. Es lo mismo que 'streamlit run src/minicursos/app.py'."""
+    import subprocess
+
+    from minicursos.config import RAIZ
+
+    app = Path(__file__).with_name("app.py")
+    # Desde la raíz del repo para que Streamlit lea .streamlit/config.toml
+    return subprocess.call([sys.executable, "-m", "streamlit", "run", str(app)], cwd=RAIZ)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -214,6 +210,14 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("video", help="monta un MP4 por lección con diapositivas y voz")
     p.add_argument("carpeta", type=Path)
 
+    p = sub.add_parser("todo", help="genera el curso entero: texto, voz, imágenes y vídeo")
+    p.add_argument("--tema", required=True)
+    p.add_argument("--publico", required=True)
+    p.add_argument("--carpeta", type=Path, default=None)
+    p.add_argument("--simulado", action="store_true", help="sin red: respuestas de prueba")
+
+    sub.add_parser("revisar", help="abre la app de revisión en el navegador")
+
     p = sub.add_parser("prueba-registro", help="flujo simulado sin red para ver el informe")
     p.add_argument("--carpeta", type=Path, default=Path("salida/prueba-registro"))
 
@@ -230,6 +234,10 @@ def main(argv: list[str] | None = None) -> int:
         ruta = imagenes(args.carpeta, args.simulado)
     elif args.orden == "video":
         ruta = video(args.carpeta)
+    elif args.orden == "todo":
+        ruta = todo(args.tema, args.publico, args.carpeta, args.simulado)
+    elif args.orden == "revisar":
+        return revisar()
     elif args.orden == "prueba-registro":
         # Empiezo de cero para que el informe no acumule pruebas anteriores
         (args.carpeta / "llamadas.jsonl").unlink(missing_ok=True)

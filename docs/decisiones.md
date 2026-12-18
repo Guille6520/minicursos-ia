@@ -76,6 +76,18 @@ Precios oficiales por millón de tokens, consultados el 18 de diciembre de 2026 
 - **Lo que me costó**: el demuxer `concat` de ffmpeg no respeta del todo la duración de la última imagen. El truco de repetirla que aparece en muchas guías, con ffmpeg 9.1, alarga el vídeo lo que dura la última diapositiva (30 s de más en una prueba) y `-shortest` no lo recorta. Sin el truco, en una lección real la pista de vídeo se quedaba 3 s corta. La solución que funciona en los dos casos: alargar la última imagen con el filtro `tpad` y cortar con `-t` a la duración exacta de la narración.
 - **Compruebo la sincronía de forma automática**: saco un fotograma del vídeo 0,3 s después de cada cambio y lo comparo con el PNG que debería verse. Una diapositiva correcta da una diferencia media de 0,5 a 1,3 (sobre 255); una equivocada daría decenas. Hay un test que lo hace con diapositivas de colores, y la CI instala ffmpeg para ejecutarlo.
 
+## Revisión humana con Streamlit
+
+- **Streamlit** (1.68) porque la app de revisión es una herramienta interna: me da audio, vídeo, formularios y tablas en Python, sin escribir frontend. Si el producto creciera, la parte de revisión la haría en la plataforma de formación de la empresa; la lógica (`revision.py`, `generacion/regenerar.py`) no depende de Streamlit.
+- **Cada pieza tiene su estado** (pendiente o aprobada) en `revision.json`, junto al curso. Las piezas son el temario, la portada y, por lección, el texto, el test, la imagen, la voz y el vídeo: 17 en un curso de 3 lecciones.
+- **Lo que más pensé fueron las dependencias.** Si edito el texto de una lección, su narración ya no dice lo mismo y su vídeo tampoco: quedan "desactualizadas" y la app no deja aprobarlas hasta regenerarlas. El test de esa lección no se regenera solo, pero vuelve a pendiente con un aviso para que alguien compruebe que las preguntas siguen cuadrando. Un cambio de imagen o de voz desactualiza el vídeo; uno de temario, toda la voz y todos los vídeos.
+- **Las ediciones pasan por las mismas reglas que lo que genera el modelo** (palabras por lección, puntos clave cortos, cuatro opciones distintas). Si no cumplen, no se guardan y la app dice por qué.
+- **Regenerar admite indicaciones** ("frases más cortas", "más ejemplos de carretillas") que se añaden al prompt. Una imagen se corrige editando su descripción y regenerando.
+- **El temario no se regenera, solo se edita**: un temario nuevo cambiaría las lecciones de arriba abajo, y eso ya es otro curso.
+- **Las regeneraciones pasan por el mismo registro de coste.** El informe enseña lo que ha costado el curso hasta ese momento, revisión incluida.
+- **La app genera también cursos nuevos** desde la barra lateral, y tiene un modo simulado para enseñarla sin claves ni gasto.
+- **La creación de proveedores está en un solo sitio** (`proveedores/fabrica.py`), para que la CLI y la app generen con los mismos modelos.
+
 ## Pendiente de decidir
 
 - Streamlit para la app de revisión (fase 6).
