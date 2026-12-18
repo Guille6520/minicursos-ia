@@ -30,7 +30,7 @@ def _contar_tokens(texto: str) -> int:
 class TextoSimulado:
     def __init__(
         self,
-        respuestas: list[str] | Callable[[str, str], str] | None = None,
+        respuestas: list[str] | Callable[[str, str, dict | None], str] | None = None,
         fallos_iniciales: int = 0,
         proveedor: str = "simulado",
         modelo: str = "texto-simulado",
@@ -44,7 +44,12 @@ class TextoSimulado:
         self.llamadas: list[tuple[str, str]] = []
 
     def generar_texto(
-        self, sistema: str, mensaje: str, *, max_tokens: int = 4000
+        self,
+        sistema: str,
+        mensaje: str,
+        *,
+        esquema: dict | None = None,
+        max_tokens: int = 16000,
     ) -> RespuestaTexto:
         self.llamadas.append((sistema, mensaje))
         if self._fallos_pendientes > 0:
@@ -52,7 +57,7 @@ class TextoSimulado:
             raise ErrorSimulado("fallo provocado en el proveedor simulado")
 
         if callable(self._respuestas):
-            texto = self._respuestas(sistema, mensaje)
+            texto = self._respuestas(sistema, mensaje, esquema)
         else:
             # Va devolviendo las respuestas en orden y repite la última cuando se acaban
             i = min(len(self.llamadas) - 1, len(self._respuestas) - 1)

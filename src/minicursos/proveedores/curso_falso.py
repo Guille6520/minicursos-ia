@@ -1,0 +1,85 @@
+"""Respuestas falsas pero válidas para generar un curso entero sin red.
+
+Sirven para los tests y para la orden "generar --simulado", que deja ver el flujo
+completo y el formato de curso.json sin gastar nada.
+"""
+
+from __future__ import annotations
+
+import re
+
+from minicursos.esquemas import (
+    Leccion,
+    LeccionPlan,
+    Pregunta,
+    Seccion,
+    Temario,
+    TestLeccion,
+)
+
+# 4 secciones de 100 palabras = 400 palabras por lección
+_FRASE = "Antes de mover una carga compruebo el peso, el camino y el punto de apoyo. "
+_TEXTO_SECCION = " ".join([_FRASE.strip()] * 7) + " " + "Lo repaso cada mañana sin excepción."
+
+
+def temario_falso(tema: str) -> Temario:
+    return Temario(
+        titulo=tema,
+        descripcion=f"Curso de prueba sobre {tema}.",
+        objetivos=["Identificar riesgos", "Aplicar medidas", "Comprobar el entorno"],
+        lecciones=[
+            LeccionPlan(
+                numero=n, titulo=f"Lección de prueba {n}",
+                objetivos=["Identificar un riesgo", "Aplicar una medida"],
+            )
+            for n in (1, 2, 3)
+        ],
+        descripcion_portada="A tidy warehouse aisle with safety markings",
+    )
+
+
+def leccion_falsa(numero: int) -> Leccion:
+    return Leccion(
+        numero=numero,
+        titulo=f"Lección de prueba {numero}",
+        secciones=[
+            Seccion(
+                titulo=f"Sección {i}", texto=_TEXTO_SECCION,
+                puntos_clave=["Comprueba el peso", "Despeja el camino"],
+            )
+            for i in range(1, 5)
+        ],
+        descripcion_imagen="A warehouse worker lifting a box with straight back",
+    )
+
+
+def test_falso(numero: int) -> TestLeccion:
+    return TestLeccion(
+        numero=numero,
+        preguntas=[
+            Pregunta(
+                enunciado=f"Pregunta de prueba número {i}?",
+                opciones=["Opción A", "Opción B", "Opción C", "Opción D"],
+                correcta=i % 4,
+                explicacion="Porque lo dice la lección de prueba.",
+            )
+            for i in range(5)
+        ],
+    )
+
+
+test_falso.__test__ = False  # que pytest no la confunda con un test
+
+
+def responder(sistema: str, mensaje: str, esquema: dict | None) -> str:
+    """Decide qué devolver según el esquema que se pide."""
+    titulo = (esquema or {}).get("title")
+    numero = int(m.group(1)) if (m := re.search(r"lecci[oó]n (\d)", mensaje)) else 1
+    if titulo == "Temario":
+        tema = re.search(r"Tema: (.+)", mensaje)
+        return temario_falso(tema.group(1) if tema else "Curso de prueba").model_dump_json()
+    if titulo == "Leccion":
+        return leccion_falsa(numero).model_dump_json()
+    if titulo == "TestLeccion":
+        return test_falso(numero).model_dump_json()
+    return "Texto de prueba."

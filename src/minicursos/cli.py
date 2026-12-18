@@ -1,5 +1,7 @@
 """Línea de comandos.
 
+    uv run minicursos generar --tema "..." --publico "..."   # genera el texto del curso
+    uv run minicursos generar ... --simulado                  # lo mismo, sin red ni gasto
     uv run minicursos prueba-registro   # flujo simulado, sin red, para ver el informe
     uv run minicursos informe <carpeta>  # rehace el informe.json de un curso
 """
@@ -12,7 +14,9 @@ import sys
 from pathlib import Path
 
 from minicursos.config import cargar_ajustes, cargar_precios
+from minicursos.generacion.curso import generar_texto_curso, nombre_carpeta
 from minicursos.precios import TablaPrecios
+from minicursos.proveedores import curso_falso
 from minicursos.proveedores.base import llamar_registrando
 from minicursos.proveedores.simulado import ImagenSimulada, TextoSimulado, VozSimulada
 from minicursos.registro import Registro, guardar_informe
@@ -79,9 +83,54 @@ def prueba_registro(carpeta: Path) -> Path:
     return guardar_informe(registro, datos)
 
 
+def generar(tema: str, publico: str, carpeta: Path | None, simulado: bool) -> Path:
+    ajustes = cargar_ajustes()
+    datos = cargar_precios()
+    carpeta = carpeta or ajustes.carpeta_salida / nombre_carpeta(tema)
+    carpeta.mkdir(parents=True, exist_ok=True)
+    # Cada generación empieza con su registro limpio; si quiero conservar uno, cambio de carpeta
+    (carpeta / "llamadas.jsonl").unlink(missing_ok=True)
+    registro = Registro(carpeta, TablaPrecios(datos), ajustes.secretos())
+
+    if simulado:
+        # Simula los modelos configurados para que el informe enseñe su coste aproximado
+        texto = TextoSimulado(
+            curso_falso.responder, proveedor="anthropic", modelo=ajustes.claude_modelo_borrador
+        )
+        texto_test = TextoSimulado(
+            curso_falso.responder, proveedor="anthropic", modelo=ajustes.claude_modelo_test
+        )
+    else:
+        # Importo aquí para que los tests y el modo simulado no dependan del SDK
+        from minicursos.proveedores.claude import ClaudeTexto
+
+        texto = ClaudeTexto(
+            ajustes.claude_modelo_borrador, ajustes.anthropic_api_key, ajustes.claude_esfuerzo
+        )
+        texto_test = ClaudeTexto(
+            ajustes.claude_modelo_test, ajustes.anthropic_api_key, ajustes.claude_esfuerzo
+        )
+
+    curso = generar_texto_curso(tema, publico, carpeta, registro, texto, texto_test)
+    print(f"Curso: {curso.temario.titulo}")
+    for leccion, test in zip(curso.lecciones, curso.tests, strict=True):
+        print(
+            f"  Lección {leccion.numero}: {leccion.titulo} "
+            f"({leccion.palabras} palabras, {len(leccion.secciones)} secciones, "
+            f"{len(test.preguntas)} preguntas)"
+        )
+    return guardar_informe(registro, datos)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="minicursos")
     sub = parser.add_subparsers(dest="orden", required=True)
+
+    p = sub.add_parser("generar", help="genera temario, lecciones y test")
+    p.add_argument("--tema", required=True)
+    p.add_argument("--publico", required=True)
+    p.add_argument("--carpeta", type=Path, default=None)
+    p.add_argument("--simulado", action="store_true", help="sin red: respuestas de prueba")
 
     p = sub.add_parser("prueba-registro", help="flujo simulado sin red para ver el informe")
     p.add_argument("--carpeta", type=Path, default=Path("salida/prueba-registro"))
@@ -91,7 +140,9 @@ def main(argv: list[str] | None = None) -> int:
 
     args = parser.parse_args(argv)
 
-    if args.orden == "prueba-registro":
+    if args.orden == "generar":
+        ruta = generar(args.tema, args.publico, args.carpeta, args.simulado)
+    elif args.orden == "prueba-registro":
         # Empiezo de cero para que el informe no acumule pruebas anteriores
         (args.carpeta / "llamadas.jsonl").unlink(missing_ok=True)
         ruta = prueba_registro(args.carpeta)

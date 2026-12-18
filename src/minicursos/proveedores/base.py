@@ -19,6 +19,9 @@ from minicursos.registro import Operacion, Registro
 class RespuestaTexto:
     texto: str
     uso: Uso = field(default_factory=Uso)
+    # Por qué paró el modelo. Todo lo que no sea "end_turn" (se quedó sin tokens, se negó)
+    # significa que la respuesta no está completa.
+    motivo_fin: str = "end_turn"
 
 
 @dataclass
@@ -40,8 +43,15 @@ class ProveedorTexto(Protocol):
     modelo: str
 
     def generar_texto(
-        self, sistema: str, mensaje: str, *, max_tokens: int = 4000
-    ) -> RespuestaTexto: ...
+        self,
+        sistema: str,
+        mensaje: str,
+        *,
+        esquema: dict | None = None,
+        max_tokens: int = 16000,
+    ) -> RespuestaTexto:
+        """Si se pasa un esquema JSON, la respuesta tiene que ser un JSON que lo cumpla."""
+        ...
 
 
 class ProveedorImagen(Protocol):
