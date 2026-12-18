@@ -6,6 +6,7 @@ Después de cada pieza se guarda curso.json. Si algo falla a mitad, lo ya genera
 
 from __future__ import annotations
 
+import random
 import re
 import unicodedata
 from pathlib import Path
@@ -21,6 +22,29 @@ def nombre_carpeta(tema: str) -> str:
     """'Prevención de riesgos en almacén' -> 'prevencion-de-riesgos-en-almacen'."""
     sin_tildes = unicodedata.normalize("NFKD", tema).encode("ascii", "ignore").decode()
     return re.sub(r"[^a-z0-9]+", "-", sin_tildes.lower()).strip("-") or "curso"
+
+
+def repartir_correctas(test: TestLeccion, semilla: str) -> TestLeccion:
+    """Recoloca la opción correcta de cada pregunta para que no caiga casi siempre en el
+    mismo sitio. Los modelos tienden a ponerla en la segunda posición; pedírselo en el
+    prompt no basta, así que lo hago en código.
+
+    Las cuatro posiciones salen al menos una vez en cada test. La semilla hace que el
+    resultado sea siempre el mismo para el mismo curso.
+    """
+    azar = random.Random(semilla)
+    posiciones = [0, 1, 2, 3]
+    azar.shuffle(posiciones)
+    while len(posiciones) < len(test.preguntas):
+        posiciones.append(azar.randrange(4))
+
+    preguntas = []
+    for pregunta, destino in zip(test.preguntas, posiciones, strict=False):
+        correcta = pregunta.opciones[pregunta.correcta]
+        resto = [o for i, o in enumerate(pregunta.opciones) if i != pregunta.correcta]
+        resto.insert(destino, correcta)
+        preguntas.append(pregunta.model_copy(update={"opciones": resto, "correcta": destino}))
+    return test.model_copy(update={"preguntas": preguntas})
 
 
 def guardar_curso(curso: Curso, carpeta: Path) -> Path:
@@ -67,7 +91,7 @@ def generar_texto_curso(
             prompts.SISTEMA, prompts.test(curso.temario, leccion),
         )
         test.numero = leccion.numero
-        curso.tests.append(test)
+        curso.tests.append(repartir_correctas(test, f"{tema}-{leccion.numero}"))
         guardar_curso(curso, carpeta)
 
     return curso

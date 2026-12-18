@@ -13,6 +13,7 @@ import json
 import sys
 from pathlib import Path
 
+from minicursos.calidad import avisos_test
 from minicursos.config import cargar_ajustes, cargar_precios
 from minicursos.generacion.curso import generar_texto_curso, nombre_carpeta
 from minicursos.precios import TablaPrecios
@@ -119,6 +120,8 @@ def generar(tema: str, publico: str, carpeta: Path | None, simulado: bool) -> Pa
             f"({leccion.palabras} palabras, {len(leccion.secciones)} secciones, "
             f"{len(test.preguntas)} preguntas)"
         )
+        for aviso in avisos_test(test):
+            print(f"    Aviso para la revisión: {aviso}")
     return guardar_informe(registro, datos)
 
 

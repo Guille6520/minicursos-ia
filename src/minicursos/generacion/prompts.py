@@ -19,7 +19,9 @@ abstractas.
 
 No te inventes normativa: no cites artículos, decretos ni cifras legales concretas salvo \
 que estés seguro de que existen y siguen en vigor. Si hace falta, remite a la evaluación \
-de riesgos y a los procedimientos de la propia empresa.
+de riesgos y a los procedimientos de la propia empresa. Lo mismo con las reglas que \
+cambian de una empresa a otra (prioridades de paso, velocidades, pesos máximos, quién \
+puede hacer qué): no las des como norma general, di que se siga lo que marque la empresa.
 
 Responde solo con el JSON que se te pide."""
 
@@ -44,18 +46,28 @@ def leccion(t: Temario, plan: LeccionPlan, anteriores: list[Leccion], publico: s
         for x in anteriores
     ) or "- Ninguna, es la primera."
     objetivos = "\n".join(f"- {o}" for o in plan.objetivos)
+    temario_completo = "\n".join(f"{x.numero}. {x.titulo}" for x in t.lecciones)
+    if plan.numero < len(t.lecciones):
+        siguiente = t.lecciones[plan.numero]
+        cierre = f'Si al final anuncias la siguiente lección, es "{siguiente.titulo}".'
+    else:
+        cierre = "Es la última lección: no anuncies ninguna más."
 
     return f"""Escribe la lección {plan.numero} del curso "{t.titulo}".
 
 Público: {publico}
-Título de la lección: {plan.titulo}
-Objetivos de la lección:
+Temario completo:
+{temario_completo}
+
+Título de esta lección: {plan.titulo}
+Objetivos de esta lección:
 {objetivos}
 
 Lecciones ya escritas (no repitas su contenido):
 {resumen_anteriores}
 
 Requisitos:
+- {cierre}
 - Entre {PALABRAS_MIN} y {PALABRAS_MAX} palabras en total, unas 400, repartidas en 3 a 5 \
 secciones.
 - El texto de cada sección se va a leer en voz alta: frases cortas, sin listas, sin \
@@ -80,6 +92,9 @@ Requisitos:
 - Pregunta por lo que hay que hacer en una situación, no por definiciones de memoria.
 - Las opciones incorrectas deben ser creíbles (errores típicos), no absurdas.
 - No uses "todas las anteriores" ni "ninguna de las anteriores".
-- Reparte la posición de la respuesta correcta entre las preguntas.
-- "correcta" es el índice de la opción correcta, empezando en 0.
-- La explicación dice por qué la correcta lo es y en qué falla la trampa más tentadora."""
+- Las cuatro opciones de una pregunta tienen una longitud y un nivel de detalle \
+parecidos. La correcta no puede ser la más larga ni la única con matices.
+- "correcta" es el índice de la opción correcta, empezando en 0. El orden de las opciones \
+se baraja después, así que no te preocupes por repartirlo.
+- La explicación dice por qué la correcta lo es y en qué falla la trampa más tentadora. \
+No menciones letras ni posiciones de las opciones."""

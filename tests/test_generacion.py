@@ -97,3 +97,34 @@ def test_cli_generar_simulado(tmp_path, capsys):
     assert (carpeta / "curso.json").exists()
     informe = json.loads((carpeta / "informe.json").read_text(encoding="utf-8"))
     assert informe["total"]["coste_usd"] > 0
+
+
+def test_repartir_correctas_cubre_las_cuatro_posiciones():
+    from minicursos.generacion.curso import repartir_correctas
+    from minicursos.proveedores.curso_falso import test_falso
+
+    original = test_falso(1)
+    # Todas las correctas en la misma posición, como hacen a veces los modelos
+    for p in original.preguntas:
+        p.correcta = 1
+    repartido = repartir_correctas(original, "semilla")
+
+    assert {p.correcta for p in repartido.preguntas} == {0, 1, 2, 3}
+    for antes, despues in zip(original.preguntas, repartido.preguntas, strict=True):
+        # La respuesta correcta sigue siendo el mismo texto y no se pierde ninguna opción
+        assert despues.opciones[despues.correcta] == antes.opciones[antes.correcta]
+        assert sorted(despues.opciones) == sorted(antes.opciones)
+    # Misma semilla, mismo resultado
+    assert repartir_correctas(original, "semilla") == repartido
+
+
+def test_prompt_de_leccion_lleva_temario_y_cierre():
+    from minicursos.generacion import prompts
+    from minicursos.proveedores.curso_falso import temario_falso
+
+    t = temario_falso("Tema de prueba")
+    p1 = prompts.leccion(t, t.lecciones[0], [], "operarios")
+    assert "3. Lección de prueba 3" in p1
+    assert 'es "Lección de prueba 2"' in p1
+    p3 = prompts.leccion(t, t.lecciones[2], [], "operarios")
+    assert "última lección" in p3
