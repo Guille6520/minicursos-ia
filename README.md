@@ -139,7 +139,7 @@ python -m uv run pytest   # 83 tests, sin red: los proveedores son simulados
 | `minicursos revisar` | Abre la app de revisión en el navegador |
 | `minicursos exportar salida/<curso>` | Exporta lo aprobado: web, Moodle XML y SCORM 1.2 |
 | `minicursos generar`, `voz`, `imagenes`, `video` | Cada fase por separado |
-| `--simulado` | Todo lo anterior sin red ni gasto, con respuestas de prueba |
+| `--simulado` | En `todo`, `generar`, `voz` e `imagenes`: lo mismo sin red ni gasto, con respuestas de prueba |
 
 Las órdenes se ejecutan con `python -m uv run`, por ejemplo `python -m uv run minicursos revisar`.
 
