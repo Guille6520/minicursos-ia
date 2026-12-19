@@ -163,3 +163,7 @@ docs/                decisiones, notas de las pruebas, capturas y un recorte de 
 ```
 
 Las claves solo viven en `.env`, que no se sube al repositorio. El registro tacha cualquier clave que aparezca en un mensaje de error antes de escribirlo en disco.
+
+## Licencia
+
+El código está bajo licencia [MIT](LICENSE).
