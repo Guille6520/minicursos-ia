@@ -102,7 +102,7 @@ Los detalles y las cifras están en [docs/notas-pruebas.md](docs/notas-pruebas.m
 - **La respuesta correcta se delata por ser la más larga.**
   - Pasó en 12 de 15 preguntas con Haiku y en 13 de 15 con Sonnet, aunque el prompt lo prohíbe.
   - No lo he resuelto con el modelo: el código marca esas preguntas y quien revisa las corrige. En el curso de ejemplo hubo que corregir 8.
-- **La respuesta correcta caía casi siempre en la segunda opción.** Pedirlo en el prompt no bastó, así que la posición la reparte el código.
+- **La respuesta correcta caía en la segunda opción en 8 de 15 preguntas.** Pedirlo en el prompt no bastó, así que la posición la reparte el código.
 - **El demuxer `concat` de ffmpeg y la última diapositiva.**
   - El truco de repetir la última imagen, que recomiendan muchas guías, alargaba el vídeo 30 segundos.
   - Sin el truco, en una lección el vídeo se quedaba 3 segundos corto.

@@ -59,7 +59,7 @@ Precios oficiales por millón de tokens, consultados el 18 de diciembre de 2026 
 ## Diseño del curso
 
 - **Cada sección de una lección es una diapositiva.** El texto de la sección es lo que se narra y sus puntos clave lo que se ve. Así la voz y el vídeo salen del mismo dato y no se desincronizan.
-- **La posición de la respuesta correcta la reparto en código**, porque los modelos tienden a ponerla casi siempre en la segunda opción y pedirles lo contrario no bastó.
+- **La posición de la respuesta correcta la reparto en código**, porque el modelo la ponía en la segunda opción en 8 de 15 preguntas y pedirles lo contrario no bastó.
 
 ## Medición del coste
 
