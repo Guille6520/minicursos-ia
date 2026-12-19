@@ -57,15 +57,17 @@ Cada proveedor está detrás de una interfaz pequeña (`generar_texto`, `generar
 
 ## Coste y tiempo de un curso real
 
-Generé el curso de ejemplo de principio a fin con `minicursos todo` el 18 de diciembre de 2026. Todas las cifras salen de [informe_generacion.json](ejemplos/prevencion-riesgos-almacen/informe_generacion.json) y de [llamadas.jsonl](ejemplos/prevencion-riesgos-almacen/llamadas.jsonl).
+Generé el curso de ejemplo de principio a fin con `minicursos todo` el 18 de diciembre de 2026. Las cifras de la tabla salen de [informe_generacion.json](ejemplos/prevencion-riesgos-almacen/informe_generacion.json); cada llamada, una por línea, está en [llamadas.jsonl](ejemplos/prevencion-riesgos-almacen/llamadas.jsonl).
 
 | Pieza | Modelo | Llamadas | Segundos | Coste |
 |---|---|---|---|---|
-| Temario, 3 lecciones y 3 tests | Claude Haiku 5.5 | 8 (una repetida) | 72,5 | 0,0081 € |
-| Narración (15 diapositivas, 6.710 caracteres) | Edge TTS | 15 | 92,7 | 0 € |
-| Portada y 3 imágenes | flux-1-schnell | 4 | 15,7 | 0,0024 € a precio de lista |
-| 3 vídeos | ffmpeg, en local | 3 | 34,8 | 0 € |
-| **Total** | | **30** | **215,8** | **0,0104 €** |
+| Temario, 3 lecciones y 3 tests | Claude Haiku 5.5 | 8 (una repetida) | 72,52 | 0,00807 € |
+| Narración (15 diapositivas, 6.710 caracteres) | Edge TTS | 15 | 92,75 | 0 € |
+| Portada y 3 imágenes | flux-1-schnell | 4 | 15,73 | 0,00237 € a precio de lista |
+| 3 vídeos | ffmpeg, en local | 3 | 34,80 | 0 € |
+| **Total** | | **30** | **215,80** | **0,01044 €** |
+
+En la revisión regeneré las 15 voces y los 3 vídeos: 18 llamadas más, 96 segundos y 0 €. Por eso `llamadas.jsonl` tiene 48 líneas, las 30 de la generación y esas 18.
 
 - **Tiempo de reloj** de principio a fin: **3,7 minutos**. Es algo más que la suma de las llamadas por el trabajo local entre ellas.
 - **La llamada repetida:** la lección 2 salió con 270 palabras, Pydantic la rechazó y el reintento ya cumplía. Ese intento fallido costó 0,0007 € y está en el informe.
