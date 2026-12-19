@@ -19,7 +19,9 @@ Ninguna pieza se publica sin que una persona la apruebe, y cada llamada a un mod
 
 Producir un curso de formación lleva más de un mes en muchas empresas: guion, revisión, locución, vídeo y montaje en la plataforma. Quería comprobar si se puede bajar a 24 horas sin perder el control de lo que se publica, y con el coste medido en lugar de estimado.
 
-El curso de ejemplo de este repositorio se generó entero en **3,7 minutos** y costó **0,0104 €** a precio de lista. Así, de las 24 horas casi todo el tiempo queda para lo que no se debe automatizar: que una persona lea, corrija y apruebe.
+El curso de ejemplo de este repositorio se generó entero en **3,7 minutos** y costó **0,0104 €** a precio de lista.
+
+**Conclusión:** generar el curso ya no es el cuello de botella, y eso está medido. Lo que decide si se llega a 24 horas es la revisión humana, y esa todavía no la he cronometrado con nadie ajeno al proyecto.
 
 - **Curso de ejemplo:** [ejemplos/prevencion-riesgos-almacen](ejemplos/prevencion-riesgos-almacen). Incluye la web exportada, las preguntas para Moodle, el informe de coste y el registro de cada llamada.
 - **Verlo en el navegador:** https://guille6520.github.io/minicursos-ia/ejemplos/prevencion-riesgos-almacen/web/
@@ -75,7 +77,6 @@ En la revisión regeneré las 15 voces y los 3 vídeos: 18 llamadas más, 96 seg
 - **La llamada repetida:** la lección 2 salió con 270 palabras, Pydantic la rechazó y el reintento ya cumplía. Ese intento fallido costó 0,0007 € y está en el informe.
 - **Las imágenes:** gastaron 230 neuronas. Las primeras 10.000 de cada día son gratis en Cloudflare, así que en la práctica el curso costó **0,0081 €**.
 - **Revisión:** la hice en la app. Corregí una evaluación que la lección prometía y el test no hacía, un «una palé», una frecuencia de repaso dada como norma general y las 8 preguntas en las que la respuesta correcta se delataba por larga. Regenerar las voces y los vídeos afectados llevó 96 segundos y no costó nada. Lo que cambié está en [revision.json](ejemplos/prevencion-riesgos-almacen/revision.json).
-- **Lo que no he medido:** el tiempo de la persona que revisa. Un curso así se lee en un rato, pero no lo he cronometrado con nadie ajeno al proyecto.
 
 ### De dónde salen los precios
 
