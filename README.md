@@ -1,5 +1,7 @@
 # Minicursos con IA y revisión humana
 
+Un minicurso de tres lecciones con texto, test, imágenes, voz y vídeo, generado en **3,7 minutos** por **0,01 €** y revisado por una persona antes de publicarse. Lo hice pensando en equipos de formación que hoy tardan más de un mes en sacar un curso.
+
 Le doy al generador un tema y un público, por ejemplo «Prevención de riesgos en almacén» para operarios nuevos, y me devuelve un minicurso de tres lecciones. Cada curso incluye:
 
 - el temario;
