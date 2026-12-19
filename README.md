@@ -57,7 +57,7 @@ En la revisión regeneré las 15 voces y los 3 vídeos: 18 llamadas más, 96 seg
 - **Tiempo de reloj** de principio a fin: **3,7 minutos**. Es algo más que la suma de las llamadas por el trabajo local entre ellas.
 - **La llamada repetida:** la lección 2 salió con 270 palabras, Pydantic la rechazó y el reintento ya cumplía. Ese intento fallido costó 0,0007 € y está en el informe.
 - **Las imágenes:** gastaron 230 neuronas. Las primeras 10.000 de cada día son gratis en Cloudflare, así que en la práctica el curso costó **0,0081 €**.
-- **Revisión:** la hice en la app. Corregí una evaluación que la lección prometía y el test no hacía, un «una palé», una frecuencia de repaso dada como norma general y las 8 preguntas en las que la respuesta correcta se delataba por larga. Regenerar las voces y los vídeos afectados llevó 96 segundos y no costó nada. Lo que cambié está en [revision.json](ejemplos/prevencion-riesgos-almacen/revision.json).
+- **Revisión:** la hice en la app. Corregí una evaluación que la lección prometía y el test no hacía, un «una palé», una frecuencia de repaso dada como norma general y las 8 preguntas en las que la respuesta correcta se delataba por larga. Regenerar las voces y los vídeos afectados llevó 96 segundos y no costó nada. Qué piezas edité y cuáles regeneré está en [revision.json](ejemplos/prevencion-riesgos-almacen/revision.json), y el detalle de cada corrección, en [docs/notas-pruebas.md](docs/notas-pruebas.md).
 
 ### De dónde salen los precios
 
