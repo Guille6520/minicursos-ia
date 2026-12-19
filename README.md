@@ -145,23 +145,6 @@ Las órdenes se ejecutan con `python -m uv run`, por ejemplo `python -m uv run m
 
 La app tiene también un modo simulado, para enseñarla sin claves.
 
-## Estructura
-
-```
-src/minicursos/
-  proveedores/     Claude, Cloudflare, Edge y los simulados, detrás de la misma interfaz
-  generacion/      temario, lecciones, tests, voz, imágenes, regeneración por pieza
-  esquemas.py      las reglas del curso, en Pydantic
-  registro.py      el registro de cada llamada y el informe de coste
-  revision.py      estados de revisión y dependencias entre piezas
-  video.py         diapositivas con Pillow y montaje con ffmpeg
-  exportar.py      web estática, Moodle XML y SCORM 1.2
-  app.py           la app de revisión en Streamlit
-config/precios.toml  precios oficiales con su fuente y fecha
-ejemplos/            un curso real, aprobado y exportado
-docs/                decisiones, notas de las pruebas, capturas y un recorte de vídeo
-```
-
 Las claves solo viven en `.env`, que no se sube al repositorio. El registro tacha cualquier clave que aparezca en un mensaje de error antes de escribirlo en disco.
 
 ## Licencia
