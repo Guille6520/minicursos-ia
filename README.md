@@ -2,16 +2,7 @@
 
 Un minicurso de tres lecciones con texto, test, imágenes, voz y vídeo, generado en **3,7 minutos** por **0,01 €** y revisado por una persona antes de publicarse. Lo hice pensando en equipos de formación que hoy tardan más de un mes en sacar un curso.
 
-Le doy al generador un tema y un público, por ejemplo «Prevención de riesgos en almacén» para operarios nuevos, y me devuelve un minicurso de tres lecciones. Cada curso incluye:
-
-- el temario;
-- el texto de cada lección;
-- un test con explicaciones;
-- imágenes;
-- narración en voz;
-- un vídeo por lección.
-
-Ninguna pieza se publica sin que una persona la apruebe, y cada llamada a un modelo queda medida en tokens, segundos y euros.
+Le doy un tema y un público, por ejemplo «Prevención de riesgos en almacén» para operarios nuevos, y me devuelve el temario, el texto de cada lección, un test con explicaciones, imágenes, narración y un vídeo por lección. Cada llamada a un modelo queda medida en tokens, segundos y euros.
 
 ![Recorrido por la app de revisión](docs/img/recorrido.gif)
 
