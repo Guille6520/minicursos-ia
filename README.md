@@ -29,26 +29,7 @@ El curso de ejemplo de este repositorio se generó entero en **3,7 minutos** y c
 
 ## Cómo funciona
 
-```mermaid
-flowchart LR
-    A["Tema y público"] --> B["Temario<br/>Claude Haiku 5.5"]
-    B --> C["3 lecciones<br/>Claude Haiku 5.5"]
-    C --> D["3 tests<br/>Claude Haiku 5.5"]
-    C --> E["Narración por diapositiva<br/>Edge TTS"]
-    B --> F["Portada e imágenes<br/>flux-1-schnell en Cloudflare"]
-    C --> F
-    E --> G["Vídeo por lección<br/>Pillow + ffmpeg"]
-    F --> G
-    D --> H{"Revisión humana<br/>app en Streamlit"}
-    G --> H
-    H -- "editar o regenerar" --> H
-    H -- "solo lo aprobado" --> I["Web estática<br/>Moodle XML<br/>SCORM 1.2"]
-    B -.-> R[("Registro de cada llamada<br/>tokens, segundos, euros")]
-    C -.-> R
-    D -.-> R
-    E -.-> R
-    F -.-> R
-```
+![Flujo: tema, texto con Claude, voz e imágenes, vídeo con ffmpeg, revisión humana y exportación](docs/img/flujo.png)
 
 - **Texto.** Claude genera el temario, las lecciones y los tests como JSON con salida estructurada. Pydantic comprueba las reglas del curso: 3 lecciones, de 320 a 520 palabras cada una, 5 preguntas con 4 opciones y puntos clave cortos. Si la respuesta no cumple, se reintenta una vez enseñándole al modelo el error.
 - **Diapositivas.** Cada sección de una lección es una diapositiva. Su texto es lo que se narra y sus puntos clave lo que se ve, así que voz y vídeo salen del mismo dato.
