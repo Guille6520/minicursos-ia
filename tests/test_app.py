@@ -99,3 +99,16 @@ def test_regenerar_una_imagen_en_simulado(salida):
     assert revision(salida)["leccion_2.imagen"]["regeneraciones"] == 1
     llamadas = (salida / "llamadas.jsonl").read_text(encoding="utf-8").splitlines()
     assert sum('"leccion_2.imagen"' in x for x in llamadas) == 2
+
+
+def test_darle_el_test_a_otro_modelo(salida):
+    at = abrir()
+    assert any("Ningún otro modelo" in x.value for x in at.info)
+    at.button(key="probar_leccion_1.test").click().run()
+    assert not at.exception, at.exception
+    assert any("Prueba con" in x.value and "con la lección, 5 de 5" in x.value
+               for x in at.caption)
+    # La prueba se paga como cualquier otra llamada y no cambia el estado del test
+    llamadas = (salida / "llamadas.jsonl").read_text(encoding="utf-8")
+    assert "leccion_1.prueba_test" in llamadas
+    assert revision(salida)["leccion_1.test"]["estado"] == "pendiente"

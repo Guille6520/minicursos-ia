@@ -26,6 +26,7 @@ El curso de ejemplo de este repositorio se generó entero en **3,7 minutos** y c
 </picture>
 
 - **Texto.** Claude genera el temario, las lecciones y los tests como JSON con salida estructurada. Pydantic comprueba las reglas del curso: 3 lecciones, de 320 a 520 palabras cada una, 5 preguntas con 4 opciones y puntos clave cortos. Si la respuesta no cumple, se reintenta una vez enseñándole al modelo el error.
+- **Prueba del test.** Otro modelo responde cada test dos veces sin ver la solución: sin la lección y con ella. Si acierta sin leerla, la pregunta mide sentido común; si falla con la lección delante, la pregunta es ambigua o la clave está mal. Son avisos para quien revisa, no un filtro.
 - **Diapositivas.** Cada sección de una lección es una diapositiva. Su texto es lo que se narra y sus puntos clave lo que se ve, así que voz y vídeo salen del mismo dato.
 - **Voz.** Se genera un MP3 por diapositiva. Así sé exactamente cuánto dura cada una, y el vídeo cambia de diapositiva en el momento justo.
 - **Vídeo.** Pillow dibuja las diapositivas y ffmpeg las monta con la narración, sin modelos de vídeo. La sincronía se comprueba fotograma a fotograma en los tests.
@@ -51,6 +52,7 @@ En la revisión regeneré las 15 voces y los 3 vídeos: 18 llamadas más, 96 seg
 - **Tiempo de reloj** de principio a fin: **3,7 minutos**. Es algo más que la suma de las llamadas por el trabajo local entre ellas.
 - **La llamada repetida:** la lección 2 salió con 270 palabras, Pydantic la rechazó y el reintento ya cumplía. Ese intento fallido costó 0,0007 € y está en el informe.
 - **Las imágenes:** gastaron 230 neuronas. Las primeras 10.000 de cada día son gratis en Cloudflare, así que en la práctica el curso costó **0,0081 €**.
+- **Prueba del test:** la añadí después de generar el ejemplo, así que no está en la tabla. Son 6 llamadas a Haiku por curso, unos 5,5 segundos y 0,0011 €.
 - **Revisión:** la hice en la app. Corregí una evaluación que la lección prometía y el test no hacía, un «una palé», una frecuencia de repaso dada como norma general y las 8 preguntas en las que la respuesta correcta se delataba por larga. Regenerar las voces y los vídeos afectados llevó 96 segundos y no costó nada. Qué piezas edité y cuáles regeneré está en [revision.json](ejemplos/prevencion-riesgos-almacen/revision.json), y el detalle de cada corrección, en [docs/notas-pruebas.md](docs/notas-pruebas.md).
 
 ### De dónde salen los precios
@@ -96,6 +98,11 @@ Los detalles y las cifras están en [docs/notas-pruebas.md](docs/notas-pruebas.m
 - **La respuesta correcta se delata por ser la más larga.**
   - Pasó en 12 de 15 preguntas con Haiku y en 13 de 15 con Sonnet, aunque el prompt lo prohíbe.
   - No lo he resuelto con el modelo: el código marca esas preguntas y quien revisa las corrige. En el curso de ejemplo hubo que corregir 8.
+- **Los tests se aciertan sin leer la lección.**
+  - Di los tres tests del curso de ejemplo, ya revisados, a otro modelo sin la lección: Haiku acertó las 15 preguntas, y Sonnet también. Al azar, acertar las 5 de un test pasa una vez de cada mil.
+  - Esos tests ya no tenían ninguna respuesta delatada por la longitud. El problema es de fondo: en prevención de riesgos, la opción correcta casi siempre es la conducta prudente, y eso se adivina.
+  - Regenerar los tests pidiendo preguntas que exijan haber leído la lección tampoco sirvió: otra vez 15 de 15.
+  - Lo que sí hace la prueba es decírselo a quien revisa, con una cifra en vez de una impresión. Creo que lo que lo arreglaría son los documentos de la empresa (punto 3 de lo que haría después): sus normas concretas no se adivinan.
 - **La respuesta correcta caía en la segunda opción en 8 de 15 preguntas.** Pedirlo en el prompt no bastó, así que la posición la reparte el código.
 - **El demuxer `concat` de ffmpeg y la última diapositiva.**
   - El truco de repetir la última imagen, que recomiendan muchas guías, alargaba el vídeo 30 segundos.
@@ -112,10 +119,9 @@ Los detalles y las cifras están en [docs/notas-pruebas.md](docs/notas-pruebas.m
 
 1. **Probar el paquete SCORM en un Moodle real** y en la plataforma que use la empresa.
 2. **Cronometrar la revisión con una persona de formación.** Ese es el tiempo que de verdad decide si se llega a las 24 horas.
-3. **Un segundo modelo que revise el test** antes que la persona: que responda las preguntas sin ver la solución. Si acierta sin leer la lección, la pregunta es demasiado obvia.
-4. **Documentos de la empresa como fuente** (su evaluación de riesgos, sus procedimientos), para que las lecciones citen sus normas en vez de remitir a ellas.
-5. **Generar en paralelo** la voz, las imágenes y los vídeos de las tres lecciones. Según mis cuentas, el tiempo de reloj bajaría a unos 2 minutos: el texto (72 segundos) seguiría siendo la parte más lenta.
-6. **Usuarios y registro de quién aprueba qué** en la app de revisión, si la usara más de una persona.
+3. **Documentos de la empresa como fuente** (su evaluación de riesgos, sus procedimientos), para que las lecciones citen sus normas en vez de remitir a ellas. Así el test podría preguntar por esas normas, que no se adivinan, y la prueba con otro modelo diría si lo consigue.
+4. **Generar en paralelo** la voz, las imágenes y los vídeos de las tres lecciones. Según mis cuentas, el tiempo de reloj bajaría a unos 2 minutos: el texto (72 segundos) seguiría siendo la parte más lenta.
+5. **Usuarios y registro de quién aprueba qué** en la app de revisión, si la usara más de una persona.
 
 ## Puesta en marcha
 
@@ -124,7 +130,7 @@ Necesitas Python 3.11, [uv](https://docs.astral.sh/uv/) y ffmpeg (en Windows: `w
 ```powershell
 python -m uv sync
 copy .env.example .env    # y rellena ANTHROPIC_API_KEY, CLOUDFLARE_ACCOUNT_ID y CLOUDFLARE_API_TOKEN
-python -m uv run pytest   # 83 tests, sin red: los proveedores son simulados
+python -m uv run pytest   # 91 tests, sin red: los proveedores son simulados
 ```
 
 | Orden | Qué hace |
@@ -132,8 +138,8 @@ python -m uv run pytest   # 83 tests, sin red: los proveedores son simulados
 | `minicursos todo --tema "..." --publico "..."` | Genera el curso entero y apunta el tiempo de reloj |
 | `minicursos revisar` | Abre la app de revisión en el navegador |
 | `minicursos exportar salida/<curso>` | Exporta lo aprobado: web, Moodle XML y SCORM 1.2 |
-| `minicursos generar`, `voz`, `imagenes`, `video` | Cada fase por separado |
-| `--simulado` | En `todo`, `generar`, `voz` e `imagenes`: lo mismo sin red ni gasto, con respuestas de prueba |
+| `minicursos generar`, `probar-test`, `voz`, `imagenes`, `video` | Cada fase por separado |
+| `--simulado` | En `todo`, `generar`, `probar-test`, `voz` e `imagenes`: lo mismo sin red ni gasto, con respuestas de prueba |
 
 Las órdenes se ejecutan con `python -m uv run`, por ejemplo `python -m uv run minicursos revisar`.
 

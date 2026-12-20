@@ -27,7 +27,9 @@ from minicursos.revision import (
 @pytest.fixture
 def proveedores():
     texto = TextoSimulado(curso_falso.responder)
-    return Proveedores(texto=texto, texto_test=texto, imagen=ImagenSimulada(), voz=VozSimulada())
+    return Proveedores(
+        texto=texto, texto_test=texto, revisor=texto, imagen=ImagenSimulada(), voz=VozSimulada()
+    )
 
 
 @pytest.fixture
@@ -139,6 +141,8 @@ def test_las_indicaciones_llegan_al_modelo(curso, registro):
         return curso_falso.responder(sistema, mensaje, esquema)
 
     texto = TextoSimulado(responder)
-    p = Proveedores(texto=texto, texto_test=texto, imagen=ImagenSimulada(), voz=VozSimulada())
+    p = Proveedores(
+        texto=texto, texto_test=texto, revisor=texto, imagen=ImagenSimulada(), voz=VozSimulada()
+    )
     regenerar("leccion_1.texto", c, carpeta, registro, p, indicaciones="Frases más cortas")
     assert "Frases más cortas" in vistos[-1]

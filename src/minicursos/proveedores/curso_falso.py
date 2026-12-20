@@ -12,6 +12,7 @@ from minicursos.esquemas import (
     Leccion,
     LeccionPlan,
     Pregunta,
+    RespuestasTest,
     Seccion,
     Temario,
     TestLeccion,
@@ -53,13 +54,23 @@ def leccion_falsa(numero: int) -> Leccion:
     )
 
 
+# La correcta se llama distinto para que el alumno simulado sepa encontrarla aunque
+# el orden de las opciones se baraje después
+OPCION_BUENA = "Opción buena"
+
+
+def _opciones(correcta: int) -> list[str]:
+    malas = iter(["Opción mala 1", "Opción mala 2", "Opción mala 3"])
+    return [OPCION_BUENA if j == correcta else next(malas) for j in range(4)]
+
+
 def test_falso(numero: int) -> TestLeccion:
     return TestLeccion(
         numero=numero,
         preguntas=[
             Pregunta(
                 enunciado=f"Pregunta de prueba número {i}?",
-                opciones=["Opción A", "Opción B", "Opción C", "Opción D"],
+                opciones=_opciones(i % 4),
                 correcta=i % 4,
                 explicacion="Porque lo dice la lección de prueba.",
             )
@@ -82,4 +93,11 @@ def responder(sistema: str, mensaje: str, esquema: dict | None) -> str:
         return leccion_falsa(numero).model_dump_json()
     if titulo == "TestLeccion":
         return test_falso(numero).model_dump_json()
+    if titulo == "RespuestasTest":
+        # Con la lección elige siempre la buena. Sin ella elige siempre la primera
+        # opción, así que acierta solo las preguntas que tienen la buena en primer lugar
+        if "Texto de la lección" in mensaje:
+            buenas = re.findall(rf"  (\d)\. {OPCION_BUENA}$", mensaje, flags=re.MULTILINE)
+            return RespuestasTest(respuestas=[int(x) for x in buenas]).model_dump_json()
+        return RespuestasTest(respuestas=[0] * 5).model_dump_json()
     return "Texto de prueba."

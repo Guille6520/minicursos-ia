@@ -22,6 +22,7 @@ class Ajustes:
     anthropic_api_key: str
     claude_modelo_borrador: str
     claude_modelo_test: str
+    claude_modelo_revisor: str
     claude_esfuerzo: str
     cloudflare_account_id: str
     cloudflare_api_token: str
@@ -38,7 +39,8 @@ class Ajustes:
         # Que un print() descuidado no saque las claves por pantalla
         return (
             f"Ajustes(borrador={self.claude_modelo_borrador!r}, "
-            f"test={self.claude_modelo_test!r}, imagen={self.modelo_imagen!r}, "
+            f"test={self.claude_modelo_test!r}, revisor={self.claude_modelo_revisor!r}, "
+            f"imagen={self.modelo_imagen!r}, "
             f"voz={self.proveedor_voz!r}, salida={str(self.carpeta_salida)!r})"
         )
 
@@ -55,6 +57,7 @@ def cargar_ajustes(ruta_env: Path | None = None) -> Ajustes:
         anthropic_api_key=entorno("ANTHROPIC_API_KEY", ""),
         claude_modelo_borrador=entorno("CLAUDE_MODELO_BORRADOR", "claude-haiku-5-5"),
         claude_modelo_test=entorno("CLAUDE_MODELO_TEST", "claude-haiku-5-5"),
+        claude_modelo_revisor=entorno("CLAUDE_MODELO_REVISOR", "claude-haiku-5-5"),
         claude_esfuerzo=entorno("CLAUDE_ESFUERZO", "low"),
         cloudflare_account_id=entorno("CLOUDFLARE_ACCOUNT_ID", ""),
         cloudflare_api_token=entorno("CLOUDFLARE_API_TOKEN", ""),

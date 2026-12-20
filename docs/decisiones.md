@@ -24,6 +24,7 @@ Precios oficiales por millón de tokens, consultados el 18 de diciembre de 2026 
 
 - Con Haiku, el texto de un curso completo (temario, 3 lecciones y 3 tests) me costó 0,0087 € y 80 segundos. La calidad es buena para un borrador que luego revisa una persona.
 - **Dónde merecería la pena un modelo mejor:** en las preguntas del test, que es donde un error se nota más. Lo dejo configurable (`CLAUDE_MODELO_TEST`). Lo probé con Sonnet 5.5 y no resolvió el problema que tenía (la opción correcta suele ser la más larga), mientras que los tres tests pasaron de unos 0,003 € a 0,054 €. Por eso sigo con Haiku y marco esas preguntas para la revisión humana.
+- **Haiku también para la prueba del test** (`CLAUDE_MODELO_REVISOR`). Usar otro modelo como alumno tenía sentido para que no compartiera los sesgos del que escribe el test, así que lo probé con Sonnet 5.5. Dio exactamente el mismo resultado que Haiku en las 30 respuestas y costó 0,023 € en vez de 0,0011 €, unas 20 veces más.
 - **Esfuerzo bajo** (`CLAUDE_ESFUERZO=low`): Haiku 5.5 siempre piensa antes de responder y ese pensamiento se cobra como tokens de salida. Para borradores, pensar poco basta.
 
 ## Cloudflare Workers AI, flux-1-schnell, para las imágenes
@@ -94,3 +95,10 @@ Precios oficiales por millón de tokens, consultados el 18 de diciembre de 2026 
 - **Web estática**: un índice y una página por lección con el vídeo, el texto, los puntos clave y el test, que se corrige en el navegador. Se puede abrir con doble clic o colgar en cualquier servidor.
 - **XML de Moodle** con las preguntas aprobadas, una categoría por lección, porque es el formato de importación de preguntas más extendido en las plataformas que usan las empresas.
 - **SCORM 1.2** porque es la versión que aceptan prácticamente todos los LMS. Las mismas páginas de la web estática buscan la API de SCORM: si la encuentran, marcan la lección como completada o, si hay test, apuntan la nota (aprobado con 4 de 5). Un SCO por lección. Lo he comprobado con tests del manifiesto y del paquete, pero **no lo he probado todavía en un LMS real**.
+
+## Prueba del test con otro modelo
+
+- **Dos pasadas por test:** sin la lección y con ella. La primera dice si la pregunta se acierta sin haberla leído; la segunda, si la clave está bien puesta. Las dos ven las preguntas y las opciones, nunca la solución ni la explicación.
+- **Aviso y no filtro.** Con cuatro opciones, acertar una pregunta suelta sin la lección puede ser suerte (una de cada cuatro). Por eso marco la pregunta y decide quien revisa. Si se aciertan las cinco, el aviso es uno solo para todo el test, para que cinco avisos iguales no tapen los demás.
+- **La prueba va con el test que se probó.** Guardo una huella del test junto a las respuestas. Si después se edita, la app dice que la prueba es de una versión anterior y ofrece repetirla. Si se regenera, la prueba se repite sola.
+- **No cambia el estado de revisión.** Probar un test no lo cambia, así que no lo devuelve a pendiente.

@@ -115,6 +115,37 @@ class TestLeccion(BaseModel):
     )
 
 
+class RespuestasTest(BaseModel):
+    """Lo que contesta el modelo que hace de alumno: una opción por pregunta."""
+
+    respuestas: list[int] = Field(
+        min_length=PREGUNTAS_POR_LECCION,
+        max_length=PREGUNTAS_POR_LECCION,
+        description="Índice (0 a 3) de la opción elegida en cada pregunta, en orden",
+    )
+
+    @field_validator("respuestas")
+    @classmethod
+    def indices_validos(cls, respuestas: list[int]) -> list[int]:
+        if any(not 0 <= r <= 3 for r in respuestas):
+            raise ValueError("cada respuesta debe ser un índice de 0 a 3")
+        return respuestas
+
+
+class PruebaTest(BaseModel):
+    """Resultado de dar el test a otro modelo, sin la lección y con ella.
+
+    La huella es la del test que se probó: si después se edita o se regenera, la prueba
+    deja de valer y la app lo dice en vez de enseñar avisos de otro test.
+    """
+
+    numero: int
+    modelo: str
+    huella: str
+    sin_leccion: list[int]
+    con_leccion: list[int]
+
+
 class Diapositiva(BaseModel):
     """Lo que se ve (título y puntos) y lo que se oye (narración) a la vez."""
 
@@ -156,7 +187,11 @@ class Curso(BaseModel):
     tests: list[TestLeccion] = []
     audios: list[AudioLeccion] = []
     imagenes: list[Imagen] = []
+    pruebas_test: list[PruebaTest] = []
     videos: list[str] = Field(default=[], description="Rutas relativas de los MP4")
 
     def imagen(self, pieza: str) -> Imagen | None:
         return next((x for x in self.imagenes if x.pieza == pieza), None)
+
+    def prueba_test(self, numero: int) -> PruebaTest | None:
+        return next((x for x in self.pruebas_test if x.numero == numero), None)

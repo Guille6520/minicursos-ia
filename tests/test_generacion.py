@@ -93,7 +93,7 @@ def test_cli_generar_simulado(tmp_path, capsys):
     ]) == 0
     salida = capsys.readouterr().out
     assert "Lección 3" in salida
-    assert "llamadas: 7 (errores: 0)" in salida
+    assert "llamadas: 13 (errores: 0)" in salida
     assert (carpeta / "curso.json").exists()
     informe = json.loads((carpeta / "informe.json").read_text(encoding="utf-8"))
     assert informe["total"]["coste_usd"] > 0

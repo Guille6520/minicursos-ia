@@ -8,6 +8,7 @@ from pathlib import Path
 from minicursos.esquemas import Curso
 from minicursos.generacion.curso import generar_texto_curso
 from minicursos.generacion.imagenes import generar_imagenes_curso
+from minicursos.generacion.prueba_test import probar_tests_curso
 from minicursos.generacion.voz import generar_voz_curso
 from minicursos.proveedores.fabrica import Proveedores
 from minicursos.registro import Registro
@@ -28,6 +29,8 @@ def generar_curso_completo(
     curso = generar_texto_curso(
         tema, publico, carpeta, registro, proveedores.texto, proveedores.texto_test
     )
+    avisar("Prueba del test con otro modelo")
+    curso = probar_tests_curso(curso, carpeta, registro, proveedores.revisor)
     avisar("Narración")
     curso = generar_voz_curso(curso, carpeta, registro, proveedores.voz)
     avisar("Imágenes")
