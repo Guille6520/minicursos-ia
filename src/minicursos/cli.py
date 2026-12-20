@@ -2,6 +2,7 @@
 
     uv run minicursos generar --tema "..." --publico "..."   # genera el texto del curso
     uv run minicursos generar ... --simulado                  # lo mismo, sin red ni gasto
+    uv run minicursos probar-test <carpeta> [--simulado]        # otro modelo responde el test
     uv run minicursos voz <carpeta> [--simulado]                # narración de cada lección
     uv run minicursos imagenes <carpeta> [--simulado]           # portada e imagen por lección
     uv run minicursos video <carpeta>                           # MP4 por lección con ffmpeg
@@ -20,10 +21,11 @@ import sys
 import time
 from pathlib import Path
 
-from minicursos.calidad import avisos_test
+from minicursos.calidad import aciertos, avisos_test
 from minicursos.config import cargar_ajustes, cargar_precios
 from minicursos.generacion.curso import cargar_curso, generar_texto_curso, nombre_carpeta
 from minicursos.generacion.imagenes import generar_imagenes_curso
+from minicursos.generacion.prueba_test import probar_tests_curso, prueba_vigente
 from minicursos.generacion.voz import generar_voz_curso
 from minicursos.precios import TablaPrecios
 from minicursos.proveedores.base import llamar_registrando
@@ -31,6 +33,7 @@ from minicursos.proveedores.fabrica import (
     MODELO_AURA,
     crear_imagen,
     crear_proveedores,
+    crear_revisor,
     crear_texto,
     crear_voz,
 )
@@ -110,6 +113,7 @@ def generar(tema: str, publico: str, carpeta: Path | None, simulado: bool) -> Pa
 
     texto, texto_test = crear_texto(ajustes, simulado)
     curso = generar_texto_curso(tema, publico, carpeta, registro, texto, texto_test)
+    curso = probar_tests_curso(curso, carpeta, registro, crear_revisor(ajustes, simulado))
     print(f"Curso: {curso.temario.titulo}")
     for leccion, test in zip(curso.lecciones, curso.tests, strict=True):
         print(
@@ -117,7 +121,26 @@ def generar(tema: str, publico: str, carpeta: Path | None, simulado: bool) -> Pa
             f"({leccion.palabras} palabras, {len(leccion.secciones)} secciones, "
             f"{len(test.preguntas)} preguntas)"
         )
-        for aviso in avisos_test(test):
+        for aviso in avisos_test(test, prueba_vigente(curso, test.numero)):
+            print(f"    Aviso para la revisión: {aviso}")
+    return guardar_informe(registro, datos)
+
+
+def probar_test(carpeta: Path, simulado: bool) -> Path:
+    ajustes = cargar_ajustes()
+    datos = cargar_precios()
+    curso = cargar_curso(carpeta)
+    registro = Registro(carpeta, TablaPrecios(datos), ajustes.secretos())
+    curso = probar_tests_curso(curso, carpeta, registro, crear_revisor(ajustes, simulado))
+    for test in curso.tests:
+        prueba = prueba_vigente(curso, test.numero)
+        total = len(test.preguntas)
+        print(
+            f"  Lección {test.numero} ({prueba.modelo}): sin la lección acierta "
+            f"{aciertos(test, prueba.sin_leccion)} de {total}; con la lección, "
+            f"{aciertos(test, prueba.con_leccion)} de {total}"
+        )
+        for aviso in avisos_test(test, prueba):
             print(f"    Aviso para la revisión: {aviso}")
     return guardar_informe(registro, datos)
 
@@ -228,6 +251,10 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--carpeta", type=Path, default=None)
     p.add_argument("--simulado", action="store_true", help="sin red: respuestas de prueba")
 
+    p = sub.add_parser("probar-test", help="otro modelo responde el test, sin y con la lección")
+    p.add_argument("carpeta", type=Path)
+    p.add_argument("--simulado", action="store_true", help="sin red: respuestas de prueba")
+
     p = sub.add_parser("voz", help="genera la narración de cada lección")
     p.add_argument("carpeta", type=Path)
     p.add_argument("--simulado", action="store_true", help="sin red: silencios de prueba")
@@ -260,6 +287,8 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.orden == "generar":
         ruta = generar(args.tema, args.publico, args.carpeta, args.simulado)
+    elif args.orden == "probar-test":
+        ruta = probar_test(args.carpeta, args.simulado)
     elif args.orden == "voz":
         ruta = voz(args.carpeta, args.simulado)
     elif args.orden == "imagenes":

@@ -12,12 +12,18 @@ from pathlib import Path
 import streamlit as st
 from pydantic import ValidationError
 
-from minicursos.calidad import correcta_destaca_por_longitud
+from minicursos.calidad import (
+    AVISO_TEST_SIN_LECCION,
+    aciertos,
+    avisos_pregunta,
+    todo_se_acierta_sin_leccion,
+)
 from minicursos.config import RAIZ, cargar_ajustes, cargar_precios
 from minicursos.esquemas import Curso, Leccion, LeccionPlan, Pregunta, Seccion, Temario
 from minicursos.esquemas import TestLeccion as Test
 from minicursos.generacion import regenerar as regen
 from minicursos.generacion.curso import cargar_curso, nombre_carpeta
+from minicursos.generacion.prueba_test import prueba_vigente
 from minicursos.precios import TablaPrecios
 from minicursos.proveedores.fabrica import crear_proveedores
 from minicursos.registro import Registro, construir_informe, guardar_informe
@@ -155,6 +161,22 @@ def ejecutar_regeneracion(pieza: str, indicaciones: str = "") -> None:
         return
     registrar_cambio(revision, pieza, curso, "regenerada")
     guardar_informe(registro, datos_precios)
+    guardar_y_recargar()
+
+
+def ejecutar_prueba_test(numero: int) -> None:
+    registro = registro_de(carpeta)
+    try:
+        with st.spinner("Respondiendo el test sin la lección y con ella..."):
+            regen.probar_test(
+                curso, numero, carpeta, registro, crear_proveedores(ajustes, simulado)
+            )
+    except Exception as e:  # noqa: BLE001 - quien revisa tiene que ver qué ha fallado
+        st.error(f"No se ha podido probar el test: {e}")
+        guardar_informe(registro, datos_precios)
+        return
+    guardar_informe(registro, datos_precios)
+    # La prueba no cambia el test, así que no toca su estado de revisión
     guardar_y_recargar()
 
 
@@ -360,16 +382,32 @@ def pieza_test(t: Test) -> None:
                     regen.editar_test(curso, carpeta, nuevo)
                 guardar_edicion(pieza, aplicar)
     else:
-        for i, p in enumerate(t.preguntas, start=1):
-            st.markdown(f"**{i}. {p.enunciado}**")
+        prueba = prueba_vigente(curso, t.numero)
+        if prueba is None:
+            if curso.prueba_test(t.numero) is not None:
+                st.info("El test ha cambiado desde la última vez que otro modelo lo respondió.")
+            else:
+                st.info("Ningún otro modelo ha respondido todavía este test.")
+            if st.button("Darle el test a otro modelo", key=f"probar_{pieza}"):
+                ejecutar_prueba_test(t.numero)
+        else:
+            total = len(t.preguntas)
+            st.caption(
+                f"Prueba con {prueba.modelo}: sin leer la lección acierta "
+                f"{aciertos(t, prueba.sin_leccion)} de {total}; con la lección, "
+                f"{aciertos(t, prueba.con_leccion)} de {total}."
+            )
+            if todo_se_acierta_sin_leccion(t, prueba):
+                st.warning(AVISO_TEST_SIN_LECCION[0].upper() + AVISO_TEST_SIN_LECCION[1:] + ".")
+        for i, p in enumerate(t.preguntas):
+            st.markdown(f"**{i + 1}. {p.enunciado}**")
             st.markdown("\n".join(
                 f"- {'**' + o + '** (correcta)' if j == p.correcta else o}"
                 for j, o in enumerate(p.opciones)
             ))
             st.caption(p.explicacion)
-            if correcta_destaca_por_longitud(p):
-                st.warning("La opción correcta es bastante más larga que las demás "
-                           "y puede dar la respuesta.")
+            for aviso in avisos_pregunta(t, i, prueba):
+                st.warning(aviso[0].upper() + aviso[1:] + ".")
 
 
 def pieza_voz(n: int) -> None:

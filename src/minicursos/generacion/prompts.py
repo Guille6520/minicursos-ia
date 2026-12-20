@@ -10,6 +10,7 @@ from minicursos.esquemas import (
     Leccion,
     LeccionPlan,
     Temario,
+    TestLeccion,
 )
 
 SISTEMA = """Eres diseñador instruccional y preparas formación para empresas en España.
@@ -118,3 +119,45 @@ parecidos. La correcta no puede ser la más larga ni la única con matices.
 se baraja después, así que no te preocupes por repartirlo.
 - La explicación dice por qué la correcta lo es y en qué falla la trampa más tentadora. \
 No menciones letras ni posiciones de las opciones."""
+
+
+# --- Prueba del test con otro modelo ----------------------------------------------------
+# El modelo hace de alumno: ve las preguntas y las opciones, nunca la solución ni la
+# explicación. Sin la lección mide si la pregunta se acierta por sentido común o por
+# alguna pista en las opciones; con la lección, si la clave está bien puesta.
+
+SISTEMA_ALUMNO = """Haces un test de evaluación de un curso de formación. Para cada \
+pregunta eliges la opción que crees correcta. Si no estás seguro, eliges la que te parezca \
+más probable: no se puede dejar ninguna en blanco.
+
+Responde solo con el JSON que se te pide."""
+
+
+def preguntas_sin_solucion(t: TestLeccion) -> str:
+    bloques = []
+    for i, p in enumerate(t.preguntas, start=1):
+        opciones = "\n".join(f"  {j}. {o}" for j, o in enumerate(p.opciones))
+        bloques.append(f"Pregunta {i}. {p.enunciado}\n{opciones}")
+    return "\n\n".join(bloques)
+
+
+def alumno_sin_leccion(t: TestLeccion) -> str:
+    return f"""Responde el test de la lección {t.numero}. No tienes el texto de la lección: \
+contesta con lo que sepas.
+
+{preguntas_sin_solucion(t)}
+
+"respuestas" lleva, en orden, el número (de 0 a 3) de la opción que eliges en cada pregunta."""
+
+
+def alumno_con_leccion(t: TestLeccion, x: Leccion) -> str:
+    return f"""Responde el test de la lección {t.numero} a partir del texto de la lección.
+
+Texto de la lección:
+\"\"\"
+{x.texto}
+\"\"\"
+
+{preguntas_sin_solucion(t)}
+
+"respuestas" lleva, en orden, el número (de 0 a 3) de la opción que eliges en cada pregunta."""

@@ -17,6 +17,7 @@ MODELO_AURA = "@cf/deepgram/aura-2-es"
 class Proveedores:
     texto: ProveedorTexto
     texto_test: ProveedorTexto
+    revisor: ProveedorTexto
     imagen: ProveedorImagen
     voz: ProveedorVoz
 
@@ -44,6 +45,19 @@ def crear_texto(ajustes: Ajustes, simulado: bool) -> tuple[ProveedorTexto, Prove
         ClaudeTexto(
             ajustes.claude_modelo_test, ajustes.anthropic_api_key, ajustes.claude_esfuerzo
         ),
+    )
+
+
+def crear_revisor(ajustes: Ajustes, simulado: bool) -> ProveedorTexto:
+    """El modelo que hace de alumno y responde el test sin ver la solución."""
+    if simulado:
+        return TextoSimulado(
+            curso_falso.responder, proveedor="anthropic", modelo=ajustes.claude_modelo_revisor
+        )
+    from minicursos.proveedores.claude import ClaudeTexto
+
+    return ClaudeTexto(
+        ajustes.claude_modelo_revisor, ajustes.anthropic_api_key, ajustes.claude_esfuerzo
     )
 
 
@@ -76,6 +90,7 @@ def crear_proveedores(ajustes: Ajustes, simulado: bool) -> Proveedores:
     return Proveedores(
         texto=texto,
         texto_test=texto_test,
+        revisor=crear_revisor(ajustes, simulado),
         imagen=crear_imagen(ajustes, simulado),
         voz=crear_voz(ajustes, simulado),
     )

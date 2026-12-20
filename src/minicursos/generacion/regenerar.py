@@ -12,6 +12,7 @@ from minicursos.esquemas import Curso, Leccion, Temario, TestLeccion
 from minicursos.generacion import prompts
 from minicursos.generacion.curso import guardar_curso, repartir_correctas
 from minicursos.generacion.imagenes import generar_imagen_pieza
+from minicursos.generacion.prueba_test import probar_test_y_guardar
 from minicursos.generacion.validado import generar_validado
 from minicursos.generacion.voz import generar_voz_leccion
 from minicursos.proveedores.fabrica import Proveedores
@@ -98,6 +99,15 @@ def regenerar_test(
         test, f"{curso.tema}-{numero}"
     )
     guardar_curso(curso, carpeta)
+    # Un test nuevo necesita su propia prueba; la anterior era de otras preguntas
+    probar_test_y_guardar(curso, numero, carpeta, registro, proveedores.revisor)
+
+
+def probar_test(
+    curso: Curso, numero: int, carpeta: Path, registro: Registro, proveedores: Proveedores
+) -> None:
+    """Vuelve a dar el test al otro modelo, por ejemplo después de editarlo a mano."""
+    probar_test_y_guardar(curso, numero, carpeta, registro, proveedores.revisor)
 
 
 def regenerar_imagen(
