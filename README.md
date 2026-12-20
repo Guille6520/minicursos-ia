@@ -20,7 +20,10 @@ El curso de ejemplo de este repositorio se generó entero en **3,7 minutos** y c
 
 ## Cómo funciona
 
-![Flujo: tema, texto con Claude, voz e imágenes, vídeo con ffmpeg, revisión humana y exportación](docs/img/flujo.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/flujo-oscuro.png">
+  <img alt="Flujo: tema, texto con Claude, voz e imágenes, vídeo con ffmpeg, revisión humana y exportación" src="docs/img/flujo.png">
+</picture>
 
 - **Texto.** Claude genera el temario, las lecciones y los tests como JSON con salida estructurada. Pydantic comprueba las reglas del curso: 3 lecciones, de 320 a 520 palabras cada una, 5 preguntas con 4 opciones y puntos clave cortos. Si la respuesta no cumple, se reintenta una vez enseñándole al modelo el error.
 - **Diapositivas.** Cada sección de una lección es una diapositiva. Su texto es lo que se narra y sus puntos clave lo que se ve, así que voz y vídeo salen del mismo dato.
