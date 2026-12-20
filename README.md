@@ -1,15 +1,8 @@
 # Minicursos con IA y revisión humana
 
-Le doy al generador un tema y un público, por ejemplo «Prevención de riesgos en almacén» para operarios nuevos, y me devuelve un minicurso de tres lecciones. Cada curso incluye:
+Un minicurso de tres lecciones con texto, test, imágenes, voz y vídeo, generado en **3,7 minutos** por **0,01 €** y revisado por una persona antes de publicarse. Lo hice pensando en equipos de formación que hoy tardan más de un mes en sacar un curso.
 
-- el temario;
-- el texto de cada lección;
-- un test con explicaciones;
-- imágenes;
-- narración en voz;
-- un vídeo por lección.
-
-Ninguna pieza se publica sin que una persona la apruebe, y cada llamada a un modelo queda medida en tokens, segundos y euros.
+Le doy un tema y un público, por ejemplo «Prevención de riesgos en almacén» para operarios nuevos, y me devuelve el temario, el texto de cada lección, un test con explicaciones, imágenes, narración y un vídeo por lección. Cada llamada a un modelo queda medida en tokens, segundos y euros.
 
 ![Recorrido por la app de revisión](docs/img/recorrido.gif)
 
@@ -17,7 +10,9 @@ Ninguna pieza se publica sin que una persona la apruebe, y cada llamada a un mod
 
 Producir un curso de formación lleva más de un mes en muchas empresas: guion, revisión, locución, vídeo y montaje en la plataforma. Quería comprobar si se puede bajar a 24 horas sin perder el control de lo que se publica, y con el coste medido en lugar de estimado.
 
-El curso de ejemplo de este repositorio se generó entero en **3,7 minutos** y costó **0,0104 €** a precio de lista. Así, de las 24 horas casi todo el tiempo queda para lo que no se debe automatizar: que una persona lea, corrija y apruebe.
+El curso de ejemplo de este repositorio se generó entero en **3,7 minutos** y costó **0,0104 €** a precio de lista.
+
+**Conclusión:** generar el curso ya no es el cuello de botella, y eso está medido. Lo que decide si se llega a 24 horas es la revisión humana, y esa todavía no la he cronometrado con nadie ajeno al proyecto.
 
 - **Curso de ejemplo:** [ejemplos/prevencion-riesgos-almacen](ejemplos/prevencion-riesgos-almacen). Incluye la web exportada, las preguntas para Moodle, el informe de coste y el registro de cada llamada.
 - **Verlo en el navegador:** https://guille6520.github.io/minicursos-ia/ejemplos/prevencion-riesgos-almacen/web/
@@ -25,26 +20,7 @@ El curso de ejemplo de este repositorio se generó entero en **3,7 minutos** y c
 
 ## Cómo funciona
 
-```mermaid
-flowchart LR
-    A["Tema y público"] --> B["Temario<br/>Claude Haiku 5.5"]
-    B --> C["3 lecciones<br/>Claude Haiku 5.5"]
-    C --> D["3 tests<br/>Claude Haiku 5.5"]
-    C --> E["Narración por diapositiva<br/>Edge TTS"]
-    B --> F["Portada e imágenes<br/>flux-1-schnell en Cloudflare"]
-    C --> F
-    E --> G["Vídeo por lección<br/>Pillow + ffmpeg"]
-    F --> G
-    D --> H{"Revisión humana<br/>app en Streamlit"}
-    G --> H
-    H -- "editar o regenerar" --> H
-    H -- "solo lo aprobado" --> I["Web estática<br/>Moodle XML<br/>SCORM 1.2"]
-    B -.-> R[("Registro de cada llamada<br/>tokens, segundos, euros")]
-    C -.-> R
-    D -.-> R
-    E -.-> R
-    F -.-> R
-```
+![Flujo: tema, texto con Claude, voz e imágenes, vídeo con ffmpeg, revisión humana y exportación](docs/img/flujo.png)
 
 - **Texto.** Claude genera el temario, las lecciones y los tests como JSON con salida estructurada. Pydantic comprueba las reglas del curso: 3 lecciones, de 320 a 520 palabras cada una, 5 preguntas con 4 opciones y puntos clave cortos. Si la respuesta no cumple, se reintenta una vez enseñándole al modelo el error.
 - **Diapositivas.** Cada sección de una lección es una diapositiva. Su texto es lo que se narra y sus puntos clave lo que se ve, así que voz y vídeo salen del mismo dato.
@@ -57,21 +33,22 @@ Cada proveedor está detrás de una interfaz pequeña (`generar_texto`, `generar
 
 ## Coste y tiempo de un curso real
 
-Generé el curso de ejemplo de principio a fin con `minicursos todo` el 18 de diciembre de 2026. Todas las cifras salen de [informe_generacion.json](ejemplos/prevencion-riesgos-almacen/informe_generacion.json) y de [llamadas.jsonl](ejemplos/prevencion-riesgos-almacen/llamadas.jsonl).
+Generé el curso de ejemplo de principio a fin con `minicursos todo` el 18 de diciembre de 2026. Las cifras de la tabla salen de [informe_generacion.json](ejemplos/prevencion-riesgos-almacen/informe_generacion.json); cada llamada, una por línea, está en [llamadas.jsonl](ejemplos/prevencion-riesgos-almacen/llamadas.jsonl).
 
 | Pieza | Modelo | Llamadas | Segundos | Coste |
 |---|---|---|---|---|
-| Temario, 3 lecciones y 3 tests | Claude Haiku 5.5 | 8 (una repetida) | 72,5 | 0,0081 € |
-| Narración (15 diapositivas, 6.710 caracteres) | Edge TTS | 15 | 92,7 | 0 € |
-| Portada y 3 imágenes | flux-1-schnell | 4 | 15,7 | 0,0024 € a precio de lista |
-| 3 vídeos | ffmpeg, en local | 3 | 34,8 | 0 € |
-| **Total** | | **30** | **215,8** | **0,0104 €** |
+| Temario, 3 lecciones y 3 tests | Claude Haiku 5.5 | 8 (una repetida) | 72,52 | 0,00807 € |
+| Narración (15 diapositivas, 6.710 caracteres) | Edge TTS | 15 | 92,75 | 0 € |
+| Portada y 3 imágenes | flux-1-schnell | 4 | 15,73 | 0,00237 € a precio de lista |
+| 3 vídeos | ffmpeg, en local | 3 | 34,80 | 0 € |
+| **Total** | | **30** | **215,80** | **0,01044 €** |
+
+En la revisión regeneré las 15 voces y los 3 vídeos: 18 llamadas más, 96 segundos y 0 €. Por eso `llamadas.jsonl` tiene 48 líneas, las 30 de la generación y esas 18.
 
 - **Tiempo de reloj** de principio a fin: **3,7 minutos**. Es algo más que la suma de las llamadas por el trabajo local entre ellas.
 - **La llamada repetida:** la lección 2 salió con 270 palabras, Pydantic la rechazó y el reintento ya cumplía. Ese intento fallido costó 0,0007 € y está en el informe.
 - **Las imágenes:** gastaron 230 neuronas. Las primeras 10.000 de cada día son gratis en Cloudflare, así que en la práctica el curso costó **0,0081 €**.
-- **Revisión:** la hice en la app. Corregí una evaluación que la lección prometía y el test no hacía, un «una palé», una frecuencia de repaso dada como norma general y las 8 preguntas en las que la respuesta correcta se delataba por larga. Regenerar las voces y los vídeos afectados llevó 96 segundos y no costó nada. Lo que cambié está en [revision.json](ejemplos/prevencion-riesgos-almacen/revision.json).
-- **Lo que no he medido:** el tiempo de la persona que revisa. Un curso así se lee en un rato, pero no lo he cronometrado con nadie ajeno al proyecto.
+- **Revisión:** la hice en la app. Corregí una evaluación que la lección prometía y el test no hacía, un «una palé», una frecuencia de repaso dada como norma general y las 8 preguntas en las que la respuesta correcta se delataba por larga. Regenerar las voces y los vídeos afectados llevó 96 segundos y no costó nada. Qué piezas edité y cuáles regeneré está en [revision.json](ejemplos/prevencion-riesgos-almacen/revision.json), y el detalle de cada corrección, en [docs/notas-pruebas.md](docs/notas-pruebas.md).
 
 ### De dónde salen los precios
 
@@ -116,7 +93,7 @@ Los detalles y las cifras están en [docs/notas-pruebas.md](docs/notas-pruebas.m
 - **La respuesta correcta se delata por ser la más larga.**
   - Pasó en 12 de 15 preguntas con Haiku y en 13 de 15 con Sonnet, aunque el prompt lo prohíbe.
   - No lo he resuelto con el modelo: el código marca esas preguntas y quien revisa las corrige. En el curso de ejemplo hubo que corregir 8.
-- **La respuesta correcta caía casi siempre en la segunda opción.** Pedirlo en el prompt no bastó, así que la posición la reparte el código.
+- **La respuesta correcta caía en la segunda opción en 8 de 15 preguntas.** Pedirlo en el prompt no bastó, así que la posición la reparte el código.
 - **El demuxer `concat` de ffmpeg y la última diapositiva.**
   - El truco de repetir la última imagen, que recomiendan muchas guías, alargaba el vídeo 30 segundos.
   - Sin el truco, en una lección el vídeo se quedaba 3 segundos corto.
@@ -153,27 +130,14 @@ python -m uv run pytest   # 83 tests, sin red: los proveedores son simulados
 | `minicursos revisar` | Abre la app de revisión en el navegador |
 | `minicursos exportar salida/<curso>` | Exporta lo aprobado: web, Moodle XML y SCORM 1.2 |
 | `minicursos generar`, `voz`, `imagenes`, `video` | Cada fase por separado |
-| `--simulado` | Todo lo anterior sin red ni gasto, con respuestas de prueba |
+| `--simulado` | En `todo`, `generar`, `voz` e `imagenes`: lo mismo sin red ni gasto, con respuestas de prueba |
 
 Las órdenes se ejecutan con `python -m uv run`, por ejemplo `python -m uv run minicursos revisar`.
 
 La app tiene también un modo simulado, para enseñarla sin claves.
 
-## Estructura
-
-```
-src/minicursos/
-  proveedores/     Claude, Cloudflare, Edge y los simulados, detrás de la misma interfaz
-  generacion/      temario, lecciones, tests, voz, imágenes, regeneración por pieza
-  esquemas.py      las reglas del curso, en Pydantic
-  registro.py      el registro de cada llamada y el informe de coste
-  revision.py      estados de revisión y dependencias entre piezas
-  video.py         diapositivas con Pillow y montaje con ffmpeg
-  exportar.py      web estática, Moodle XML y SCORM 1.2
-  app.py           la app de revisión en Streamlit
-config/precios.toml  precios oficiales con su fuente y fecha
-ejemplos/            un curso real, aprobado y exportado
-docs/                decisiones, notas de las pruebas, capturas y un recorte de vídeo
-```
-
 Las claves solo viven en `.env`, que no se sube al repositorio. El registro tacha cualquier clave que aparezca en un mensaje de error antes de escribirlo en disco.
+
+## Licencia
+
+El código está bajo licencia [MIT](LICENSE).

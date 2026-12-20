@@ -77,3 +77,20 @@ ffmpeg 9.1, H.264 a 25 fps + AAC a 96 kbps, 1280×720.
 - Prueba a mano en el navegador con el curso real y las claves reales: aprobé el temario, regeneré la imagen de la lección 2 con Cloudflare (57,6 neuronas, 3 segundos) y el vídeo de esa lección pasó a desactualizado. Lo regeneré desde la app (11 segundos con ffmpeg) y volvió a poder aprobarse, ya con la imagen nueva.
 - Fallos de presentación que vi en el navegador y corregí: los botones se cortaban en pantallas estrechas con columnas fijas (ahora van en una fila flexible), la etiqueta del tiempo no cabía, la columna del coste quedaba fuera de la tabla y se veía el botón "Deploy" de Streamlit.
 - Un detalle de Streamlit que me costó: no deja cambiar el valor de un widget después de pintarlo, así que para cerrar el modo edición al guardar dejo una marca y la aplico al principio de la siguiente pasada.
+
+## Fase 7: curso de ejemplo y exportación (18 de diciembre de 2026)
+
+**Generación.** Lancé `minicursos todo` de cero con los modelos reales. Tardó 221,3 segundos de reloj, hizo 30 llamadas y costó 0,010439 € a precio de lista. Hubo un error: la lección 2 salió con 270 palabras, Pydantic la rechazó y el reintento ya cumplía. Todo está en `ejemplos/prevencion-riesgos-almacen/informe_generacion.json`.
+
+**Revisión.** La hice en la app, pieza a pieza. Lo que corregí:
+
+- La lección 1 prometía una evaluación con una fotografía que el test no tiene. Cambié el texto y el objetivo del temario, que ahora es «Señalar situaciones de riesgo en una escena habitual de almacén».
+- Concordancias de «palé», que el modelo trataba como femenino («una palé»).
+- La lección 3 daba «una vez al mes» como norma general para revisar el entorno. Lo cambié por «de vez en cuando, y siempre que cambie la distribución», porque esa frecuencia la marca cada empresa.
+- En 8 preguntas la respuesta correcta se delataba por ser la más larga. Acorté esas opciones y reescribí el enunciado de una pregunta del test 1. Ahora el curso tiene 0 avisos de longitud.
+
+Las ediciones cambiaron el texto de las lecciones 1 y 3, así que regeneré las 15 voces y los 3 vídeos: 18 llamadas, 96 segundos y gratis. Los vídeos nuevos duran 125,5, 163,1 y 160,3 segundos. Al final aprobé las 17 piezas. `revision.json` guarda qué piezas edité y cuáles regeneré, pero no el texto de antes.
+
+**Exportación.** Salieron las 3 lecciones, nada se quedó fuera, y 15 preguntas en `preguntas_moodle.xml`.
+
+**SCORM 1.2, probado a mano y sin LMS real.** Serví la web exportada en local dentro de una página que hacía de LMS, con una API de SCORM 1.2 falsa que apuntaba cada llamada. Al abrir la lección se llamó a `LMSInitialize`, se marcó `incomplete` y se guardó. Al corregir el test con 4 de 5 aciertos se apuntaron una nota de 80 sobre 100 y el estado `passed`. Esta prueba no está automatizada, y sigue faltando probarlo en un Moodle de verdad.
