@@ -94,3 +94,16 @@ Las ediciones cambiaron el texto de las lecciones 1 y 3, así que regeneré las 
 **Exportación.** Salieron las 3 lecciones, nada se quedó fuera, y 15 preguntas en `preguntas_moodle.xml`.
 
 **SCORM 1.2, probado a mano y sin LMS real.** Serví la web exportada en local dentro de una página que hacía de LMS, con una API de SCORM 1.2 falsa que apuntaba cada llamada. Al abrir la lección se llamó a `LMSInitialize`, se marcó `incomplete` y se guardó. Al corregir el test con 4 de 5 aciertos se apuntaron una nota de 80 sobre 100 y el estado `passed`. Esta prueba no está automatizada, y sigue faltando probarlo en un Moodle de verdad.
+
+## Prueba del test con otro modelo (20 de diciembre de 2026)
+
+Di los tres tests del curso de ejemplo, tal como quedaron tras la revisión, a otro modelo con `minicursos probar-test`, sobre una copia para no tocar el ejemplo.
+
+| Modelo | Sin la lección | Con la lección | Llamadas | Segundos | Coste |
+|---|---|---|---|---|---|
+| Haiku 5.5 | 15 de 15 | 15 de 15 | 6 | 5,5 | 0,0011 € |
+| Sonnet 5.5 | 15 de 15 | 15 de 15 | 6 | 8,2 | 0,0229 € |
+
+- Los dos modelos eligieron exactamente las mismas opciones.
+- Ninguna de esas preguntas tenía ya la correcta delatada por la longitud: las había corregido en la revisión. Aun así se aciertan, porque la opción correcta es la conducta prudente.
+- Regeneré los tres tests con esta indicación: «Haz preguntas que solo pueda acertar quien haya leído esta lección: sobre los pasos, el orden, los criterios y los ejemplos concretos que da el texto». Las preguntas citaban más el texto, pero Haiku volvió a acertar 15 de 15 sin la lección. Además, 5 de las 15 volvieron a tener la correcta como la opción más larga. Regenerar y volver a probar costó 0,0043 € y 32 segundos.
