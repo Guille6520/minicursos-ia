@@ -7,6 +7,7 @@ el momento justo. No hace falta adivinarlo a partir de subtítulos.
 
 from __future__ import annotations
 
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from minicursos.audio import duracion_mp3, es_formato_esperado, unir_mp3
@@ -34,18 +35,21 @@ class AudioCortado(ValueError):
 
 
 def generar_voz_leccion(
-    curso: Curso, numero: int, carpeta: Path, registro: Registro, voz: ProveedorVoz
+    curso: Curso,
+    numero: int,
+    carpeta: Path,
+    registro: Registro,
+    voz: ProveedorVoz,
+    hilos: int = 1,
 ) -> AudioLeccion:
     leccion = next(x for x in curso.lecciones if x.numero == numero)
     destino = carpeta / f"leccion_{numero}" / "audio"
     destino.mkdir(parents=True, exist_ok=True)
 
-    pistas: list[Pista] = []
-    datos_pistas: list[bytes] = []
-    for diapo in diapositivas(leccion, curso.temario):
+    def una_diapositiva(diapo) -> tuple[Pista, bytes]:
         r = llamar_registrando(
             registro, f"leccion_{numero}.voz", "voz", voz,
-            lambda d=diapo: voz.generar_voz(d.narracion),
+            lambda: voz.generar_voz(diapo.narracion),
         )
         if not es_formato_esperado(r.datos):
             # Si el proveedor cambia de formato, unir bytes daría un audio roto
@@ -60,12 +64,19 @@ def generar_voz_leccion(
             )
         ruta = destino / f"diapo_{diapo.indice:02d}.mp3"
         ruta.write_bytes(r.datos)
-        pistas.append(Pista(
+        pista = Pista(
             diapositiva=diapo.indice,
             archivo=ruta.relative_to(carpeta).as_posix(),
             duracion_s=round(duracion, 3),
-        ))
-        datos_pistas.append(r.datos)
+        )
+        return pista, r.datos
+
+    # Cada diapositiva es una petición independiente, así que pueden ir a la vez.
+    # map devuelve los resultados en el orden de las diapositivas aunque acaben en otro
+    with ThreadPoolExecutor(max_workers=hilos) as grupo:
+        resultados = list(grupo.map(una_diapositiva, diapositivas(leccion, curso.temario)))
+    pistas = [p for p, _ in resultados]
+    datos_pistas = [d for _, d in resultados]
 
     completo = unir_mp3(datos_pistas, PAUSA_S)
     ruta_completa = carpeta / f"leccion_{numero}" / f"narracion_leccion_{numero}.mp3"
