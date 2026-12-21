@@ -102,3 +102,10 @@ Precios oficiales por millón de tokens, consultados el 18 de diciembre de 2026 
 - **Aviso y no filtro.** Con cuatro opciones, acertar una pregunta suelta sin la lección puede ser suerte (una de cada cuatro). Por eso marco la pregunta y decide quien revisa. Si se aciertan las cinco, el aviso es uno solo para todo el test, para que cinco avisos iguales no tapen los demás.
 - **La prueba va con el test que se probó.** Guardo una huella del test junto a las respuestas. Si después se edita, la app dice que la prueba es de una versión anterior y ofrece repetirla. Si se regenera, la prueba se repite sola.
 - **No cambia el estado de revisión.** Probar un test no lo cambia, así que no lo devuelve a pendiente.
+
+## Generación en paralelo
+
+- **Las lecciones, en serie.** Cada lección recibe las anteriores para no repetirlas, así que no puede empezar antes de que acabe la previa. Todo lo demás depende de una sola lección y arranca en cuanto existe.
+- **Hilos y no asyncio.** Los proveedores ya eran funciones normales y las llamadas pasan casi todo el tiempo esperando a la red, así que bastan hilos. No he tenido que tocar ningún proveedor.
+- **Solo el hilo principal toca el curso.** Los hilos hacen las llamadas y devuelven el resultado; el principal lo añade y guarda `curso.json`. Así nunca hay dos escrituras a la vez. El registro de llamadas sí lo comparten, y por eso lleva un cerrojo.
+- **Opcional.** Sin `--paralelo` todo funciona como antes, y un test comprueba que las dos formas dan el mismo curso con las mismas llamadas.
