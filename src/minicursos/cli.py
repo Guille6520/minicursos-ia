@@ -186,8 +186,11 @@ def video(carpeta: Path) -> Path:
     return guardar_informe(registro, datos)
 
 
-def todo(tema: str, publico: str, carpeta: Path | None, simulado: bool) -> Path:
+def todo(
+    tema: str, publico: str, carpeta: Path | None, simulado: bool, paralelo: bool = False
+) -> Path:
     from minicursos.generacion.completo import generar_curso_completo
+    from minicursos.generacion.paralelo import generar_curso_paralelo
 
     ajustes = cargar_ajustes()
     datos = cargar_precios()
@@ -196,7 +199,8 @@ def todo(tema: str, publico: str, carpeta: Path | None, simulado: bool) -> Path:
     (carpeta / "llamadas.jsonl").unlink(missing_ok=True)
     registro = Registro(carpeta, TablaPrecios(datos), ajustes.secretos())
     inicio = time.perf_counter()
-    curso = generar_curso_completo(
+    generar = generar_curso_paralelo if paralelo else generar_curso_completo
+    curso = generar(
         tema, publico, carpeta, registro, crear_proveedores(ajustes, simulado),
         avisar=lambda paso: print(f"- {paso}...", flush=True),
     )
@@ -271,6 +275,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--publico", required=True)
     p.add_argument("--carpeta", type=Path, default=None)
     p.add_argument("--simulado", action="store_true", help="sin red: respuestas de prueba")
+    p.add_argument(
+        "--paralelo", action="store_true", help="adelanta lo que no espera a nada (prueba)"
+    )
 
     sub.add_parser("revisar", help="abre la app de revisión en el navegador")
 
@@ -296,7 +303,7 @@ def main(argv: list[str] | None = None) -> int:
     elif args.orden == "video":
         ruta = video(args.carpeta)
     elif args.orden == "todo":
-        ruta = todo(args.tema, args.publico, args.carpeta, args.simulado)
+        ruta = todo(args.tema, args.publico, args.carpeta, args.simulado, args.paralelo)
     elif args.orden == "revisar":
         return revisar()
     elif args.orden == "exportar":

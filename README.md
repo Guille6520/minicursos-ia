@@ -1,6 +1,6 @@
 # Minicursos con IA y revisión humana
 
-Un minicurso de tres lecciones con texto, test, imágenes, voz y vídeo, generado en **3,7 minutos** por **0,01 €** y revisado por una persona antes de publicarse. Lo hice pensando en equipos de formación que hoy tardan más de un mes en sacar un curso.
+Un minicurso de tres lecciones con texto, test, imágenes, voz y vídeo, generado en **menos de minuto y medio** por **0,01 €** y revisado por una persona antes de publicarse. Lo hice pensando en equipos de formación que hoy tardan más de un mes en sacar un curso.
 
 Le doy un tema y un público, por ejemplo «Prevención de riesgos en almacén» para operarios nuevos, y me devuelve el temario, el texto de cada lección, un test con explicaciones, imágenes, narración y un vídeo por lección. Cada llamada a un modelo queda medida en tokens, segundos y euros.
 
@@ -10,7 +10,7 @@ Le doy un tema y un público, por ejemplo «Prevención de riesgos en almacén»
 
 Producir un curso de formación lleva más de un mes en muchas empresas: guion, revisión, locución, vídeo y montaje en la plataforma. Quería comprobar si se puede bajar a 24 horas sin perder el control de lo que se publica, y con el coste medido en lugar de estimado.
 
-El curso de ejemplo de este repositorio se generó entero en **3,7 minutos** y costó **0,0104 €** a precio de lista.
+El curso de ejemplo de este repositorio se generó entero en **3,7 minutos** y costó **0,0104 €** a precio de lista. Después añadí la generación en paralelo, y con ella el mismo curso sale en **54 a 78 segundos** por el mismo coste.
 
 **Conclusión:** generar el curso ya no es el cuello de botella, y eso está medido. Lo que decide si se llega a 24 horas es la revisión humana, y esa todavía no la he cronometrado con nadie ajeno al proyecto.
 
@@ -54,6 +54,23 @@ En la revisión regeneré las 15 voces y los 3 vídeos: 18 llamadas más, 96 seg
 - **Las imágenes:** gastaron 230 neuronas. Las primeras 10.000 de cada día son gratis en Cloudflare, así que en la práctica el curso costó **0,0081 €**.
 - **Prueba del test:** la añadí después de generar el ejemplo, así que no está en la tabla. Son 6 llamadas a Haiku por curso, unos 5,5 segundos y 0,0011 €.
 - **Revisión:** la hice en la app. Corregí una evaluación que la lección prometía y el test no hacía, un «una palé», una frecuencia de repaso dada como norma general y las 8 preguntas en las que la respuesta correcta se delataba por larga. Regenerar las voces y los vídeos afectados llevó 96 segundos y no costó nada. Qué piezas edité y cuáles regeneré está en [revision.json](ejemplos/prevencion-riesgos-almacen/revision.json), y el detalle de cada corrección, en [docs/notas-pruebas.md](docs/notas-pruebas.md).
+
+### En paralelo
+
+Con `minicursos todo --paralelo`, las lecciones se siguen escribiendo una detrás de otra, porque cada una lee las anteriores para no repetirse. Lo demás arranca en cuanto tiene lo que necesita: el test, la voz y la imagen de una lección en cuanto existe su texto, y el vídeo en cuanto tiene voz e imagen. Las diapositivas de cada narración se piden a la vez.
+
+El 21 de diciembre de 2026 generé el mismo tema dos veces de cada forma. Los informes están en [docs/medidas-paralelo](docs/medidas-paralelo).
+
+| Ejecución | Tiempo de reloj | Llamadas | Coste | Lecciones reintentadas |
+|---|---|---|---|---|
+| En serie, 1 | 188 s | 37 | 0,0115 € | 1 |
+| En paralelo, 1 | 78 s | 37 | 0,0117 € | 1 |
+| En serie, 2 | 206 s | 39 | 0,0141 € | 2 |
+| En paralelo, 2 | 54 s | 37 | 0,0095 € | 0 |
+
+- La comparación justa es la primera pareja, con el mismo reintento: unas 2,4 veces más rápido. En la segunda la diferencia se exagera, porque la ejecución en serie tuvo dos reintentos y la paralela ninguno.
+- El coste no cambia: son las mismas llamadas. Lo que varía entre ejecuciones son los reintentos.
+- Son dos ejecuciones de cada, así que tomo la cifra como orientativa. El curso de ejemplo del repositorio es anterior y se generó en serie.
 
 ### De dónde salen los precios
 
@@ -120,8 +137,7 @@ Los detalles y las cifras están en [docs/notas-pruebas.md](docs/notas-pruebas.m
 1. **Probar el paquete SCORM en un Moodle real** y en la plataforma que use la empresa.
 2. **Cronometrar la revisión con una persona de formación.** Ese es el tiempo que de verdad decide si se llega a las 24 horas.
 3. **Documentos de la empresa como fuente** (su evaluación de riesgos, sus procedimientos), para que las lecciones citen sus normas en vez de remitir a ellas. Así el test podría preguntar por esas normas, que no se adivinan, y la prueba con otro modelo diría si lo consigue.
-4. **Generar en paralelo** la voz, las imágenes y los vídeos de las tres lecciones. Según mis cuentas, el tiempo de reloj bajaría a unos 2 minutos: el texto (72 segundos) seguiría siendo la parte más lenta.
-5. **Usuarios y registro de quién aprueba qué** en la app de revisión, si la usara más de una persona.
+4. **Usuarios y registro de quién aprueba qué** en la app de revisión, si la usara más de una persona.
 
 ## Puesta en marcha
 
@@ -130,12 +146,12 @@ Necesitas Python 3.11, [uv](https://docs.astral.sh/uv/) y ffmpeg (en Windows: `w
 ```powershell
 python -m uv sync
 copy .env.example .env    # y rellena ANTHROPIC_API_KEY, CLOUDFLARE_ACCOUNT_ID y CLOUDFLARE_API_TOKEN
-python -m uv run pytest   # 91 tests, sin red: los proveedores son simulados
+python -m uv run pytest   # 92 tests, sin red: los proveedores son simulados
 ```
 
 | Orden | Qué hace |
 |---|---|
-| `minicursos todo --tema "..." --publico "..."` | Genera el curso entero y apunta el tiempo de reloj |
+| `minicursos todo --tema "..." --publico "..."` | Genera el curso entero y apunta el tiempo de reloj; con `--paralelo`, adelanta lo que no espera a nada |
 | `minicursos revisar` | Abre la app de revisión en el navegador |
 | `minicursos exportar salida/<curso>` | Exporta lo aprobado: web, Moodle XML y SCORM 1.2 |
 | `minicursos generar`, `probar-test`, `voz`, `imagenes`, `video` | Cada fase por separado |

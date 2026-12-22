@@ -107,3 +107,18 @@ Di los tres tests del curso de ejemplo, tal como quedaron tras la revisión, a o
 - Los dos modelos eligieron exactamente las mismas opciones.
 - Ninguna de esas preguntas tenía ya la correcta delatada por la longitud: las había corregido en la revisión. Aun así se aciertan, porque la opción correcta es la conducta prudente.
 - Regeneré los tres tests con esta indicación: «Haz preguntas que solo pueda acertar quien haya leído esta lección: sobre los pasos, el orden, los criterios y los ejemplos concretos que da el texto». Las preguntas citaban más el texto, pero Haiku volvió a acertar 15 de 15 sin la lección. Además, 5 de las 15 volvieron a tener la correcta como la opción más larga. Regenerar y volver a probar costó 0,0043 € y 32 segundos.
+
+## Generación en paralelo (21 de diciembre de 2026)
+
+Generé «Prevención de riesgos en almacén» para operarios nuevos cuatro veces con la API real, alternando `minicursos todo` en serie y con `--paralelo`. Los cuatro informes están en [medidas-paralelo](medidas-paralelo).
+
+| Ejecución | Tiempo de reloj | Llamadas | Coste | Lecciones reintentadas |
+|---|---|---|---|---|
+| En serie, 1 | 188 s | 37 | 0,0115 € | 1 |
+| En paralelo, 1 | 78 s | 37 | 0,0117 € | 1 |
+| En serie, 2 | 206 s | 39 | 0,0141 € | 2 |
+| En paralelo, 2 | 54 s | 37 | 0,0095 € | 0 |
+
+- Todos los reintentos son lecciones que salieron por debajo de 320 palabras, igual que en el curso de ejemplo. No tienen que ver con el paralelo.
+- En el primer curso en paralelo comprobé que estaban las tres lecciones, los tres tests con su prueba, las cuatro imágenes y los tres vídeos. Cada vídeo dura lo mismo que su narración, y en cada diapositiva el fotograma difiere del PNG entre 1,22 y 1,24, dentro del margen de una diapositiva correcta.
+- Edge TTS no dio ningún error con varias peticiones a la vez.

@@ -8,6 +8,7 @@ construye a partir de ese archivo.
 from __future__ import annotations
 
 import json
+import threading
 import time
 from collections import defaultdict
 from collections.abc import Iterator
@@ -62,6 +63,8 @@ class Registro:
         self.ruta = self.carpeta / "llamadas.jsonl"
         self.precios = precios
         self.secretos = secretos or []
+        # Al generar en paralelo varios hilos apuntan a la vez en el mismo archivo
+        self._cerrojo = threading.Lock()
 
     @contextmanager
     def medir(
@@ -108,7 +111,7 @@ class Registro:
             self._apuntar(llamada)
 
     def _apuntar(self, llamada: LlamadaModelo) -> None:
-        with self.ruta.open("a", encoding="utf-8") as f:
+        with self._cerrojo, self.ruta.open("a", encoding="utf-8") as f:
             f.write(llamada.model_dump_json() + "\n")
 
     def leer(self) -> list[LlamadaModelo]:

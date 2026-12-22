@@ -76,22 +76,36 @@ def generar_texto_curso(
     guardar_curso(curso, carpeta)
 
     for plan in curso.temario.lecciones:
-        leccion = generar_validado(
-            registro, f"leccion_{plan.numero}.texto", texto, Leccion, prompts.SISTEMA,
-            prompts.leccion(curso.temario, plan, curso.lecciones, publico),
-        )
-        # El modelo a veces renumera; mando yo
-        leccion.numero = plan.numero
-        curso.lecciones.append(leccion)
+        curso.lecciones.append(generar_leccion(curso, plan.numero, registro, texto))
         guardar_curso(curso, carpeta)
 
     for leccion in curso.lecciones:
-        test = generar_validado(
-            registro, f"leccion_{leccion.numero}.test", texto_test, TestLeccion,
-            prompts.SISTEMA, prompts.test(curso.temario, leccion),
-        )
-        test.numero = leccion.numero
-        curso.tests.append(repartir_correctas(test, f"{tema}-{leccion.numero}"))
+        curso.tests.append(generar_test(curso, leccion, registro, texto_test))
         guardar_curso(curso, carpeta)
 
     return curso
+
+
+def generar_leccion(
+    curso: Curso, numero: int, registro: Registro, texto: ProveedorTexto
+) -> Leccion:
+    """Una lección. Le paso las anteriores para que no repita lo que ya contaron."""
+    plan = next(x for x in curso.temario.lecciones if x.numero == numero)
+    leccion = generar_validado(
+        registro, f"leccion_{numero}.texto", texto, Leccion, prompts.SISTEMA,
+        prompts.leccion(curso.temario, plan, curso.lecciones, curso.publico),
+    )
+    # El modelo a veces renumera; mando yo
+    leccion.numero = numero
+    return leccion
+
+
+def generar_test(
+    curso: Curso, leccion: Leccion, registro: Registro, texto_test: ProveedorTexto
+) -> TestLeccion:
+    test = generar_validado(
+        registro, f"leccion_{leccion.numero}.test", texto_test, TestLeccion,
+        prompts.SISTEMA, prompts.test(curso.temario, leccion),
+    )
+    test.numero = leccion.numero
+    return repartir_correctas(test, f"{curso.tema}-{leccion.numero}")
