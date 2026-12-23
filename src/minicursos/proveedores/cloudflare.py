@@ -58,6 +58,12 @@ class ClienteCloudflare:
                 # El token va en una cabecera de la petición, no en la respuesta.
                 detalle = e.read()[:500].decode(errors="replace")
                 raise ErrorCloudflare(f"HTTP {e.code} en {modelo}: {detalle}") from None
+            except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
+                # Cortes de red y esperas agotadas: también suelen ser pasajeros
+                if intento < self.reintentos:
+                    time.sleep(2 * (intento + 1))
+                    continue
+                raise ErrorCloudflare(f"Sin conexión con {modelo}: {e}") from None
         raise AssertionError("no se llega aquí")
 
 

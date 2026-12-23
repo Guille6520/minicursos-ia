@@ -1,4 +1,4 @@
-"""Generación del texto del curso: temario, lecciones y tests, en ese orden.
+"""Generación del texto del curso: temario, lecciones, prácticas y tests, en ese orden.
 
 Después de cada pieza se guarda curso.json. Si algo falla a mitad, lo ya generado
 (y pagado) se queda en disco.
@@ -11,7 +11,8 @@ import re
 import unicodedata
 from pathlib import Path
 
-from minicursos.esquemas import Curso, Leccion, Temario, TestLeccion
+from minicursos.archivos import escribir_atomico
+from minicursos.esquemas import Curso, Leccion, Practica, Temario, TestLeccion
 from minicursos.generacion import prompts
 from minicursos.generacion.validado import generar_validado
 from minicursos.proveedores.base import ProveedorTexto
@@ -48,9 +49,7 @@ def repartir_correctas(test: TestLeccion, semilla: str) -> TestLeccion:
 
 
 def guardar_curso(curso: Curso, carpeta: Path) -> Path:
-    ruta = carpeta / "curso.json"
-    ruta.write_text(curso.model_dump_json(indent=2), encoding="utf-8")
-    return ruta
+    return escribir_atomico(carpeta / "curso.json", curso.model_dump_json(indent=2))
 
 
 def cargar_curso(carpeta: Path) -> Curso:
@@ -64,22 +63,35 @@ def generar_texto_curso(
     registro: Registro,
     texto: ProveedorTexto,
     texto_test: ProveedorTexto,
+    curso: Curso | None = None,
 ) -> Curso:
     """Genera todo el texto. texto_test es el proveedor de las preguntas, que puede ser
-    un modelo mejor que el de los borradores."""
-    curso = Curso(tema=tema, publico=publico)
+    un modelo mejor que el de los borradores. Con un curso empezado, solo hace lo que falta."""
+    curso = curso or Curso(tema=tema, publico=publico)
 
-    curso.temario = generar_validado(
-        registro, "temario", texto, Temario, prompts.SISTEMA, prompts.temario(tema, publico),
-        max_tokens=8000,
-    )
-    guardar_curso(curso, carpeta)
+    if curso.temario is None:
+        curso.temario = generar_validado(
+            registro, "temario", texto, Temario, prompts.SISTEMA,
+            prompts.temario(tema, publico), max_tokens=8000,
+        )
+        guardar_curso(curso, carpeta)
 
+    hechas = {x.numero for x in curso.lecciones}
     for plan in curso.temario.lecciones:
+        if plan.numero in hechas:
+            continue
         curso.lecciones.append(generar_leccion(curso, plan.numero, registro, texto))
         guardar_curso(curso, carpeta)
 
     for leccion in curso.lecciones:
+        if curso.practica(leccion.numero):
+            continue
+        curso.practicas.append(generar_practica(curso, leccion, registro, texto))
+        guardar_curso(curso, carpeta)
+
+    for leccion in curso.lecciones:
+        if any(t.numero == leccion.numero for t in curso.tests):
+            continue
         curso.tests.append(generar_test(curso, leccion, registro, texto_test))
         guardar_curso(curso, carpeta)
 
@@ -98,6 +110,22 @@ def generar_leccion(
     # El modelo a veces renumera; mando yo
     leccion.numero = numero
     return leccion
+
+
+def generar_practica(
+    curso: Curso, leccion: Leccion, registro: Registro, texto: ProveedorTexto,
+    indicaciones: str = "",
+) -> Practica:
+    practica = generar_validado(
+        registro, f"leccion_{leccion.numero}.practica", texto, Practica, prompts.SISTEMA,
+        prompts.con_indicaciones(
+            prompts.practica(curso.temario, leccion, curso.publico), indicaciones
+        ),
+    )
+    practica.numero = leccion.numero
+    # Como en el test: el modelo tiende a poner la buena en el mismo sitio
+    random.Random(f"{curso.tema}-caso-{leccion.numero}").shuffle(practica.caso.decisiones)
+    return practica
 
 
 def generar_test(

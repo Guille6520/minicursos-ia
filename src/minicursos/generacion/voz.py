@@ -68,6 +68,7 @@ def generar_voz_leccion(
             diapositiva=diapo.indice,
             archivo=ruta.relative_to(carpeta).as_posix(),
             duracion_s=round(duracion, 3),
+            frases=r.frases,
         )
         return pista, r.datos
 
@@ -96,8 +97,13 @@ def generar_voz_leccion(
 def generar_voz_curso(
     curso: Curso, carpeta: Path, registro: Registro, voz: ProveedorVoz
 ) -> Curso:
-    curso.audios = []
+    # Sustituyo una a una en vez de vaciar la lista: si falla la segunda, las narraciones que
+    # ya había siguen en el curso
     for leccion in curso.lecciones:
-        curso.audios.append(generar_voz_leccion(curso, leccion.numero, carpeta, registro, voz))
+        nueva = generar_voz_leccion(curso, leccion.numero, carpeta, registro, voz)
+        curso.audios = sorted(
+            [a for a in curso.audios if a.numero != leccion.numero] + [nueva],
+            key=lambda a: a.numero,
+        )
         guardar_curso(curso, carpeta)
     return curso

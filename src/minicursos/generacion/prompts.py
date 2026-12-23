@@ -35,7 +35,7 @@ REGLAS_IMAGEN = (
     "posturas. Describe una escena donde no se vea a nadie haciendo una tarea que pueda "
     "hacerse mal (levantar, conducir, cruzar, subir): mejor el entorno ordenado, el "
     "material o el equipo de protección en primer plano, o personas quietas y a distancia "
-    "segura. Sin texto escrito en la imagen."
+    "segura. Sin texto escrito y sin señales ni pictogramas: se los inventa."
 )
 
 
@@ -96,15 +96,47 @@ secciones.
 paréntesis largos ni siglas sin explicar.
 - Cada sección tiene de 2 a 4 puntos clave de menos de 90 caracteres para la diapositiva.
 - Usa al menos un ejemplo concreto de la situación de trabajo del público.
-- {REGLAS_IMAGEN.format(que="de la imagen")}"""
+- Reconoce cómo es un turno de verdad: las prisas, el cansancio, el apuro de preguntar.
+- No des como dato nada que no puedas respaldar ("la mayoría de los accidentes...").
+- Cada sección lleva además su propia imagen, distinta de las demás y de la de la lección.
+- {REGLAS_IMAGEN.format(que="de cada imagen")}"""
 
 
-def test(t: Temario, x: Leccion) -> str:
-    return f"""Escribe el test de evaluación de la lección {x.numero} del curso "{t.titulo}".
+def practica(t: Temario, x: Leccion, publico: str) -> str:
+    return f"""Prepara la parte práctica de la lección {x.numero} del curso "{t.titulo}".
+
+Público: {publico}
 
 Texto de la lección:
 \"\"\"
 {x.texto}
+\"\"\"
+
+Requisitos:
+- "caso": una situación concreta de un turno, en segunda persona, en la que haya presión \
+para hacerlo mal (prisa, un compañero que insiste, cansancio). Tres decisiones que alguien \
+sensato podría tomar, y solo una adecuada según la lección. Las tres con una longitud y un \
+tono parecidos: que no se note cuál es la buena.
+- La consecuencia de cada decisión es lo que ocurre después, en una o dos frases. Sin \
+sermones y sin sangre.
+- La decisión adecuada no puede crear otro riesgo, como dejar cosas en un paso.
+- "haz" y "no_hagas": de 2 a 3 frases cada una, que se entiendan sin haber leído la lección.
+- "lista": de 3 a 5 comprobaciones rápidas para el puesto, cada una con un verbo.
+- "pregunta_en_tu_centro": de 2 a 3 preguntas que el alumno debe hacer a su encargado, \
+porque la respuesta depende de cada empresa.
+- "terminos": de 2 a 4 palabras del oficio que salen en la lección y que un nuevo puede no \
+conocer, explicadas en una frase.
+- Frases cortas, de menos de 110 caracteres. No añadas nada que contradiga la lección ni \
+des instrucciones que la lección no dé."""
+
+
+def test(t: Temario, x: Leccion) -> str:
+    secciones = "\n\n".join(f"[Sección {i}] {s.texto}" for i, s in enumerate(x.secciones, 1))
+    return f"""Escribe el test de evaluación de la lección {x.numero} del curso "{t.titulo}".
+
+Texto de la lección:
+\"\"\"
+{secciones}
 \"\"\"
 
 Requisitos:
@@ -117,8 +149,9 @@ Requisitos:
 parecidos. La correcta no puede ser la más larga ni la única con matices.
 - "correcta" es el índice de la opción correcta, empezando en 0. El orden de las opciones \
 se baraja después, así que no te preocupes por repartirlo.
-- La explicación dice por qué la correcta lo es y en qué falla la trampa más tentadora. \
-No menciones letras ni posiciones de las opciones."""
+- La explicación son una o dos frases con el porqué real, como lo contaría un compañero. \
+No repitas la lección ni menciones letras o posiciones de las opciones.
+- "seccion" es el número de la sección donde está la respuesta."""
 
 
 # --- Prueba del test con otro modelo ----------------------------------------------------

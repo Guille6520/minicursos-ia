@@ -1,4 +1,4 @@
-"""Imágenes del curso: una portada y una por lección.
+"""Imágenes del curso: la portada, una por lección y una por sección.
 
 Las descripciones las escribe Claude en inglés al generar el temario y las lecciones.
 Aquí les añado un mismo estilo a todas para que el curso no parezca un collage.
@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from minicursos.esquemas import Curso, Imagen
+from minicursos.esquemas import Curso, Imagen, Leccion
 from minicursos.generacion.curso import guardar_curso
 from minicursos.proveedores.base import ProveedorImagen, llamar_registrando
 from minicursos.registro import Registro
@@ -46,15 +46,25 @@ def generar_imagen_pieza(
     )
 
 
+def encargos_leccion(leccion: Leccion) -> list[tuple[str, str]]:
+    """(pieza, descripción) de cada imagen de la lección. Las secciones sin descripción no
+    llevan imagen propia: el vídeo y la web usan entonces la de la lección."""
+    base = f"leccion_{leccion.numero}"
+    return [(base, leccion.descripcion_imagen)] + [
+        (f"{base}_seccion_{i}", s.descripcion_imagen)
+        for i, s in enumerate(leccion.secciones, start=1)
+        if s.descripcion_imagen.strip()
+    ]
+
+
 def generar_imagenes_curso(
     curso: Curso, carpeta: Path, registro: Registro, proveedor: ProveedorImagen
 ) -> Curso:
-    encargos = [("portada", curso.temario.descripcion_portada)] + [
-        (f"leccion_{x.numero}", x.descripcion_imagen) for x in curso.lecciones
-    ]
-    curso.imagenes = []
+    encargos = [("portada", curso.temario.descripcion_portada)]
+    for x in curso.lecciones:
+        encargos += encargos_leccion(x)
     for pieza, descripcion in encargos:
         imagen = generar_imagen_pieza(pieza, descripcion, carpeta, registro, proveedor)
-        curso.imagenes.append(imagen)
+        curso.imagenes = [x for x in curso.imagenes if x.pieza != pieza] + [imagen]
         guardar_curso(curso, carpeta)
     return curso

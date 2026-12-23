@@ -11,6 +11,7 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 from typing import Protocol, TypeVar
 
+from minicursos.esquemas import Frase
 from minicursos.precios import Uso
 from minicursos.registro import Operacion, Registro
 
@@ -36,6 +37,8 @@ class RespuestaVoz:
     datos: bytes
     extension: str
     uso: Uso = field(default_factory=Uso)
+    # Cuándo se oye cada frase, si el proveedor lo dice. Son los tiempos de los subtítulos.
+    frases: list[Frase] = field(default_factory=list)
 
 
 class ProveedorTexto(Protocol):

@@ -1,9 +1,12 @@
+import io
+import subprocess
+
 import pytest
 from PIL import Image
 
 from minicursos.audio import silencio_mp3
 from minicursos.diapositivas import diapositivas
-from minicursos.esquemas import AudioLeccion, Pista
+from minicursos.esquemas import AudioLeccion, Diapositiva, Pista
 from minicursos.generacion.curso import cargar_curso, generar_texto_curso
 from minicursos.generacion.imagenes import generar_imagenes_curso
 from minicursos.generacion.voz import generar_voz_curso
@@ -12,10 +15,9 @@ from minicursos.proveedores.simulado import ImagenSimulada, TextoSimulado, VozSi
 from minicursos.video import (
     ALTO,
     ANCHO,
+    Capas,
     FfmpegNoEncontrado,
-    comprobar_sincronia,
-    dibujar_portada,
-    dibujar_seccion,
+    capas_diapositiva,
     duraciones_diapositivas,
     montar_video,
     partir_lineas,
@@ -50,38 +52,80 @@ def test_duraciones_suman_la_narracion():
     assert duraciones_diapositivas(audio) == pytest.approx([2.6, 10.6, 5.0])
 
 
+def fotograma(video, segundo: float) -> Image.Image:
+    salida = subprocess.run(
+        [ruta_ffmpeg(), "-v", "error", "-ss", f"{segundo:.3f}", "-i", str(video),
+         "-frames:v", "1", "-f", "image2pipe", "-vcodec", "png", "-"],
+        capture_output=True, check=True,
+    ).stdout
+    return Image.open(io.BytesIO(salida)).convert("RGB")
+
+
+def lisa(color, puntos=()) -> Capas:
+    return Capas(
+        fondo=Image.new("RGB", (ANCHO, ALTO), color),
+        fijo=Image.new("RGBA", (ANCHO, ALTO), (0, 0, 0, 0)), puntos=list(puntos),
+    )
+
+
 def test_diapositivas_tienen_el_tamano_del_video():
     t = curso_falso.temario_falso("Tema de prueba")
     diapos = diapositivas(curso_falso.leccion_falsa(1), t)
     imagen = Image.new("RGB", (1024, 1024), (90, 120, 150))
-    assert dibujar_portada(diapos[0], imagen, 1).size == (ANCHO, ALTO)
-    assert dibujar_seccion(diapos[1], imagen).size == (ANCHO, ALTO)
-    # Sin imagen también se dibuja
-    assert dibujar_seccion(diapos[1], None).size == (ANCHO, ALTO)
+    for diapo, im in [(diapos[0], imagen), (diapos[1], imagen), (diapos[1], None)]:
+        assert capas_diapositiva(diapo, im, 1, 5).completa().size == (ANCHO, ALTO)
+
+
+def test_los_textos_largos_caben_en_la_diapositiva():
+    diapo = Diapositiva(
+        indice=1, titulo="Un título de sección bastante largo que ocupa varias líneas enteras",
+        puntos=["Un punto clave que apura los noventa caracteres que admite el esquema"] * 4,
+        narracion="",
+    )
+    capas = capas_diapositiva(diapo, None, 1, 5)
+    ultimo, _, y = capas.puntos[-1]
+    assert y + ultimo.height <= ALTO
+
+
+def test_ffmpeg_dir_sirve_tambien_en_linux(tmp_path, monkeypatch):
+    (tmp_path / "ffmpeg").write_text("", encoding="utf-8")
+    monkeypatch.setenv("FFMPEG_DIR", str(tmp_path))
+    assert ruta_ffmpeg() == str(tmp_path / "ffmpeg")
+
+
+def test_no_se_ejecuta_un_ffmpeg_de_la_carpeta_actual(tmp_path, monkeypatch):
+    falso = tmp_path / "ffmpeg.exe"
+    falso.write_text("", encoding="utf-8")
+    monkeypatch.delenv("FFMPEG_DIR", raising=False)
+    monkeypatch.setenv("LOCALAPPDATA", str(tmp_path / "nada"))
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr("minicursos.video.shutil.which", lambda _: str(falso))
+    with pytest.raises(FfmpegNoEncontrado):
+        ruta_ffmpeg()
 
 
 @necesita_ffmpeg
-def test_cada_diapositiva_aparece_cuando_le_toca(tmp_path):
-    # Tres colores bien distintos y una narración de 1 + 2 + 1,5 s con pausas de 0,6
-    colores = [(220, 30, 30), (30, 200, 30), (30, 30, 220)]
-    pngs = []
-    for i, c in enumerate(colores):
-        ruta = tmp_path / f"{i}.png"
-        Image.new("RGB", (ANCHO, ALTO), c).save(ruta)
-        pngs.append(ruta)
-    pistas = [silencio_mp3(d) for d in (1.0, 2.0, 1.5)]
-    audio = tmp_path / "narracion.mp3"
-    audio.write_bytes(silencio_mp3(0.6).join(pistas))
+def test_cada_diapositiva_y_cada_punto_aparecen_cuando_toca(tmp_path):
+    # Una carpeta con apóstrofo, que antes rompía el montaje
+    carpeta = tmp_path / "O'Brien"
+    carpeta.mkdir()
+    blanco = Image.new("RGBA", (200, 200), (255, 255, 255, 255))
+    diapos = [lisa((220, 30, 30)), lisa((30, 200, 30), [(blanco, 100, 100)]), lisa((30, 30, 220))]
     duraciones = [1.6, 2.6, 1.5]
+    audio = carpeta / "a.mp3"
+    audio.write_bytes(silencio_mp3(sum(duraciones)))
+    video = carpeta / "v.mp4"
+    montar_video(diapos, duraciones, audio, video)
 
-    video = tmp_path / "v.mp4"
-    montar_video(pngs, duraciones, audio, video)
+    def color(segundo, punto=(1000, 600)):
+        return fotograma(video, segundo).getpixel(punto)
 
-    for i, instante, dif in comprobar_sincronia(video, pngs, duraciones):
-        assert dif < 10, f"diapositiva {i} en {instante:.2f} s difiere {dif:.1f}"
-    # Y justo antes del primer cambio todavía se ve la primera
-    _, _, dif = comprobar_sincronia(video, pngs[:1], [0.0], margen_s=1.4)[0]
-    assert dif < 10
+    assert max(range(3), key=color(1.4).__getitem__) == 0
+    assert max(range(3), key=color(1.8).__getitem__) == 1
+    assert max(range(3), key=color(4.4).__getitem__) == 2
+    # El punto de la segunda diapositiva entra a los 0,6 s, no antes
+    assert min(color(1.8, (200, 200))) < 100
+    assert min(color(3.4, (200, 200))) > 200
 
 
 @necesita_ffmpeg
@@ -107,19 +151,12 @@ def test_video_del_curso_simulado(tmp_path, registro):
 
 @necesita_ffmpeg
 def test_pista_de_video_dura_lo_mismo_que_el_audio(tmp_path):
-    import subprocess
-
-    from minicursos.video import ruta_ffmpeg
-
-    pngs, duraciones = [], [1.2, 2.3, 3.4]
-    for i in range(3):
-        ruta = tmp_path / f"{i}.png"
-        Image.new("RGB", (ANCHO, ALTO), (i * 80, 50, 50)).save(ruta)
-        pngs.append(ruta)
+    duraciones = [1.2, 2.3, 3.4]
+    diapos = [lisa((i * 80, 50, 50)) for i in range(3)]
     audio = tmp_path / "a.mp3"
     audio.write_bytes(silencio_mp3(sum(duraciones)))
     video = tmp_path / "v.mp4"
-    montar_video(pngs, duraciones, audio, video)
+    montar_video(diapos, duraciones, audio, video)
 
     salida = subprocess.run(
         [ruta_ffmpeg("ffprobe"), "-v", "error", "-show_entries", "stream=codec_type,duration",

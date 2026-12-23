@@ -6,12 +6,17 @@ de la cambiada (desactualizarlas, avisar) lo decide revision.py, no este módulo
 
 from __future__ import annotations
 
+import contextlib
 from pathlib import Path
 
-from minicursos.esquemas import Curso, Leccion, Temario, TestLeccion
+from minicursos.esquemas import Curso, Leccion, Practica, Seccion, Temario, TestLeccion
 from minicursos.generacion import prompts
-from minicursos.generacion.curso import guardar_curso, repartir_correctas
-from minicursos.generacion.imagenes import generar_imagen_pieza
+from minicursos.generacion.curso import (
+    generar_practica,
+    guardar_curso,
+    repartir_correctas,
+)
+from minicursos.generacion.imagenes import encargos_leccion, generar_imagen_pieza
 from minicursos.generacion.prueba_test import probar_test_y_guardar
 from minicursos.generacion.validado import generar_validado
 from minicursos.generacion.voz import generar_voz_leccion
@@ -49,21 +54,33 @@ def editar_test(curso: Curso, carpeta: Path, nuevo: TestLeccion) -> None:
     guardar_curso(curso, carpeta)
 
 
+def editar_practica(curso: Curso, carpeta: Path, nueva: Practica) -> None:
+    nueva = Practica.model_validate(nueva.model_dump())
+    curso.practicas[_indice(curso.practicas, nueva.numero)] = nueva
+    guardar_curso(curso, carpeta)
+
+
+def _con_descripcion(curso: Curso, pieza: str) -> Leccion | Seccion:
+    """La lección o la sección que lleva la descripción de "leccion_2" o
+    "leccion_2_seccion_3"."""
+    n, _, seccion = pieza.removeprefix("leccion_").partition("_seccion_")
+    leccion = curso.lecciones[_indice(curso.lecciones, int(n))]
+    return leccion.secciones[int(seccion) - 1] if seccion else leccion
+
+
 def editar_descripcion_imagen(curso: Curso, carpeta: Path, pieza: str, texto: str) -> None:
     """Cambia la descripción de una imagen. No la regenera: eso lo decide quien revisa."""
     if pieza == "portada":
         curso.temario.descripcion_portada = texto
     else:
-        n = int(pieza.removeprefix("leccion_"))
-        curso.lecciones[_indice(curso.lecciones, n)].descripcion_imagen = texto
+        _con_descripcion(curso, pieza).descripcion_imagen = texto
     guardar_curso(curso, carpeta)
 
 
 def descripcion_imagen(curso: Curso, pieza: str) -> str:
     if pieza == "portada":
         return curso.temario.descripcion_portada
-    n = int(pieza.removeprefix("leccion_"))
-    return curso.lecciones[_indice(curso.lecciones, n)].descripcion_imagen
+    return _con_descripcion(curso, pieza).descripcion_imagen
 
 
 # --- Regeneraciones -----------------------------------------------------------------
@@ -99,8 +116,11 @@ def regenerar_test(
         test, f"{curso.tema}-{numero}"
     )
     guardar_curso(curso, carpeta)
-    # Un test nuevo necesita su propia prueba; la anterior era de otras preguntas
-    probar_test_y_guardar(curso, numero, carpeta, registro, proveedores.revisor)
+    # Un test nuevo necesita su propia prueba; la anterior era de otras preguntas. Si falla,
+    # el test ya está guardado y la app tiene que enterarse de que ha cambiado: el error
+    # queda en el registro y la app ofrece repetir la prueba.
+    with contextlib.suppress(Exception):
+        probar_test_y_guardar(curso, numero, carpeta, registro, proveedores.revisor)
 
 
 def probar_test(
@@ -110,11 +130,38 @@ def probar_test(
     probar_test_y_guardar(curso, numero, carpeta, registro, proveedores.revisor)
 
 
+def regenerar_practica(
+    curso: Curso, numero: int, carpeta: Path, registro: Registro, proveedores: Proveedores,
+    indicaciones: str = "",
+) -> None:
+    leccion = curso.lecciones[_indice(curso.lecciones, numero)]
+    nueva = generar_practica(curso, leccion, registro, proveedores.texto, indicaciones)
+    curso.practicas = sorted(
+        [x for x in curso.practicas if x.numero != numero] + [nueva], key=lambda x: x.numero
+    )
+    guardar_curso(curso, carpeta)
+
+
+def regenerar_imagenes_leccion(
+    curso: Curso, numero: int, carpeta: Path, registro: Registro, proveedores: Proveedores
+) -> None:
+    """Todas las de la lección. Las que ya no toquen (una sección que ha desaparecido al
+    regenerar el texto) se quitan del curso."""
+    encargos = encargos_leccion(curso.lecciones[_indice(curso.lecciones, numero)])
+    nuevas = [
+        generar_imagen_pieza(pieza, descripcion, carpeta, registro, proveedores.imagen)
+        for pieza, descripcion in encargos
+    ]
+    viejas = curso.imagenes_leccion(numero)
+    curso.imagenes = [x for x in curso.imagenes if x not in viejas] + nuevas
+    guardar_curso(curso, carpeta)
+
+
 def regenerar_imagen(
     curso: Curso, pieza: str, carpeta: Path, registro: Registro, proveedores: Proveedores
 ) -> None:
-    """pieza es "portada" o "leccion_N". Usa la descripción que haya en el curso, que
-    quien revisa puede haber editado antes."""
+    """pieza es "portada", "leccion_N" o "leccion_N_seccion_M". Usa la descripción que haya
+    en el curso, que quien revisa puede haber editado antes."""
     nueva = generar_imagen_pieza(
         pieza, descripcion_imagen(curso, pieza), carpeta, registro, proveedores.imagen
     )
@@ -159,8 +206,10 @@ def regenerar(
         return regenerar_leccion(curso, n, carpeta, registro, proveedores, indicaciones)
     if tipo == "test":
         return regenerar_test(curso, n, carpeta, registro, proveedores, indicaciones)
+    if tipo == "practica":
+        return regenerar_practica(curso, n, carpeta, registro, proveedores, indicaciones)
     if tipo == "imagen":
-        return regenerar_imagen(curso, f"leccion_{n}", carpeta, registro, proveedores)
+        return regenerar_imagenes_leccion(curso, n, carpeta, registro, proveedores)
     if tipo == "voz":
         return regenerar_voz(curso, n, carpeta, registro, proveedores)
     if tipo == "video":

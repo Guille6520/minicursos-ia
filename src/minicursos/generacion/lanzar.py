@@ -1,0 +1,88 @@
+"""Punto de arranque de una generación completa. Lo usan la línea de comandos y la app, para
+que las dos generen, midan y guarden exactamente igual."""
+
+from __future__ import annotations
+
+import time
+from collections.abc import Callable
+from pathlib import Path
+
+from minicursos.config import Ajustes
+from minicursos.esquemas import Curso
+from minicursos.generacion.completo import continuar_curso, generar_curso_completo
+from minicursos.generacion.paralelo import generar_curso_paralelo
+from minicursos.precios import TablaPrecios
+from minicursos.proveedores.fabrica import crear_proveedores
+from minicursos.registro import Registro, guardar_informe
+from minicursos.revision import ARCHIVO as REVISION
+from minicursos.revision import cargar_revision
+
+
+class CursoConRevision(FileExistsError):
+    pass
+
+
+def preparar_carpeta(carpeta: Path, rehacer: bool = False) -> None:
+    """Deja la carpeta lista para un curso nuevo. Si dentro hay piezas aprobadas no la toco
+    sin permiso: es trabajo de una persona, no algo que se regenere."""
+    if not rehacer and any(
+        e.estado == "aprobada" for e in cargar_revision(carpeta).piezas.values()
+    ):
+        raise CursoConRevision(
+            f"En {carpeta} hay un curso con piezas aprobadas. Usa otra carpeta o, si de verdad "
+            "quieres perder esa revisión, añade --rehacer."
+        )
+    carpeta.mkdir(parents=True, exist_ok=True)
+    for archivo in ("llamadas.jsonl", REVISION):
+        (carpeta / archivo).unlink(missing_ok=True)
+
+
+def generar_todo(
+    tema: str,
+    publico: str,
+    carpeta: Path,
+    ajustes: Ajustes,
+    datos_precios: dict,
+    simulado: bool = False,
+    en_serie: bool = False,
+    rehacer: bool = False,
+    avisar: Callable[[str], None] = print,
+) -> tuple[Curso, float]:
+    """Genera el curso entero y devuelve también los segundos de reloj."""
+    preparar_carpeta(carpeta, rehacer)
+    registro = Registro(
+        carpeta, TablaPrecios(datos_precios), ajustes.secretos(), ajustes.tope_gasto_eur
+    )
+    generar = generar_curso_completo if en_serie else generar_curso_paralelo
+    inicio = time.perf_counter()
+    try:
+        with registro.seguir("generar curso"):
+            curso = generar(
+                tema, publico, carpeta, registro, crear_proveedores(ajustes, simulado), avisar
+            )
+    except BaseException:
+        # Aunque falle, lo gastado hasta aquí tiene que verse
+        guardar_informe(registro, datos_precios)
+        raise
+    reloj = time.perf_counter() - inicio
+    guardar_informe(registro, datos_precios, tiempo_reloj_s=reloj)
+    return curso, reloj
+
+
+def continuar(
+    carpeta: Path,
+    ajustes: Ajustes,
+    datos_precios: dict,
+    simulado: bool = False,
+    avisar: Callable[[str], None] = print,
+) -> Curso:
+    registro = Registro(
+        carpeta, TablaPrecios(datos_precios), ajustes.secretos(), ajustes.tope_gasto_eur
+    )
+    try:
+        with registro.seguir("continuar curso"):
+            return continuar_curso(
+                carpeta, registro, crear_proveedores(ajustes, simulado), avisar
+            )
+    finally:
+        guardar_informe(registro, datos_precios)
