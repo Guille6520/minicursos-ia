@@ -73,13 +73,13 @@
       "huella": "29666b7e8dd3580a"
     },
     "leccion_1.test": {
-      "estado": "pendiente",
+      "estado": "aprobada",
       "desactualizada": false,
       "aviso": "",
       "editada_a_mano": true,
       "regeneraciones": 0,
-      "cambiado": "2026-12-23T21:25:11+00:00",
-      "huella": "a3b4fd9da0f8b268"
+      "cambiado": "2026-12-23T21:27:24+00:00",
+      "huella": "c17148f273bc776b"
     },
     "leccion_2.texto": {
       "estado": "aprobada",
@@ -91,13 +91,13 @@
       "huella": "f4eb60bd65925ea7"
     },
     "leccion_2.test": {
-      "estado": "pendiente",
+      "estado": "aprobada",
       "desactualizada": false,
       "aviso": "",
       "editada_a_mano": true,
       "regeneraciones": 0,
-      "cambiado": "2026-12-23T21:25:11+00:00",
-      "huella": "876a2de2357be2ae"
+      "cambiado": "2026-12-23T21:27:39+00:00",
+      "huella": "043bca0991b71eb4"
     },
     "leccion_3.texto": {
       "estado": "aprobada",
@@ -109,13 +109,13 @@
       "huella": "54dd31308f155f21"
     },
     "leccion_3.test": {
-      "estado": "pendiente",
+      "estado": "aprobada",
       "desactualizada": false,
       "aviso": "",
       "editada_a_mano": true,
       "regeneraciones": 0,
-      "cambiado": "2026-12-23T21:25:11+00:00",
-      "huella": "a6518bd19306765f"
+      "cambiado": "2026-12-23T21:28:33+00:00",
+      "huella": "146345f0d23083c5"
     },
     "portada.imagen": {
       "estado": "aprobada",
