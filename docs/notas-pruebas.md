@@ -105,7 +105,7 @@ Di los tres tests del curso de ejemplo, tal como quedaron tras la revisión, a o
 | Sonnet 5.5 | 15 de 15 | 15 de 15 | 6 | 8,2 | 0,0229 € |
 
 - Los dos modelos eligieron exactamente las mismas opciones.
-- Ninguna de esas preguntas tenía ya la correcta delatada por la longitud: las había corregido en la revisión. Aun así se aciertan, porque la opción correcta es la conducta prudente.
+- Ninguna de esas preguntas saltaba ya con el aviso de longitud: las había corregido en la revisión. Pensé que se acertaban solo porque la opción correcta es la conducta prudente. El 23 de diciembre conté las longitudes y vi que la correcta era la más corta en 11 de 15, así que la longitud también pudo ayudar.
 - Regeneré los tres tests con esta indicación: «Haz preguntas que solo pueda acertar quien haya leído esta lección: sobre los pasos, el orden, los criterios y los ejemplos concretos que da el texto». Las preguntas citaban más el texto, pero Haiku volvió a acertar 15 de 15 sin la lección. Además, 5 de las 15 volvieron a tener la correcta como la opción más larga. Regenerar y volver a probar costó 0,0043 € y 32 segundos.
 
 ## Generación en paralelo (21 de diciembre de 2026)
@@ -133,7 +133,7 @@ Generé «Prevención de riesgos en almacén» para operarios nuevos cuatro vece
 - La lección 1 decía que una carga mal puesta en la estantería no se toca, y el test 2 daba por bueno retirarla.
 - El rojo se explicaba solo como «equipos contra incendios». También es prohibición ([RD 485/1997](https://www.boe.es/buscar/act.php?id=BOE-A-1997-8668)).
 - Frases sin fuente, como «la mayoría de los accidentes...» o «es la zona donde más colisiones se producen».
-- La correcta era la opción más larga en 11 de 15 preguntas, aunque el aviso del código solo saltaba en 4. Ahora no lo es en ninguna.
+- La correcta era la opción más larga en 11 de 15 preguntas, aunque el aviso del código solo saltaba en 4. Después quedó como la más corta en 9 de 15 (10 contando un empate), y eso no lo vi hasta mirar el conjunto.
 - Tres imágenes. En la de la lección 2, un banco estorbaba el acceso al extintor.
 
 **Segunda pasada: la mía**, de una media hora, sobre los textos, los tests y la voz. No la cronometré. Lo que pedí:

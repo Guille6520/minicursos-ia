@@ -132,12 +132,13 @@ Los detalles y las cifras están en [docs/notas-pruebas.md](docs/notas-pruebas.m
   - Lo que no sirvió: pedir «prácticas seguras» en el prompt.
   - Lo que sí: pedir escenas en las que nadie haga una tarea que se pueda hacer mal (el entorno ordenado, el equipo de protección, el material).
   - El antes y el después están en [docs/img](docs/img).
-- **La respuesta correcta se delata por ser la más larga.**
-  - Pasó en 12 de 15 preguntas con Haiku y en 13 de 15 con Sonnet, aunque el prompt lo prohíbe.
-  - No lo he resuelto con el modelo: el código marca las más claras y quien revisa las corrige. En el curso de ejemplo la correcta era la más larga en 11 de 15; ahora no lo es en ninguna.
+- **La respuesta correcta se delata por su longitud.**
+  - Salía la más larga en 12 de 15 preguntas con Haiku y en 13 de 15 con Sonnet, aunque el prompt lo prohíbe.
+  - No lo he resuelto con el modelo: el código marca las más claras y quien revisa las corrige. En el curso de ejemplo la correcta era la más larga en 11 de 15.
+  - Al corregirlo me pasé al otro lado: quedó como la más corta en 9 de 15, y eso también se adivina. Ninguna pregunta suelta llamaba la atención, así que ahora hay además un aviso para el conjunto. Salta con 8 de 15, que por azar pasaría como mucho un 3,5 % de las veces.
 - **Los tests se aciertan sin leer la lección.**
   - Di los tres tests del primer curso de ejemplo, ya corregidos, a otro modelo sin la lección: Haiku acertó las 15 preguntas, y Sonnet también. En el curso de ejemplo actual, después de la revisión, Haiku acierta 14. Al azar, acertar las 5 de un test pasa una vez de cada mil.
-  - Esos tests ya no tenían ninguna respuesta delatada por la longitud. El problema es de fondo: en prevención de riesgos, la opción correcta casi siempre es la conducta prudente, y eso se adivina.
+  - Creo que el problema es de fondo: en prevención de riesgos, la opción correcta casi siempre es la conducta prudente, y eso se adivina. No lo tengo separado del todo, porque en esos tests corregidos la correcta era la más corta en 11 de 15 y pudo ayudar.
   - Regenerar los tests pidiendo preguntas que exijan haber leído la lección tampoco sirvió: otra vez 15 de 15.
   - Lo que sí hace la prueba es decírselo a quien revisa, con una cifra en vez de una impresión. Creo que lo que lo arreglaría son los documentos de la empresa (punto 3 de lo que haría después): sus normas concretas no se adivinan.
 - **Lo aprobado podía dejar de ser lo que aprobé.** Regenerar una pieza por la línea de órdenes no le quitaba el visto bueno, y se podía exportar algo que nadie había mirado. Lo encontré en una auditoría del proyecto; ahora la aprobación guarda una huella del contenido. El resto de lo que salió está en [docs/auditoria.md](docs/auditoria.md).
