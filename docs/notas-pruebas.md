@@ -80,9 +80,9 @@ ffmpeg 9.1, H.264 a 25 fps + AAC a 96 kbps, 1280×720.
 
 ## Fase 7: curso de ejemplo y exportación (18 de diciembre de 2026)
 
-**Generación.** Lancé `minicursos todo` de cero con los modelos reales. Tardó 221,3 segundos de reloj, hizo 30 llamadas y costó 0,010439 € a precio de lista. Hubo un error: la lección 2 salió con 270 palabras, Pydantic la rechazó y el reintento ya cumplía. Todo está en `ejemplos/prevencion-riesgos-almacen/informe_generacion.json`.
+**Generación.** Lancé `minicursos todo` de cero con los modelos reales. Tardó 221,3 segundos de reloj, hizo 30 llamadas y costó 0,010439 € a precio de lista. Hubo un error: la lección 2 salió con 270 palabras, Pydantic la rechazó y el reintento ya cumplía. Este primer ejemplo ya no está en el repositorio: lo sustituyó el del 23 de diciembre, y sigue en el historial de git.
 
-**Revisión.** La hice en la app, pieza a pieza. Lo que corregí:
+**Revisión.** La de este primer ejemplo la hizo un asistente de IA por código, no una persona en la app. Lo que se corrigió:
 
 - La lección 1 prometía una evaluación con una fotografía que el test no tiene. Cambié el texto y el objetivo del temario, que ahora es «Señalar situaciones de riesgo en una escena habitual de almacén».
 - Concordancias de «palé», que el modelo trataba como femenino («una palé»).
@@ -122,3 +122,28 @@ Generé «Prevención de riesgos en almacén» para operarios nuevos cuatro vece
 - Todos los reintentos son lecciones que salieron por debajo de 320 palabras, igual que en el curso de ejemplo. No tienen que ver con el paralelo.
 - En el primer curso en paralelo comprobé que estaban las tres lecciones, los tres tests con su prueba, las cuatro imágenes y los tres vídeos. Cada vídeo dura lo mismo que su narración, y en cada diapositiva el fotograma difiere del PNG entre 1,22 y 1,24, dentro del margen de una diapositiva correcta.
 - Edge TTS no dio ningún error con varias peticiones a la vez.
+
+## Curso de ejemplo nuevo y su revisión (23 de diciembre de 2026)
+
+**Generación.** `minicursos todo --paralelo`, con el mismo tema y público. Tardó 79,9 segundos de reloj, hizo 39 llamadas y costó 0,013051 €. Hubo dos reintentos, porque las lecciones 1 y 3 salieron con 314 y 264 palabras.
+
+**Primera pasada: diez revisores de IA**, cada uno con un encargo. Lo que se corrigió:
+
+- «Incidente» se usaba para lo que causa daño, que es un accidente. Lo señalaron cinco de los diez. El INSST usa «incidente» para el suceso sin lesiones ([NTP 442](https://www.insst.es/documentacion/colecciones-tecnicas/ntp-notas-tecnicas-de-prevencion/13-serie-ntp-numeros-436-a-470-ano-1998/ntp-442)).
+- La lección 1 decía que una carga mal puesta en la estantería no se toca, y el test 2 daba por bueno retirarla.
+- El rojo se explicaba solo como «equipos contra incendios». También es prohibición ([RD 485/1997](https://www.boe.es/buscar/act.php?id=BOE-A-1997-8668)).
+- Frases sin fuente, como «la mayoría de los accidentes...» o «es la zona donde más colisiones se producen».
+- La correcta era la opción más larga en 11 de 15 preguntas, aunque el aviso del código solo saltaba en 4. Ahora no lo es en ninguna.
+- Tres imágenes. En la de la lección 2, un banco estorbaba el acceso al extintor.
+
+**Segunda pasada: la mía**, de una media hora, sobre los textos, los tests y la voz. No la cronometré. Lo que pedí:
+
+- Explicar en la misma lección la diferencia entre un cartel amarillo y una línea amarilla en el suelo.
+- En la evacuación, fijarse en pilares, puertas y luces de emergencia en vez de contar pasos.
+- Explicaciones de los tests de una o dos frases: pasaron de 847 a 288 palabras.
+- Diapositivas con ganchos cortos en vez de un segundo resumen.
+- Hablar del turno real (prisas, cansancio, veteranos que se saltan pasos) y no mandar siempre a «tu responsable».
+
+**Comprobaciones de los archivos finales.** Transcribí las tres narraciones con Whisper y coinciden con el texto. De los vídeos miré fotogramas repartidos. Rehacer lo afectado en las dos pasadas fueron 55 llamadas, 191,7 segundos y 0,0041 €.
+
+**Lo que no cambió.** Otro modelo acierta 14 de las 15 preguntas sin leer las lecciones; antes de corregir acertaba las 15.
