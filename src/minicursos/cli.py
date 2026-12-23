@@ -192,7 +192,8 @@ def todo(
 
 
 def observar(carpeta: Path, html: Path | None) -> int:
-    from minicursos.observabilidad import leer_llamadas, pagina_html, texto_resumen
+    from minicursos.observabilidad import pagina_html, texto_resumen
+    from minicursos.registro import leer_llamadas
 
     llamadas = leer_llamadas(carpeta)
     if not llamadas:

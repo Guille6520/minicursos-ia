@@ -27,6 +27,7 @@ from minicursos.trazas import Trazas
 Operacion = Literal["texto", "imagen", "voz", "video"]
 
 
+ARCHIVO = "llamadas.jsonl"
 INFORME_GENERACION = "informe_generacion.json"
 
 
@@ -83,7 +84,7 @@ class Registro:
     ):
         self.carpeta = Path(carpeta)
         self.carpeta.mkdir(parents=True, exist_ok=True)
-        self.ruta = self.carpeta / "llamadas.jsonl"
+        self.ruta = self.carpeta / ARCHIVO
         self.precios = precios
         self.secretos = secretos or []
         # Al generar en paralelo varios hilos apuntan a la vez en el mismo archivo
@@ -160,24 +161,52 @@ class Registro:
     def _apuntar(self, llamada: LlamadaModelo) -> None:
         with self._cerrojo:
             self.gastado_eur += llamada.coste_eur
+            self._cerrar_ultima_linea()
             with self.ruta.open("a", encoding="utf-8") as f:
                 f.write(llamada.model_dump_json() + "\n")
         self.trazas.llamada(llamada)
 
-    def leer(self) -> list[LlamadaModelo]:
+    def _cerrar_ultima_linea(self) -> None:
+        """Un corte puede dejar la última línea sin terminar, y la siguiente llamada se
+        pegaría a ella. Si estaba entera le pongo el salto; si no, la quito."""
         if not self.ruta.exists():
-            return []
-        lineas = [x for x in self.ruta.read_text(encoding="utf-8").splitlines() if x.strip()]
-        llamadas = []
-        for i, linea in enumerate(lineas):
+            return
+        with self.ruta.open("rb+") as f:
+            if not f.seek(0, 2):
+                return
+            f.seek(-1, 2)
+            if f.read(1) == b"\n":
+                return
+            f.seek(0)
+            contenido = f.read()
+            inicio = contenido.rfind(b"\n") + 1
             try:
-                llamadas.append(LlamadaModelo.model_validate_json(linea))
+                LlamadaModelo.model_validate_json(contenido[inicio:])
             except ValidationError:
-                # Un corte puede dejar la última línea a medias. En medio del archivo sería
-                # otra cosa, y prefiero que se vea
-                if i < len(lineas) - 1:
-                    raise
-        return llamadas
+                f.truncate(inicio)
+            else:
+                f.write(b"\n")
+
+    def leer(self) -> list[LlamadaModelo]:
+        return leer_llamadas(self.carpeta)
+
+
+def leer_llamadas(carpeta: Path) -> list[LlamadaModelo]:
+    ruta = Path(carpeta) / ARCHIVO
+    if not ruta.exists():
+        return []
+    # En bytes: una línea cortada en medio de una tilde ni siquiera es texto válido
+    lineas = [x for x in ruta.read_bytes().split(b"\n") if x.strip()]
+    llamadas = []
+    for i, linea in enumerate(lineas):
+        try:
+            llamadas.append(LlamadaModelo.model_validate_json(linea))
+        except ValidationError:
+            # Un corte puede dejar la última línea a medias. En medio del archivo sería
+            # otra cosa, y prefiero que se vea
+            if i < len(lineas) - 1:
+                raise
+    return llamadas
 
 
 def _sumar(llamadas: list[LlamadaModelo]) -> dict:

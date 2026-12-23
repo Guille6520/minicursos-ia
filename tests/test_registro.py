@@ -1,6 +1,7 @@
 import json
 
 import pytest
+from pydantic import ValidationError
 
 from minicursos.precios import PrecioDesconocido
 from minicursos.proveedores.base import llamar_registrando
@@ -117,6 +118,44 @@ def test_una_linea_a_medias_al_final_no_impide_leer(registro):
     with registro.ruta.open("a", encoding="utf-8") as f:
         f.write('{"momento": "2026-12-2')
     assert len(registro.leer()) == 1
+
+
+@pytest.mark.parametrize("cortada", [
+    b'{"momento": "2026-12-2',
+    # Cortada en medio de una o con tilde: ni siquiera es texto válido
+    '{"momento": "2026-12-23", "error": "sin conexi\u00f3'.encode()[:-1],
+])
+def test_despues_de_una_linea_a_medias_se_puede_seguir_escribiendo(registro, tabla, cortada):
+    texto = TextoSimulado()
+    pedir = lambda: texto.generar_texto("s", "m")  # noqa: E731
+    llamar_registrando(registro, "temario", "texto", texto, pedir)
+    with registro.ruta.open("ab") as f:
+        f.write(cortada)
+
+    otro = Registro(registro.carpeta, tabla)
+    assert [x.pieza for x in otro.leer()] == ["temario"]
+    llamar_registrando(otro, "leccion_1.texto", "texto", texto, pedir)
+    llamar_registrando(otro, "leccion_2.texto", "texto", texto, pedir)
+    assert [x.pieza for x in otro.leer()] == ["temario", "leccion_1.texto", "leccion_2.texto"]
+
+
+def test_una_llamada_entera_sin_salto_de_linea_no_se_pierde(registro, tabla):
+    texto = TextoSimulado()
+    pedir = lambda: texto.generar_texto("s", "m")  # noqa: E731
+    llamar_registrando(registro, "temario", "texto", texto, pedir)
+    registro.ruta.write_bytes(registro.ruta.read_bytes().rstrip())
+    llamar_registrando(Registro(registro.carpeta, tabla), "portada", "texto", texto, pedir)
+    assert [x.pieza for x in registro.leer()] == ["temario", "portada"]
+
+
+def test_una_linea_rota_en_medio_se_ve(registro):
+    texto = TextoSimulado()
+    pedir = lambda: texto.generar_texto("s", "m")  # noqa: E731
+    llamar_registrando(registro, "temario", "texto", texto, pedir)
+    buena = registro.ruta.read_bytes()
+    registro.ruta.write_bytes(b"rota\n" + buena)
+    with pytest.raises(ValidationError):
+        registro.leer()
 
 
 def test_el_tope_de_gasto_para_antes_de_llamar(tmp_path, tabla):

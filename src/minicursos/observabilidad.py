@@ -11,7 +11,6 @@ from collections import defaultdict
 from dataclasses import dataclass, field
 from datetime import datetime
 from html import escape
-from pathlib import Path
 
 from minicursos.registro import LlamadaModelo
 
@@ -260,11 +259,3 @@ th:first-child, td:first-child {{ text-align: left; }}
 <th>p50 (s)</th><th>p95 (s)</th><th>€</th></tr>{filas}</table></div>
 </body></html>
 """
-
-
-def leer_llamadas(carpeta: Path) -> list[LlamadaModelo]:
-    ruta = carpeta / "llamadas.jsonl"
-    if not ruta.exists():
-        return []
-    lineas = ruta.read_text(encoding="utf-8").splitlines()
-    return [LlamadaModelo.model_validate_json(x) for x in lineas if x.strip()]
