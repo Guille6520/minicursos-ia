@@ -1,6 +1,6 @@
 # Minicursos con IA y revisión humana
 
-Un minicurso de tres lecciones con texto, test, imágenes, voz y vídeo, generado en **menos de minuto y medio** por **0,01 €**. Después lo repasaron diez revisores de IA y, al final, lo revisé yo en **una media hora**, calculada a ojo. Lo hice pensando en equipos de formación que hoy tardan más de un mes en sacar un curso.
+Un minicurso de tres lecciones con texto, test, imágenes, voz y vídeo, generado en **menos de minuto y medio** por **0,01 €**: es el curso de ejemplo. Después lo repasaron diez revisores de IA y, al final, lo revisé yo en **una media hora**, calculada a ojo. Con la versión actual, que añade una práctica por lección y una imagen por sección, generarlo cuesta unos **0,02 €**. Lo hice pensando en equipos de formación que hoy tardan más de un mes en sacar un curso.
 
 Le doy un tema y un público, por ejemplo «Prevención de riesgos en almacén» para operarios nuevos, y me devuelve el temario, el texto de cada lección, un test con explicaciones, imágenes, narración y un vídeo por lección. Cada llamada a un modelo queda medida en tokens, segundos y euros.
 
@@ -89,7 +89,7 @@ Con `--en-serie` se hace todo de una en una. El 21 de diciembre de 2026 generé 
 ![Cascada de llamadas de un curso](docs/img/observabilidad.jpg)
 
 - **En la app y con `minicursos observar`:** una cascada con cada llamada, el p50 y el p95 de cada modelo, los fallos, los reintentos y lo que hizo esperar a todo lo demás. En esa ejecución fueron el texto de la lección 1 (14 segundos), el vídeo de la 3 y el temario.
-- **Tope de gasto por curso** (`TOPE_GASTO_EUR`, 0,25 € si no se cambia): al llegar, se para antes de la siguiente llamada.
+- **Tope de gasto por curso** (`TOPE_GASTO_EUR`, 0,25 € si no se cambia): suma todo lo gastado en el curso, también al regenerar una pieza o al continuar tras un fallo. Al llegar, se para antes de la siguiente llamada. En paralelo se puede pasar un poco, por las llamadas que ya estaban en marcha.
 - **Trazas con OpenTelemetry**, opcionales, para verlo en el panel que ya use la empresa. Llevan el modelo, los tokens y el coste, nunca el contenido. Las he comprobado con tests, no contra un colector real.
 
 ### De dónde salen los precios
@@ -187,7 +187,7 @@ Necesitas Python 3.11, [uv](https://docs.astral.sh/uv/) y ffmpeg (en Windows: `w
 ```powershell
 python -m uv sync
 copy .env.example .env    # y rellena ANTHROPIC_API_KEY, CLOUDFLARE_ACCOUNT_ID y CLOUDFLARE_API_TOKEN
-python -m uv run pytest   # 140 tests, sin red: los proveedores son simulados
+python -m uv run pytest   # 147 tests, sin red: los proveedores son simulados
 ```
 
 | Orden | Qué hace |
