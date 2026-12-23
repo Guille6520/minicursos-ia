@@ -91,7 +91,8 @@ class Registro:
         self._cerrojo = threading.Lock()
         self.ejecucion = uuid.uuid4().hex[:8]
         self.tope_eur = tope_eur
-        self.gastado_eur = 0.0
+        # El tope es del curso, no de esta ejecución: cuenta lo que ya se gastó en él
+        self.gastado_eur = sum(x.coste_eur for x in self.leer())
         self.trazas = trazas or Trazas()
 
     @contextmanager
@@ -108,8 +109,10 @@ class Registro:
     def _comprobar_tope(self) -> None:
         if self.tope_eur is not None and self.gastado_eur >= self.tope_eur:
             raise PresupuestoAgotado(
-                f"Se han gastado {self.gastado_eur:.4f} € y el tope es {self.tope_eur:.4f} € "
-                "(TOPE_GASTO_EUR en el .env). Lo generado hasta aquí está guardado."
+                f"Este curso lleva gastados {self.gastado_eur:.4f} € y su tope es "
+                f"{self.tope_eur:.4f} €. Lo generado hasta aquí está guardado. Para seguir, sube "
+                "TOPE_GASTO_EUR en el .env y, si tienes la app abierta, ciérrala y vuelve a "
+                "arrancarla."
             )
 
     @contextmanager

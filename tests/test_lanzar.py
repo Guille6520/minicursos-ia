@@ -2,11 +2,13 @@
 
 import pytest
 
+from minicursos import cli
 from minicursos.config import cargar_ajustes
 from minicursos.generacion.completo import continuar_curso
 from minicursos.generacion.curso import cargar_curso, generar_texto_curso
 from minicursos.generacion.lanzar import CursoConRevision, preparar_carpeta
 from minicursos.generacion.paralelo import generar_curso_paralelo
+from minicursos.precios import Uso
 from minicursos.proveedores import curso_falso
 from minicursos.proveedores.fabrica import Proveedores
 from minicursos.proveedores.simulado import (
@@ -80,6 +82,27 @@ def test_un_fallo_a_medias_se_puede_continuar(registro, proveedores, monkeypatch
     despues = [x.pieza for x in registro.leer()][len(antes):]
     repetidas = {p for p in set(antes) & set(despues) if not p.endswith((".voz", ".prueba_test"))}
     assert repetidas == set()
+
+
+def test_continuar_respeta_el_tope_y_sigue_al_subirlo(
+    registro, proveedores, datos_precios, monkeypatch, capsys
+):
+    carpeta = registro.carpeta
+    texto = proveedores.texto
+    generar_texto_curso("Tema de prueba", "operarios", carpeta, registro, texto, texto)
+    with registro.medir("temario", "texto", "anthropic", "claude-haiku-5-5") as m:
+        m.uso = Uso(tokens_salida=100_000)
+    antes = len(registro.leer())
+    argumentos = ["continuar", str(carpeta), "--simulado"]
+
+    monkeypatch.setenv("TOPE_GASTO_EUR", str(registro.gastado_eur / 2))
+    assert cli.main(argumentos) == 1
+    assert "sube TOPE_GASTO_EUR" in capsys.readouterr().err
+    assert len(registro.leer()) == antes
+
+    monkeypatch.setenv("TOPE_GASTO_EUR", str(registro.gastado_eur * 2))
+    assert cli.main(argumentos) == 0
+    assert len(cargar_curso(carpeta).videos) == 3
 
 
 def test_el_id_de_cuenta_tambien_se_tacha(monkeypatch):

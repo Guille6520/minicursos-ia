@@ -36,7 +36,7 @@ from minicursos.proveedores.fabrica import (
     crear_texto,
     crear_voz,
 )
-from minicursos.registro import Registro, guardar_informe
+from minicursos.registro import PresupuestoAgotado, Registro, guardar_informe
 
 
 def _registro(carpeta: Path, datos: dict, ajustes: Ajustes) -> Registro:
@@ -242,7 +242,7 @@ def revisar() -> int:
 REHACER = "genera aunque en la carpeta haya piezas aprobadas, que se pierden"
 
 
-def main(argv: list[str] | None = None) -> int:
+def _ejecutar(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="minicursos")
     sub = parser.add_subparsers(dest="orden", required=True)
 
@@ -329,6 +329,15 @@ def main(argv: list[str] | None = None) -> int:
 
     print(_resumen(ruta))
     return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    try:
+        return _ejecutar(argv)
+    except PresupuestoAgotado as e:
+        # No es un fallo del programa: basta con el mensaje, sin la traza
+        print(e, file=sys.stderr)
+        return 1
 
 
 if __name__ == "__main__":

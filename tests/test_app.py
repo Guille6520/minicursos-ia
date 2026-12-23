@@ -13,7 +13,7 @@ from minicursos.generacion.curso import cargar_curso, generar_texto_curso, guard
 from minicursos.generacion.imagenes import generar_imagenes_curso
 from minicursos.generacion.paralelo import generar_curso_paralelo
 from minicursos.generacion.voz import generar_voz_curso
-from minicursos.precios import TablaPrecios
+from minicursos.precios import TablaPrecios, Uso
 from minicursos.proveedores import curso_falso
 from minicursos.proveedores.simulado import ImagenSimulada, TextoSimulado, VozSimulada
 from minicursos.registro import Registro, guardar_informe
@@ -114,6 +114,20 @@ def test_regenerar_una_imagen_en_simulado(salida):
     assert revision(salida)["leccion_2.imagen"]["regeneraciones"] == 1
     llamadas = (salida / "llamadas.jsonl").read_text(encoding="utf-8").splitlines()
     assert sum('"leccion_2.imagen"' in x for x in llamadas) == 2
+
+
+def test_regenerar_desde_la_app_cuenta_para_el_tope(salida, monkeypatch):
+    registro = Registro(salida, TablaPrecios(cargar_precios()))
+    with registro.medir("temario", "texto", "anthropic", "claude-haiku-5-5") as m:
+        m.uso = Uso(tokens_salida=100_000)
+    antes = len(registro.leer())
+    monkeypatch.setenv("TOPE_GASTO_EUR", str(registro.gastado_eur / 2))
+    at = abrir()
+    ir(at, "portada.imagen")
+    at.button(key="regenerar_portada.imagen").click().run()
+    assert not at.exception
+    assert any("sube TOPE_GASTO_EUR en el .env" in e.value for e in at.error)
+    assert len(registro.leer()) == antes
 
 
 def test_darle_el_test_a_otro_modelo(salida):

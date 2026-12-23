@@ -166,3 +166,23 @@ def test_el_tope_de_gasto_para_antes_de_llamar(tmp_path, tabla):
     with pytest.raises(PresupuestoAgotado):
         llamar_registrando(registro, "leccion_1.texto", "texto", texto, pedir)
     assert len(texto.llamadas) == 1
+
+
+def test_el_tope_cuenta_lo_gastado_en_ejecuciones_anteriores(tmp_path, tabla):
+    texto = TextoSimulado(["a " * 100], proveedor="anthropic", modelo="claude-haiku-5-5")
+    pedir = lambda: texto.generar_texto("s", "m")  # noqa: E731
+    primera = Registro(tmp_path / "c", tabla)
+    llamar_registrando(primera, "temario", "texto", texto, pedir)
+
+    # Cada ejecución cabe por separado, pero las dos juntas no
+    tope = primera.gastado_eur * 1.5
+    segunda = Registro(tmp_path / "c", tabla, tope_eur=tope)
+    assert segunda.gastado_eur == primera.gastado_eur
+    llamar_registrando(segunda, "leccion_1.texto", "texto", texto, pedir)
+    with pytest.raises(PresupuestoAgotado, match=r"sube TOPE_GASTO_EUR en el \.env"):
+        llamar_registrando(
+            Registro(tmp_path / "c", tabla, tope_eur=tope), "leccion_2.texto", "texto", texto, pedir
+        )
+    assert len(texto.llamadas) == 2
+    # Otro curso empieza de cero
+    assert Registro(tmp_path / "otro", tabla, tope_eur=tope).gastado_eur == 0
