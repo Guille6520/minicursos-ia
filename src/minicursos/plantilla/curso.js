@@ -224,7 +224,7 @@
       $(".nota", final).textContent = aciertos + " de " + preguntas.length;
       $(".veredicto", final).textContent = aprobado
         ? "Test superado."
-        : "Te falta poco. Repasa la lección y vuelve a intentarlo.";
+        : "Todavía no llegas al aprobado. Repasa la lección y vuelve a intentarlo.";
       final.focus();
       registrar(nota, aprobado);
     });
