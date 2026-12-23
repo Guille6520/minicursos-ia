@@ -55,7 +55,7 @@ Generé el curso de ejemplo de principio a fin con `minicursos todo` el 23 de di
 - **Las llamadas repetidas:** las lecciones 1 y 3 salieron con 314 y 264 palabras, por debajo del mínimo de 320. Pydantic las rechazó y el reintento ya cumplía. Los dos intentos fallidos costaron 0,0015 € y están en el informe.
 - **Las imágenes:** gastaron 230 neuronas. Las primeras 10.000 de cada día son gratis en Cloudflare, así que en la práctica generar el curso costó **0,0107 €**.
 
-**El curso de ejemplo es anterior a la práctica y a las imágenes por sección.** Con ellas, el mismo tema hace 50 llamadas, tarda **89 segundos** y cuesta **0,0207 €** a precio de lista ([informe](docs/medidas-curso-ampliado/informe.json)). Ese curso no está en el repositorio porque todavía no lo ha revisado nadie.
+**El curso de ejemplo es anterior a la práctica y a las imágenes por sección.** Con ellas, el mismo tema hace 50 llamadas, tarda **89 segundos** y cuesta **0,0207 €** a precio de lista ([informe](docs/medidas-curso-ampliado/informe.json)). Es una sola ejecución, así que sirve de orientación y no de media. Ese curso no está en el repositorio porque todavía no lo ha revisado nadie.
 
 ### La revisión
 
@@ -122,6 +122,24 @@ El razonamiento completo, con cifras, está en [docs/decisiones.md](docs/decisio
   - A favor: es gratis y suena natural en castellano (voz es-ES-ElviraNeural).
   - En contra: no es oficial, así que dejé **Deepgram aura-2-es** detrás de la misma interfaz (`PROVEEDOR_VOZ=cloudflare`). Con aura-2-es la narración de este curso habría costado unos 0,21 $.
 - **Sin modelo de vídeo.** Para un curso interesa que el texto clave se lea bien y cambie justo cuando lo dice la voz. Un montaje con ffmpeg lo consigue gratis y siempre igual; un modelo de vídeo sería caro, lento y dibujaría las mismas posturas incorrectas que el de imagen.
+
+## ¿Y un curso de varias horas?
+
+Hoy el curso tiene siempre 3 lecciones, y no he generado ninguno más largo.
+
+**Lo medido**, con el curso de ejemplo y en una ejecución: 8,8 minutos de vídeo, 0,0131 € y 80 segundos de generación. Revisar los textos, los tests y la voz, una media hora a ojo.
+
+**Lo extrapolado**, suponiendo que todo crece igual que el vídeo. Un curso de 2 horas serían unas 14 veces el de ejemplo:
+
+| | 8,8 minutos (medido) | 2 horas (extrapolado) |
+|---|---|---|
+| Generar, coste | 0,0131 € | unos 0,18 € |
+| Generar, tiempo | 80 s | unos 18 minutos |
+| Revisar, una persona | media hora, a ojo | unas 7 horas |
+
+- **El coste de generar no es el problema.** Con práctica e imagen por sección sube algo más, y cada lección lee las anteriores, así que el texto crecería un poco más deprisa que en la tabla. Aun así hablamos de céntimos.
+- **El tiempo de revisión sí.** Siete horas caben en las 24, pero son un día entero de una persona que sepa del tema, y nadie revisa igual de bien la séptima hora que la primera.
+- **Lo que no sé** es si la calidad aguanta: con más lecciones hay más riesgo de repetirse o contradecirse. Eso habría que probarlo antes de prometer nada.
 
 ## Qué no funcionó
 
