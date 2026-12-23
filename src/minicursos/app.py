@@ -1,4 +1,7 @@
-"""App de revisión: veo cada pieza del curso y la apruebo, la edito o la regenero.
+"""App de revisión: una pieza cada vez, y la apruebo, la edito o la regenero.
+
+A la izquierda está el curso con lo que falta; en el centro, la pieza que toca. Al aprobar
+se pasa sola a la siguiente pendiente.
 
 Se arranca con `uv run minicursos revisar` (o `streamlit run src/minicursos/app.py`).
 Todo lo que se decide aquí queda en revision.json, dentro de la carpeta del curso, y
@@ -12,6 +15,7 @@ from pathlib import Path
 import streamlit as st
 from pydantic import ValidationError
 
+from minicursos.archivos import dentro_del_curso
 from minicursos.calidad import (
     AVISO_TEST_SIN_LECCION,
     aciertos,
@@ -19,26 +23,63 @@ from minicursos.calidad import (
     todo_se_acierta_sin_leccion,
 )
 from minicursos.config import RAIZ, cargar_ajustes, cargar_precios
-from minicursos.esquemas import Curso, Leccion, LeccionPlan, Pregunta, Seccion, Temario
+from minicursos.esquemas import (
+    Caso,
+    Curso,
+    Decision,
+    Leccion,
+    LeccionPlan,
+    Practica,
+    Pregunta,
+    Seccion,
+    Temario,
+    Termino,
+)
 from minicursos.esquemas import TestLeccion as Test
 from minicursos.generacion import regenerar as regen
 from minicursos.generacion.curso import cargar_curso, nombre_carpeta
 from minicursos.generacion.prueba_test import prueba_vigente
+from minicursos.observabilidad import (
+    alertas,
+    cascada_svg,
+    cuellos_de_botella,
+    ejecuciones,
+    por_modelo,
+)
 from minicursos.precios import TablaPrecios
 from minicursos.proveedores.fabrica import crear_proveedores
-from minicursos.registro import Registro, construir_informe, guardar_informe
+from minicursos.registro import Registro, construir_informe, guardar_informe, tachar_secretos
 from minicursos.revision import (
     NoSePuedeAprobar,
     Revision,
     aprobar,
+    caducar_aprobaciones,
     cargar_revision,
     devolver_a_pendiente,
     guardar_revision,
+    piezas_del_curso,
     registrar_cambio,
     resumen,
 )
+from minicursos.subtitulos import frases_leccion, webvtt
 
 st.set_page_config(page_title="Revisión de minicursos", layout="wide")
+
+# Solo espacio y tamaños: los colores van en .streamlit/config.toml
+st.html("""<style>
+.block-container { max-width: 1120px; padding-top: 2.4rem; }
+[data-testid="stSidebar"] .stButton button { justify-content: flex-start; min-height: 2.2rem;
+  padding: .2rem .7rem; font-weight: 500; }
+[data-testid="stSidebar"] .stButton button > div { justify-content: flex-start; width: 100%; }
+[data-testid="stSidebar"] [data-testid="stVerticalBlock"] { gap: .35rem; }
+[data-testid="stMain"] .stButton button { min-height: 2.8rem; }
+h1 { letter-spacing: -.02em; } h2, h3 { letter-spacing: -.01em; }
+</style>""")
+
+NOMBRES = {
+    "texto": "Texto", "practica": "Práctica", "test": "Test", "imagen": "Imágenes",
+    "voz": "Narración", "video": "Vídeo",
+}
 
 # Streamlit no deja cambiar el valor de un widget después de pintarlo, así que los
 # formularios que se guardan piden aquí, al principio de la siguiente pasada, que se
@@ -69,12 +110,21 @@ def errores_validacion(e: ValidationError) -> str:
 
 
 def registro_de(carpeta: Path) -> Registro:
-    return Registro(carpeta, tabla, ajustes.secretos())
+    return Registro(carpeta, tabla, ajustes.secretos(), ajustes.tope_gasto_eur)
+
+
+def error_visible(e: Exception) -> str:
+    return tachar_secretos(str(e), ajustes.secretos())
 
 
 # --- Barra lateral: elegir curso, modo y generar uno nuevo -------------------------
 
-cursos = sorted(p.parent for p in base.glob("*/curso.json")) if base.exists() else []
+# El último en el que se ha trabajado, el primero
+cursos = [
+    p.parent for p in sorted(
+        base.glob("*/curso.json"), key=lambda p: p.stat().st_mtime, reverse=True
+    )
+]
 
 with st.sidebar:
     st.header("Minicursos")
@@ -98,12 +148,12 @@ with st.sidebar:
         with st.form("nuevo_curso"):
             tema = st.text_input("Tema", placeholder="Prevención de riesgos en almacén")
             publico = st.text_input("Público", placeholder="operarios nuevos")
-            enviar = st.form_submit_button("Generar (unos 4 minutos)")
+            enviar = st.form_submit_button("Generar (unos dos minutos)")
         if enviar:
             if len(tema.strip()) < 3 or len(publico.strip()) < 3:
                 st.error("Pon un tema y un público.")
             else:
-                from minicursos.generacion.completo import generar_curso_completo
+                from minicursos.generacion.lanzar import generar_todo
 
                 destino = base / nombre_carpeta(tema)
                 if (destino / "curso.json").exists():
@@ -111,17 +161,14 @@ with st.sidebar:
                 else:
                     with st.status("Generando el curso...", expanded=True) as estado:
                         try:
-                            registro = registro_de(destino)
-                            generar_curso_completo(
-                                tema.strip(), publico.strip(), destino, registro,
-                                crear_proveedores(ajustes, simulado),
-                                avisar=st.write,
+                            generar_todo(
+                                tema.strip(), publico.strip(), destino, ajustes,
+                                datos_precios, simulado, avisar=st.write,
                             )
-                            guardar_informe(registro, datos_precios)
                             estado.update(label="Curso generado", state="complete")
                         except Exception as e:  # noqa: BLE001 - se enseña en la app
                             estado.update(label="La generación falló", state="error")
-                            st.error(str(e))
+                            st.error(error_visible(e))
                             st.stop()
                     st.session_state["curso_elegido"] = destino
                     st.rerun()
@@ -134,6 +181,32 @@ if carpeta is None:
 curso: Curso = cargar_curso(carpeta)
 revision: Revision = cargar_revision(carpeta)
 informe = construir_informe(registro_de(carpeta), datos_precios)
+
+# Lo aprobado que haya cambiado fuera de la app vuelve a pendiente
+if caducadas := caducar_aprobaciones(revision, curso, carpeta):
+    guardar_revision(revision, carpeta)
+    st.session_state["aviso_global"] = (
+        f"{len(caducadas)} piezas aprobadas vuelven a pendiente porque no consta que sigan "
+        "igual que cuando se aprobaron. Cada una dice por qué."
+    )
+piezas = piezas_del_curso(curso)
+
+
+def nombre_pieza(pieza: str) -> str:
+    if pieza == "temario":
+        return "Temario"
+    if pieza == "portada.imagen":
+        return "Portada"
+    n, tipo = pieza.removeprefix("leccion_").split(".")
+    return f"Lección {n}: {NOMBRES[tipo].lower()}"
+
+
+def siguiente_pendiente(desde: str) -> str | None:
+    """La próxima por aprobar, dando la vuelta al llegar al final."""
+    i = piezas.index(desde)
+    return next(
+        (p for p in piezas[i + 1:] + piezas[:i] if revision.de(p).estado != "aprobada"), None
+    )
 
 
 # --- Piezas: cabecera, botones y formularios ----------------------------------------
@@ -150,13 +223,13 @@ def guardar_y_recargar() -> None:
 def ejecutar_regeneracion(pieza: str, indicaciones: str = "") -> None:
     registro = registro_de(carpeta)
     try:
-        with st.spinner(f"Regenerando {pieza}..."):
+        with st.spinner(f"Regenerando {nombre_pieza(pieza).lower()}..."):
             regen.regenerar(
                 pieza, curso, carpeta, registro, crear_proveedores(ajustes, simulado),
                 indicaciones,
             )
     except Exception as e:  # noqa: BLE001 - quien revisa tiene que ver qué ha fallado
-        st.error(f"No se ha podido regenerar {pieza}: {e}")
+        st.error(f"No se ha podido regenerar {nombre_pieza(pieza)}: {error_visible(e)}")
         guardar_informe(registro, datos_precios)
         return
     registrar_cambio(revision, pieza, curso, "regenerada")
@@ -172,12 +245,24 @@ def ejecutar_prueba_test(numero: int) -> None:
                 curso, numero, carpeta, registro, crear_proveedores(ajustes, simulado)
             )
     except Exception as e:  # noqa: BLE001 - quien revisa tiene que ver qué ha fallado
-        st.error(f"No se ha podido probar el test: {e}")
+        st.error(f"No se ha podido probar el test: {error_visible(e)}")
         guardar_informe(registro, datos_precios)
         return
     guardar_informe(registro, datos_precios)
     # La prueba no cambia el test, así que no toca su estado de revisión
     guardar_y_recargar()
+
+
+def gasto_pieza(pieza: str) -> dict | None:
+    """Las imágenes de las secciones se registran aparte, pero se revisan juntas."""
+    nombre, _, tipo = pieza.partition(".")
+    grupos = [
+        v for k, v in informe["por_pieza"].items()
+        if k == pieza or (tipo == "imagen" and k.startswith(f"{nombre}_seccion_"))
+    ]
+    if not grupos:
+        return None
+    return {k: sum(g[k] for g in grupos) for k in ("coste_eur", "segundos")}
 
 
 def cabecera(pieza: str, titulo: str) -> None:
@@ -188,14 +273,14 @@ def cabecera(pieza: str, titulo: str) -> None:
         etiqueta = ":green[Aprobada]"
     else:
         etiqueta = ":orange[Pendiente]"
-    st.markdown(f"#### {titulo} · {etiqueta}")
+    st.markdown(f"## {titulo}\n{etiqueta}")
     detalles = []
     if e.editada_a_mano:
         detalles.append("editada a mano")
     if e.regeneraciones:
         veces = "1 vez" if e.regeneraciones == 1 else f"{e.regeneraciones} veces"
         detalles.append(f"regenerada {veces}")
-    gasto = informe["por_pieza"].get(pieza)
+    gasto = gasto_pieza(pieza)
     if gasto:
         detalles.append(f"{gasto['coste_eur']:.4f} € y {gasto['segundos']:.1f} s en total")
     if detalles:
@@ -214,10 +299,13 @@ def botones(pieza: str, editable: bool = True, con_indicaciones: bool = False) -
             devolver_a_pendiente(revision, pieza)
             guardar_y_recargar()
     elif fila.button(
-        "Aprobar", key=f"aprobar_{pieza}", type="primary", disabled=e.desactualizada
+        "Aprobar y seguir", key=f"aprobar_{pieza}", type="primary", disabled=e.desactualizada
     ):
         try:
-            aprobar(revision, pieza)
+            aprobar(revision, pieza, curso, carpeta)
+            # La pieza elegida es un widget: se cambia al empezar la siguiente pasada
+            if pendiente := siguiente_pendiente(pieza):
+                st.session_state["ir_a"] = pendiente
             guardar_y_recargar()
         except NoSePuedeAprobar as error:
             st.error(str(error))
@@ -251,7 +339,8 @@ def guardar_edicion(pieza: str, aplicar) -> None:
     cerrar_edicion(pieza)
     if desactualizadas:
         st.session_state["aviso_global"] = (
-            f"Guardado. Hay que regenerar: {', '.join(desactualizadas)}"
+            "Guardado. Hay que regenerar: "
+            + ", ".join(nombre_pieza(p).lower() for p in desactualizadas)
         )
     guardar_y_recargar()
 
@@ -295,30 +384,111 @@ def pieza_temario() -> None:
                         + "\n".join(f"- {o}" for o in plan.objetivos))
 
 
-def pieza_imagen(pieza_imagen: str, titulo: str) -> None:
-    """pieza_imagen es "portada" o "leccion_N"."""
-    pieza = f"{pieza_imagen}.imagen"
-    info = curso.imagen(pieza_imagen)
-    if info is None:
-        return
+def pieza_imagenes(pieza: str, titulo: str) -> None:
+    n = 0 if pieza == "portada.imagen" else int(pieza.removeprefix("leccion_").split(".")[0])
+    imagenes = curso.imagenes_leccion(n) if n else [curso.imagen("portada")]
     cabecera(pieza, titulo)
     editando = botones(pieza)
-    izquierda, derecha = st.columns([1, 2])
-    izquierda.image(str(carpeta / info.archivo))
-    with derecha:
-        if editando:
-            with st.form(f"form_{pieza}"):
-                descripcion = st.text_area(
-                    "Descripción para el modelo de imagen (en inglés)",
-                    regen.descripcion_imagen(curso, pieza_imagen), height=150,
+    st.caption("Fíjate en lo que se ve hacer: los modelos de imagen fallan sobre todo en "
+               "posturas, señales y equipos de protección.")
+    columnas = st.columns(1 if len(imagenes) == 1 else 2)
+    for i, info in enumerate(imagenes):
+        with columnas[i % len(columnas)]:
+            st.image(str(dentro_del_curso(carpeta, info.archivo)))
+            seccion = info.pieza.partition("_seccion_")[2]
+            if seccion:
+                leccion = next(x for x in curso.lecciones if x.numero == n)
+                st.caption(f"Sección {seccion}. {leccion.secciones[int(seccion) - 1].titulo}")
+            elif n:
+                st.caption("Imagen de la lección")
+            if editando:
+                with st.form(f"form_{info.pieza}"):
+                    descripcion = st.text_area(
+                        "Descripción para el modelo de imagen (en inglés)",
+                        regen.descripcion_imagen(curso, info.pieza), height=140,
+                    )
+                    if st.form_submit_button("Guardar y rehacer solo esta"):
+                        rehacer_una_imagen(pieza, info.pieza, descripcion)
+
+
+def rehacer_una_imagen(pieza: str, imagen: str, descripcion: str) -> None:
+    registro = registro_de(carpeta)
+    try:
+        with st.spinner("Generando la imagen..."):
+            regen.editar_descripcion_imagen(curso, carpeta, imagen, descripcion)
+            regen.regenerar_imagen(
+                curso, imagen, carpeta, registro, crear_proveedores(ajustes, simulado)
+            )
+    except Exception as e:  # noqa: BLE001 - quien revisa tiene que ver qué ha fallado
+        st.error(f"No se ha podido generar la imagen: {error_visible(e)}")
+        return
+    finally:
+        guardar_informe(registro, datos_precios)
+    registrar_cambio(revision, pieza, curso, "regenerada")
+    cerrar_edicion(pieza)
+    guardar_y_recargar()
+
+
+def pieza_practica(p: Practica) -> None:
+    pieza = f"leccion_{p.numero}.practica"
+    cabecera(pieza, "Práctica")
+    if botones(pieza, con_indicaciones=True):
+        with st.form(f"form_{pieza}"):
+            situacion = st.text_area("Situación", p.caso.situacion, key=f"cs_{pieza}")
+            pregunta = st.text_input("Pregunta", p.caso.pregunta, key=f"cp_{pieza}")
+            decisiones = []
+            for i, d in enumerate(p.caso.decisiones):
+                decisiones.append((
+                    st.text_input(f"Decisión {i + 1}", d.texto, key=f"dt_{pieza}_{i}"),
+                    st.text_area("Qué pasa después", d.consecuencia, key=f"dc_{pieza}_{i}"),
+                ))
+            adecuada = st.radio(
+                "La adecuada", [0, 1, 2], horizontal=True, key=f"da_{pieza}",
+                index=next(i for i, d in enumerate(p.caso.decisiones) if d.adecuada),
+                format_func=lambda i: f"Decisión {i + 1}",
+            )
+            listas = {
+                campo: st.text_area(f"{nombre} (una por línea)", "\n".join(getattr(p, campo)),
+                                    key=f"{campo}_{pieza}")
+                for campo, nombre in (
+                    ("haz", "Haz"), ("no_hagas", "No hagas"), ("lista", "En tu puesto"),
+                    ("pregunta_en_tu_centro", "Pregunta en tu centro"),
                 )
-                if st.form_submit_button("Guardar y regenerar la imagen"):
-                    regen.editar_descripcion_imagen(curso, carpeta, pieza_imagen, descripcion)
-                    cerrar_edicion(pieza)
-                    ejecutar_regeneracion(pieza)
-        else:
-            st.caption("Prompt enviado al modelo")
-            st.write(info.prompt)
+            }
+            terminos = st.text_area(
+                "Palabras del oficio (una por línea, con dos puntos)",
+                "\n".join(f"{t.termino}: {t.definicion}" for t in p.terminos),
+                key=f"te_{pieza}",
+            )
+            if st.form_submit_button("Guardar práctica"):
+                def aplicar():
+                    pares = [x.partition(":") for x in lineas(terminos)]
+                    nueva = Practica(
+                        numero=p.numero,
+                        caso=Caso(situacion=situacion, pregunta=pregunta, decisiones=[
+                            Decision(texto=t, consecuencia=c, adecuada=i == adecuada)
+                            for i, (t, c) in enumerate(decisiones)
+                        ]),
+                        terminos=[Termino(termino=a.strip(), definicion=b.strip())
+                                  for a, _, b in pares],
+                        **{k: lineas(v) for k, v in listas.items()},
+                    )
+                    regen.editar_practica(curso, carpeta, nueva)
+                guardar_edicion(pieza, aplicar)
+        return
+    st.markdown(f"**Caso.** {p.caso.situacion}\n\n**{p.caso.pregunta}**")
+    for d in p.caso.decisiones:
+        with st.container(border=True):
+            st.markdown(f"**{d.texto}**" + (" · :green[La adecuada]" if d.adecuada else ""))
+            st.write(d.consecuencia)
+    izquierda, derecha = st.columns(2)
+    izquierda.markdown("**Haz**\n" + "\n".join(f"- {x}" for x in p.haz))
+    derecha.markdown("**No hagas**\n" + "\n".join(f"- {x}" for x in p.no_hagas))
+    izquierda.markdown("**En tu puesto**\n" + "\n".join(f"- {x}" for x in p.lista))
+    derecha.markdown("**Pregunta en tu centro**\n"
+                     + "\n".join(f"- {x}" for x in p.pregunta_en_tu_centro))
+    st.markdown("**Palabras del oficio**\n"
+                + "\n".join(f"- **{t.termino}**: {t.definicion}" for t in p.terminos))
 
 
 def pieza_leccion(x: Leccion) -> None:
@@ -341,8 +511,12 @@ def pieza_leccion(x: Leccion) -> None:
                 def aplicar():
                     nueva = Leccion(
                         numero=x.numero, titulo=titulo,
-                        secciones=[Seccion(titulo=a, texto=b, puntos_clave=lineas(c))
-                                   for a, b, c in secciones],
+                        # La descripción de cada imagen se edita con las imágenes
+                        secciones=[
+                            Seccion(titulo=a, texto=b, puntos_clave=lineas(c),
+                                    descripcion_imagen=vieja.descripcion_imagen)
+                            for (a, b, c), vieja in zip(secciones, x.secciones, strict=True)
+                        ],
                         descripcion_imagen=x.descripcion_imagen,
                     )
                     regen.editar_leccion(curso, carpeta, nueva)
@@ -376,8 +550,9 @@ def pieza_test(t: Test) -> None:
             if st.form_submit_button("Guardar test"):
                 def aplicar():
                     nuevo = Test(numero=t.numero, preguntas=[
-                        Pregunta(enunciado=a, opciones=b, correcta=c, explicacion=d)
-                        for a, b, c, d in preguntas
+                        Pregunta(enunciado=a, opciones=b, correcta=c, explicacion=d,
+                                 seccion=vieja.seccion)
+                        for (a, b, c, d), vieja in zip(preguntas, t.preguntas, strict=True)
                     ])
                     regen.editar_test(curso, carpeta, nuevo)
                 guardar_edicion(pieza, aplicar)
@@ -417,7 +592,10 @@ def pieza_voz(n: int) -> None:
     pieza = f"leccion_{n}.voz"
     cabecera(pieza, f"Narración ({audio.duracion_s / 60:.1f} min, voz {audio.voz})")
     botones(pieza, editable=False)
-    st.audio(str(carpeta / audio.archivo))
+    st.audio(str(dentro_del_curso(carpeta, audio.archivo)))
+    leccion = next(x for x in curso.lecciones if x.numero == n)
+    with st.expander("Lo que tiene que decir", expanded=True):
+        st.write(leccion.texto)
 
 
 def pieza_video(n: int) -> None:
@@ -428,43 +606,138 @@ def pieza_video(n: int) -> None:
     cabecera(pieza, "Vídeo")
     botones(pieza, editable=False)
     if not revision.de(pieza).desactualizada:
-        izquierda, _ = st.columns([2, 1])
-        izquierda.video(str(carpeta / relativa))
+        audio = next((a for a in curso.audios if a.numero == n), None)
+        leccion = next(x for x in curso.lecciones if x.numero == n)
+        st.video(
+            str(carpeta / relativa),
+            subtitles=webvtt(frases_leccion(audio, leccion, curso.temario)) if audio else None,
+        )
     else:
         st.caption("El vídeo no se enseña hasta regenerarlo: no corresponde al curso actual.")
+
+
+def enseñar_pieza(pieza: str) -> None:
+    if pieza == "temario":
+        return pieza_temario()
+    if pieza == "portada.imagen":
+        return pieza_imagenes(pieza, "Imagen de portada")
+    n_texto, tipo = pieza.removeprefix("leccion_").split(".")
+    n = int(n_texto)
+    leccion = next(x for x in curso.lecciones if x.numero == n)
+    st.caption(f"Lección {n}. {leccion.titulo}")
+    if tipo == "texto":
+        pieza_leccion(leccion)
+    elif tipo == "practica":
+        pieza_practica(curso.practica(n))
+    elif tipo == "test":
+        pieza_test(next(t for t in curso.tests if t.numero == n))
+    elif tipo == "imagen":
+        pieza_imagenes(pieza, "Imágenes de la lección")
+    elif tipo == "voz":
+        pieza_voz(n)
+    else:
+        pieza_video(n)
+
+
+# --- Barra lateral: piezas y cronómetro ------------------------------------------------
+
+if destino_pieza := st.session_state.pop("ir_a", None):
+    st.session_state["pieza"] = destino_pieza
+if st.session_state.get("pieza") not in piezas or st.session_state.get("de_curso") != carpeta:
+    st.session_state["pieza"] = next(
+        (p for p in piezas if revision.de(p).estado != "aprobada"), piezas[0]
+    )
+    st.session_state["de_curso"] = carpeta
+
+
+def ir_a(pieza: str) -> None:
+    st.session_state["ir_a"] = pieza
+
+
+with st.sidebar:
+    grupo_anterior = ""
+    for p in piezas:
+        grupo = f"Lección {p[8]}" if p.startswith("leccion_") else "Curso"
+        if grupo != grupo_anterior:
+            st.caption(grupo)
+            grupo_anterior = grupo
+        e = revision.de(p)
+        icono = (
+            ":material/sync_problem:" if e.desactualizada
+            else ":material/check_circle:" if e.estado == "aprobada"
+            else ":material/radio_button_unchecked:"
+        )
+        nombre = NOMBRES[p.split(".")[1]] if p.startswith("leccion_") else nombre_pieza(p)
+        st.button(
+            nombre, key=f"ir_{p}", icon=icono, width="stretch", on_click=ir_a, args=(p,),
+            type="secondary" if p == st.session_state["pieza"] else "tertiary",
+        )
 
 
 # --- Página ---------------------------------------------------------------------------
 
 st.title(curso.temario.titulo if curso.temario else curso.tema)
-st.caption(f"Tema: {curso.tema} · Público: {curso.publico} · Carpeta: {carpeta.name}")
-
 r = resumen(revision, curso)
 total = informe["total"]
-c1, c2, c3, c4 = st.columns(4)
-c1.metric("Piezas aprobadas", f"{r['aprobadas']} de {r['total']}")
-c2.metric("Por regenerar", r["desactualizadas"])
-c3.metric("Coste acumulado", f"{total['coste_eur']:.4f} €")
-c4.metric("Tiempo", f"{total['segundos'] / 60:.1f} min",
-          help="Suma de lo que han tardado todas las llamadas y montajes")
-st.progress(r["aprobadas"] / r["total"] if r["total"] else 0.0)
-
+st.progress(
+    r["aprobadas"] / r["total"] if r["total"] else 0.0,
+    text=f"{r['aprobadas']} de {r['total']} piezas aprobadas"
+    + (f", {r['desactualizadas']} por regenerar" if r["desactualizadas"] else ""),
+)
 if aviso := st.session_state.pop("aviso_global", None):
     st.info(aviso)
 
-with st.expander("Exportar lo aprobado (web, Moodle y SCORM 1.2)"):
-    st.write("Solo sale lo aprobado. Lo pendiente o desactualizado se queda fuera.")
-    if st.button("Exportar", key="exportar"):
-        from minicursos.exportar import NadaQueExportar, exportar
+revisar, publicar, observar = st.tabs(["Revisar", "Ver y exportar", "Observabilidad"])
 
+with revisar:
+    # El tiempo de revisión es lo que decide si se llega a las 24 horas, así que se mide
+    fila = st.container(horizontal=True, vertical_alignment="center")
+    if revision.sesion_abierta:
+        if fila.button("Parar el cronómetro", key="cronometro", icon=":material/stop_circle:"):
+            revision.terminar_sesion()
+            guardar_y_recargar()
+        fila.caption(f"Contando desde las {revision.sesion_abierta.inicio.astimezone():%H:%M}. "
+                     f"Llevas {revision.minutos:.0f} min en este curso.")
+    else:
+        if fila.button("Empezar a contar", key="cronometro", icon=":material/timer:"):
+            revision.empezar_sesion()
+            guardar_y_recargar()
+        fila.caption(
+            f"Llevas {revision.minutos:.0f} min de revisión en este curso."
+            if revision.sesiones else "Mide cuánto tardas en revisar el curso."
+        )
+    if r["aprobadas"] == r["total"]:
+        st.success("Está todo aprobado. Ya puedes exportar el curso.")
+    enseñar_pieza(st.session_state["pieza"])
+
+with publicar:
+    from minicursos.exportar import NadaQueExportar, exportar, vista_previa
+
+    st.subheader("Ver el curso como lo verá el alumno")
+    st.write("Abre una vista previa con todo lo que hay, aprobado o no, marcada como borrador.")
+    if st.button("Abrir la vista previa", key="vista_previa", icon=":material/open_in_new:"):
+        import webbrowser
+
+        try:
+            pagina = vista_previa(curso, carpeta)
+        except (NadaQueExportar, OSError) as e:
+            st.error(error_visible(e))
+        else:
+            webbrowser.open(pagina.resolve().as_uri())
+            st.caption(f"Si no se ha abierto, está en {pagina}")
+
+    st.subheader("Exportar lo aprobado")
+    st.write("Web, preguntas para Moodle y paquete SCORM 1.2. Lo pendiente o desactualizado "
+             "se queda fuera.")
+    if st.button("Exportar", key="exportar", type="primary"):
         try:
             hecho = exportar(curso, carpeta, revision)
         except NadaQueExportar as e:
             st.error(str(e))
         else:
             st.success(
-                f"Exportadas las lecciones {hecho.lecciones} en {hecho.carpeta}. "
-                f"Preguntas para Moodle: {hecho.preguntas_moodle}."
+                f"Exportadas las lecciones {', '.join(map(str, hecho.lecciones))} en "
+                f"{hecho.carpeta}. Preguntas para Moodle: {hecho.preguntas_moodle}."
             )
             if hecho.omitidas:
                 st.warning("Se han quedado fuera: " + ", ".join(hecho.omitidas))
@@ -478,60 +751,52 @@ with st.expander("Exportar lo aprobado (web, Moodle y SCORM 1.2)"):
                     file_name=hecho.moodle.name, mime="application/xml",
                 )
 
-pestanas = st.tabs(
-    ["Temario y portada"] + [f"Lección {x.numero}" for x in curso.lecciones]
-    + ["Coste y tiempo"]
-)
-
-with pestanas[0]:
-    if curso.temario:
-        pieza_temario()
-        st.divider()
-        pieza_imagen("portada", "Imagen de portada")
-
-for pestana, leccion in zip(pestanas[1:-1], curso.lecciones, strict=True):
-    with pestana:
-        st.subheader(f"Lección {leccion.numero}. {leccion.titulo}")
-        pieza_leccion(leccion)
-        test = next((t for t in curso.tests if t.numero == leccion.numero), None)
-        if test:
-            st.divider()
-            pieza_test(test)
-        st.divider()
-        pieza_imagen(f"leccion_{leccion.numero}", "Imagen de la lección")
-        st.divider()
-        pieza_voz(leccion.numero)
-        st.divider()
-        pieza_video(leccion.numero)
-
-with pestanas[-1]:
-    st.subheader("Coste y tiempo")
-    st.write(
-        f"{total['llamadas']} llamadas ({total['errores']} con error), "
-        f"{total['tokens_entrada']} tokens de entrada y {total['tokens_salida']} de salida, "
-        f"{total['caracteres']} caracteres de voz y {total['neuronas']:.0f} neuronas de "
-        f"Cloudflare. Coste: {total['coste_usd']:.6f} USD = {total['coste_eur']:.6f} €."
+with observar:
+    llamadas = registro_de(carpeta).leer()
+    vueltas = ejecuciones(llamadas)
+    c1, c2, c3, c4 = st.columns(4)
+    c1.metric("Coste acumulado", f"{total['coste_eur']:.4f} €")
+    c2.metric("Llamadas", total["llamadas"])
+    c3.metric("Fallidas", total["errores"])
+    c4.metric("Revisión", f"{revision.minutos:.0f} min")
+    for alerta in alertas(llamadas):
+        st.warning(alerta)
+    if vueltas:
+        elegida = st.selectbox(
+            "Ejecución", range(len(vueltas)),
+            index=max(range(len(vueltas)), key=lambda i: len(vueltas[i].llamadas)),
+            format_func=lambda i: (
+                f"{vueltas[i].inicio.astimezone():%d/%m/%Y %H:%M} · "
+                f"{len(vueltas[i].llamadas)} llamadas · {vueltas[i].reloj_s:.0f} s"
+            ),
+        )
+        v = vueltas[elegida]
+        st.write(
+            f"{v.reloj_s:.0f} s de reloj para {v.suma_s:.0f} s de trabajo: "
+            f"{v.paralelismo:.1f} llamadas a la vez de media. {v.coste_eur:.5f} €."
+        )
+        if cuellos := cuellos_de_botella(v):
+            st.write("Lo que hizo esperar a todo lo demás: "
+                     + ", ".join(f"**{p}** ({s:.0f} s)" for p, s in cuellos) + ".")
+        # st.html quita los SVG; como imagen sí pasa
+        st.image(cascada_svg(v), width="stretch")
+    st.markdown("**Por modelo**")
+    st.dataframe(
+        [{"modelo": m.modelo, "llamadas": m.llamadas, "fallos": m.errores,
+          "reintentos": m.reintentos, "p50 (s)": m.p50_s, "p95 (s)": m.p95_s,
+          "coste €": m.coste_eur} for m in por_modelo(llamadas)],
+        hide_index=True,
+    )
+    st.markdown("**Por pieza**")
+    st.dataframe(
+        [{"pieza": k, "coste €": round(v["coste_eur"], 6), "segundos": v["segundos"],
+          "llamadas": v["llamadas"], "fallos": v["errores"],
+          "tokens entrada": v["tokens_entrada"], "tokens salida": v["tokens_salida"],
+          "caracteres": v["caracteres"], "neuronas": v["neuronas"]}
+         for k, v in informe["por_pieza"].items()],
+        hide_index=True,
     )
     st.caption(informe["nota_cloudflare"])
     st.caption(f"Cambio: {informe['cambio_usd_por_eur']} USD por euro, {informe['fuente_cambio']}")
-    st.caption("Incluye las regeneraciones: es lo que ha costado el curso hasta ahora, "
-               "no solo la primera generación.")
-
-    def filas(grupo: dict) -> list[dict]:
-        return [
-            {"": k, "coste €": round(v["coste_eur"], 6), "segundos": v["segundos"],
-             "llamadas": v["llamadas"], "errores": v["errores"],
-             "tokens entrada": v["tokens_entrada"],
-             "tokens salida": v["tokens_salida"], "caracteres": v["caracteres"],
-             "neuronas": v["neuronas"]}
-            for k, v in grupo.items()
-        ]
-
-    st.markdown("**Por operación**")
-    st.dataframe(filas(informe["por_operacion"]), hide_index=True)
-    st.markdown("**Por pieza**")
-    st.dataframe(filas(informe["por_pieza"]), hide_index=True)
     with st.expander("Todas las llamadas"):
-        st.dataframe(
-            [x.model_dump(mode="json") for x in registro_de(carpeta).leer()], hide_index=True
-        )
+        st.dataframe([x.model_dump(mode="json") for x in llamadas], hide_index=True)
