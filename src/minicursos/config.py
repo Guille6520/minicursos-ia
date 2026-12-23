@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import os
 import tomllib
 from dataclasses import dataclass
@@ -11,7 +12,8 @@ from dotenv import load_dotenv
 
 RAIZ = Path(__file__).resolve().parents[2]
 RUTA_PRECIOS = RAIZ / "config" / "precios.toml"
-
+# La única medida de un curso como los que se generan ahora
+RUTA_MEDIDA = RAIZ / "docs" / "medidas-curso-ampliado" / "informe.json"
 
 
 @dataclass(frozen=True)
@@ -78,6 +80,20 @@ def cargar_ajustes(ruta_env: Path | None = None) -> Ajustes:
         carpeta_salida=Path(entorno("CARPETA_SALIDA", "salida")),
         tope_gasto_eur=tope_gasto,
     )
+
+
+def tiempo_orientativo() -> str:
+    """Lo que tarda un curso según la última medida guardada, redondeado a medios minutos.
+    Sin medida no digo nada: mejor eso que un número inventado."""
+    try:
+        segundos = json.loads(RUTA_MEDIDA.read_text(encoding="utf-8"))["tiempo_reloj_s"]
+    except (OSError, ValueError, KeyError):
+        return ""
+    enteros, medio = divmod(max(1, round(segundos / 30)), 2)
+    if not enteros:
+        return "alrededor de medio minuto"
+    texto = "un minuto" if enteros == 1 else f"{enteros} minutos"
+    return f"alrededor de {texto}{' y medio' if medio else ''}"
 
 
 def cargar_precios(ruta: Path = RUTA_PRECIOS) -> dict:

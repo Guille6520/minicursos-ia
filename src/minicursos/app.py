@@ -23,7 +23,7 @@ from minicursos.calidad import (
     avisos_pregunta,
     todo_se_acierta_sin_leccion,
 )
-from minicursos.config import RAIZ, cargar_ajustes, cargar_precios
+from minicursos.config import RAIZ, cargar_ajustes, cargar_precios, tiempo_orientativo
 from minicursos.esquemas import (
     Caso,
     Curso,
@@ -137,6 +137,9 @@ with st.sidebar:
     if not hay_claves and not simulado:
         st.warning("Faltan claves en el .env: solo funcionará el modo simulado.")
 
+    # El desplegable es un widget: el curso recién generado se elige antes de pintarlo
+    if (nuevo := st.session_state.pop("curso_nuevo", None)) in cursos:
+        st.session_state["curso_elegido"] = nuevo
     carpeta = None
     if cursos:
         carpeta = st.selectbox(
@@ -149,7 +152,8 @@ with st.sidebar:
         with st.form("nuevo_curso"):
             tema = st.text_input("Tema", placeholder="Prevención de riesgos en almacén")
             publico = st.text_input("Público", placeholder="operarios nuevos")
-            enviar = st.form_submit_button("Generar (unos dos minutos)")
+            tiempo = tiempo_orientativo()
+            enviar = st.form_submit_button(f"Generar ({tiempo})" if tiempo else "Generar")
         if enviar:
             if len(tema.strip()) < 3 or len(publico.strip()) < 3:
                 st.error("Pon un tema y un público.")
@@ -170,8 +174,18 @@ with st.sidebar:
                         except Exception as e:  # noqa: BLE001 - se enseña en la app
                             estado.update(label="La generación falló", state="error")
                             st.error(error_visible(e))
+                            if (destino / "curso.json").exists():
+                                ruta = (
+                                    destino.relative_to(RAIZ)
+                                    if destino.is_relative_to(RAIZ) else destino
+                                )
+                                st.info(
+                                    "Lo hecho hasta aquí está guardado. Para terminarlo sin "
+                                    "pagarlo otra vez: `python -m uv run minicursos continuar "
+                                    f'"{ruta.as_posix()}"`'
+                                )
                             st.stop()
-                    st.session_state["curso_elegido"] = destino
+                    st.session_state["curso_nuevo"] = destino
                     st.rerun()
 
 if carpeta is None:

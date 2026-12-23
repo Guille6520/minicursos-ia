@@ -11,6 +11,7 @@ from minicursos.calidad import avisos_curso
 from minicursos.config import cargar_precios
 from minicursos.generacion.curso import cargar_curso, generar_texto_curso, guardar_curso
 from minicursos.generacion.imagenes import generar_imagenes_curso
+from minicursos.generacion.paralelo import generar_curso_paralelo
 from minicursos.generacion.voz import generar_voz_curso
 from minicursos.precios import TablaPrecios
 from minicursos.proveedores import curso_falso
@@ -174,3 +175,65 @@ def test_el_patron_de_longitudes_sale_igual_en_la_app_y_en_las_ordenes(salida, c
     assert sum(aviso in x.value for x in at.warning) == 2
     cli.main(["probar-test", str(salida), "--simulado"])
     assert aviso in capsys.readouterr().out
+
+
+def generar_desde_la_app(at: AppTest) -> None:
+    next(x for x in at.text_input if x.label == "Tema").input("Otro tema")
+    next(x for x in at.text_input if x.label == "Público").input("operarios nuevos")
+    next(b for b in at.button if b.label.startswith("Generar (")).click().run()
+
+
+def test_la_app_genera_en_paralelo(salida, monkeypatch):
+    usados = []
+
+    def espia(*args, **kwargs):
+        usados.append("paralelo")
+        return generar_curso_paralelo(*args, **kwargs)
+
+    def en_serie(*args, **kwargs):
+        raise AssertionError("la app no tiene que generar en serie")
+
+    monkeypatch.setattr("minicursos.generacion.lanzar.generar_curso_paralelo", espia)
+    monkeypatch.setattr("minicursos.generacion.lanzar.generar_curso_completo", en_serie)
+    monkeypatch.setattr(
+        "minicursos.video.montar_video",
+        lambda capas, duraciones, audio, salida: salida.write_bytes(b"video"),
+    )
+    at = abrir()
+    generar_desde_la_app(at)
+    assert not at.exception, at.exception
+    assert usados == ["paralelo"]
+    # Ya había otro curso: tiene que quedarse abierto el nuevo
+    assert at.session_state["curso_elegido"] == salida.parent / "otro-tema"
+    curso = cargar_curso(salida.parent / "otro-tema")
+    assert len(curso.lecciones) == 3 and len(curso.videos) == 3
+
+
+def test_un_fallo_a_medias_se_ve_en_la_app(salida, monkeypatch):
+    def falla(*args, **kwargs):
+        raise RuntimeError("corte de red en la voz")
+
+    monkeypatch.setattr("minicursos.generacion.paralelo.generar_voz_leccion", falla)
+    at = abrir()
+    generar_desde_la_app(at)
+    assert not at.exception, at.exception
+    assert at.status[0].state == "error"
+    # Se ve por dónde iba, qué ha pasado y cómo seguir sin pagar otra vez lo hecho
+    assert any("Texto de la lección 1" in x.value for x in at.markdown)
+    assert any("corte de red en la voz" in x.value for x in at.error)
+    assert any("minicursos continuar" in x.value for x in at.info)
+    assert (salida.parent / "otro-tema/curso.json").exists()
+
+
+@pytest.mark.parametrize(("segundos", "texto"), [
+    (88.8, "Generar (alrededor de un minuto y medio)"),
+    (31, "Generar (alrededor de medio minuto)"),
+    (150, "Generar (alrededor de 2 minutos y medio)"),
+    (None, "Generar"),
+])
+def test_el_tiempo_del_boton_sale_de_la_medida(salida, monkeypatch, segundos, texto):
+    medida = salida.parent / "medida.json"
+    if segundos:
+        medida.write_text(json.dumps({"tiempo_reloj_s": segundos}), encoding="utf-8")
+    monkeypatch.setattr("minicursos.config.RUTA_MEDIDA", medida)
+    assert any(b.label == texto for b in abrir().button)
