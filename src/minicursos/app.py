@@ -19,6 +19,7 @@ from minicursos.archivos import dentro_del_curso
 from minicursos.calidad import (
     AVISO_TEST_SIN_LECCION,
     aciertos,
+    avisos_curso,
     avisos_pregunta,
     todo_se_acierta_sin_leccion,
 )
@@ -574,6 +575,7 @@ def pieza_test(t: Test) -> None:
             )
             if todo_se_acierta_sin_leccion(t, prueba):
                 st.warning(AVISO_TEST_SIN_LECCION[0].upper() + AVISO_TEST_SIN_LECCION[1:] + ".")
+        avisar_de_los_tests()
         for i, p in enumerate(t.preguntas):
             st.markdown(f"**{i + 1}. {p.enunciado}**")
             st.markdown("\n".join(
@@ -583,6 +585,12 @@ def pieza_test(t: Test) -> None:
             st.caption(p.explicacion)
             for aviso in avisos_pregunta(t, i, prueba):
                 st.warning(aviso[0].upper() + aviso[1:] + ".")
+
+
+def avisar_de_los_tests() -> None:
+    """El patrón de longitudes es de todo el curso: sale en cada test y antes de exportar."""
+    for aviso in avisos_curso(curso.tests):
+        st.warning(f"Mirando todos los tests: {aviso}.")
 
 
 def pieza_voz(n: int) -> None:
@@ -616,7 +624,7 @@ def pieza_video(n: int) -> None:
         st.caption("El vídeo no se enseña hasta regenerarlo: no corresponde al curso actual.")
 
 
-def enseñar_pieza(pieza: str) -> None:
+def mostrar_pieza(pieza: str) -> None:
     if pieza == "temario":
         return pieza_temario()
     if pieza == "portada.imagen":
@@ -708,7 +716,7 @@ with revisar:
         )
     if r["aprobadas"] == r["total"]:
         st.success("Está todo aprobado. Ya puedes exportar el curso.")
-    enseñar_pieza(st.session_state["pieza"])
+    mostrar_pieza(st.session_state["pieza"])
 
 with publicar:
     from minicursos.exportar import NadaQueExportar, exportar, vista_previa
@@ -729,6 +737,7 @@ with publicar:
     st.subheader("Exportar lo aprobado")
     st.write("Web, preguntas para Moodle y paquete SCORM 1.2. Lo pendiente o desactualizado "
              "se queda fuera.")
+    avisar_de_los_tests()
     if st.button("Exportar", key="exportar", type="primary"):
         try:
             hecho = exportar(curso, carpeta, revision)

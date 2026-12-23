@@ -2,11 +2,13 @@
 
 import json
 
+from minicursos.calidad import avisos_curso, avisos_test
 from minicursos.cli import main
 from minicursos.generacion.curso import cargar_curso
+from minicursos.generacion.prueba_test import prueba_vigente
 
 
-def test_paralelo_da_el_mismo_curso(tmp_path, monkeypatch):
+def test_paralelo_da_el_mismo_curso(tmp_path, monkeypatch, capsys):
     # Montar seis vídeos de verdad son casi tres minutos, y de eso ya se ocupa test_video.py
     monkeypatch.setattr(
         "minicursos.video.montar_video",
@@ -36,3 +38,9 @@ def test_paralelo_da_el_mismo_curso(tmp_path, monkeypatch):
         assert nombres == sorted(nombres)
     assert (c_paralelo / paralelo.videos[0]).exists()
     assert c_serie != c_paralelo
+    # Al terminar salen los avisos para quien revisa
+    esperados = avisos_curso(paralelo.tests) + [a for t in paralelo.tests for a in avisos_test(
+        t, prueba_vigente(paralelo, t.numero)
+    )]
+    impreso = capsys.readouterr().out
+    assert esperados and all(a in impreso for a in esperados)

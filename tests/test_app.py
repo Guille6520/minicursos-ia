@@ -6,8 +6,10 @@ from pathlib import Path
 import pytest
 from streamlit.testing.v1 import AppTest
 
+from minicursos import cli
+from minicursos.calidad import avisos_curso
 from minicursos.config import cargar_precios
-from minicursos.generacion.curso import generar_texto_curso
+from minicursos.generacion.curso import cargar_curso, generar_texto_curso, guardar_curso
 from minicursos.generacion.imagenes import generar_imagenes_curso
 from minicursos.generacion.voz import generar_voz_curso
 from minicursos.precios import TablaPrecios
@@ -52,7 +54,7 @@ def revision(carpeta: Path) -> dict:
     return json.loads((carpeta / "revision.json").read_text(encoding="utf-8"))["piezas"]
 
 
-def test_la_app_enseña_el_curso_y_el_coste(salida):
+def test_la_app_muestra_el_curso_y_el_coste(salida):
     at = abrir()
     assert at.toggle(key="simulado").value is True  # sin claves arranca en simulado
     assert at.title[0].value == curso_falso.temario_falso("Tema de prueba").titulo
@@ -153,3 +155,22 @@ def test_el_cronometro_se_guarda(salida):
     at.button(key="cronometro").click().run()
     datos = json.loads((salida / "revision.json").read_text(encoding="utf-8"))
     assert len(datos["sesiones"]) == 1 and datos["sesiones"][0]["fin"]
+
+
+def test_el_patron_de_longitudes_sale_igual_en_la_app_y_en_las_ordenes(salida, capsys):
+    curso = cargar_curso(salida)
+    for t in curso.tests:
+        for p in t.preguntas:
+            p.opciones = [
+                o if i == p.correcta else f"{o}, más larga" for i, o in enumerate(p.opciones)
+            ]
+    guardar_curso(curso, salida)
+    (aviso,) = avisos_curso(curso.tests)
+    assert "en 15 de 15" in aviso
+
+    at = abrir()
+    ir(at, "leccion_1.test")
+    # Una vez en el test que se revisa y otra antes de exportar
+    assert sum(aviso in x.value for x in at.warning) == 2
+    cli.main(["probar-test", str(salida), "--simulado"])
+    assert aviso in capsys.readouterr().out

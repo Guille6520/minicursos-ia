@@ -22,7 +22,7 @@ import json
 import sys
 from pathlib import Path
 
-from minicursos.calidad import aciertos, avisos_test
+from minicursos.calidad import aciertos, avisos_curso, avisos_test
 from minicursos.config import Ajustes, cargar_ajustes, cargar_precios
 from minicursos.esquemas import Curso
 from minicursos.generacion.curso import cargar_curso, generar_texto_curso, nombre_carpeta
@@ -62,6 +62,15 @@ def _anotar_en_revision(carpeta: Path, curso: Curso, tipo: str) -> None:
     guardar_revision(revision, carpeta)
 
 
+def _avisos(curso: Curso) -> None:
+    """Lo mismo que enseña la app a quien revisa."""
+    for test in curso.tests:
+        for aviso in avisos_test(test, prueba_vigente(curso, test.numero)):
+            print(f"    Aviso para la revisión, lección {test.numero}: {aviso}")
+    for aviso in avisos_curso(curso.tests):
+        print(f"    Aviso para la revisión, los tests: {aviso}")
+
+
 def _resumen(ruta_informe: Path) -> str:
     informe = json.loads(ruta_informe.read_text(encoding="utf-8"))
     t = informe["total"]
@@ -99,8 +108,7 @@ def generar(
             f"({leccion.palabras} palabras, {len(leccion.secciones)} secciones, "
             f"{len(test.preguntas)} preguntas)"
         )
-        for aviso in avisos_test(test, prueba_vigente(curso, test.numero)):
-            print(f"    Aviso para la revisión: {aviso}")
+    _avisos(curso)
     return guardar_informe(registro, datos)
 
 
@@ -118,8 +126,7 @@ def probar_test(carpeta: Path, simulado: bool) -> Path:
             f"{aciertos(test, prueba.sin_leccion)} de {total}; con la lección, "
             f"{aciertos(test, prueba.con_leccion)} de {total}"
         )
-        for aviso in avisos_test(test, prueba):
-            print(f"    Aviso para la revisión: {aviso}")
+    _avisos(curso)
     return guardar_informe(registro, datos)
 
 
@@ -180,6 +187,7 @@ def todo(
     )
     print(f"Curso: {curso.temario.titulo} en {carpeta}")
     print(f"Tiempo de reloj: {reloj / 60:.1f} min")
+    _avisos(curso)
     return carpeta / "informe.json"
 
 

@@ -86,8 +86,9 @@ def practica_falsa(numero: int) -> Practica:
 
 
 # La correcta se llama distinto para que el alumno simulado sepa encontrarla aunque
-# el orden de las opciones se baraje después
-OPCION_BUENA = "Opción buena"
+# el orden de las opciones se baraje después. Mide lo mismo que las otras, para que el modo
+# simulado no salte con el aviso de longitudes
+OPCION_BUENA = "Opción válida"
 
 
 def _opciones(correcta: int) -> list[str]:
