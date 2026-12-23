@@ -147,3 +147,23 @@ Generé «Prevención de riesgos en almacén» para operarios nuevos cuatro vece
 **Comprobaciones de los archivos finales.** Transcribí las tres narraciones con Whisper y coinciden con el texto. De los vídeos miré fotogramas repartidos. Rehacer lo afectado en las dos pasadas fueron 55 llamadas, 191,7 segundos y 0,0041 €.
 
 **Lo que no cambió.** Otro modelo acierta 14 de las 15 preguntas sin leer las lecciones; antes de corregir acertaba las 15.
+
+## Curso ampliado, sin revisar (23 de diciembre de 2026)
+
+`minicursos todo` con el mismo tema, ya con práctica, una imagen por sección y vídeo con movimiento. Los datos están en [medidas-curso-ampliado](medidas-curso-ampliado).
+
+| Pieza | Llamadas | Segundos | Coste |
+|---|---|---|---|
+| Temario, 3 lecciones y 3 tests | 7 | 70,64 | 0,00773 € |
+| 3 prácticas | 3 | 20,85 | 0,00246 € |
+| Prueba de los 3 tests | 6 | 5,28 | 0,00109 € |
+| Narración (5.653 caracteres) | 15 | 53,79 | 0 € |
+| 16 imágenes | 16 | 35,90 | 0,00947 € a precio de lista |
+| 3 vídeos | 3 | 83,81 | 0 € |
+| **Total** | **50** | **270,28** | **0,0207 €** |
+
+- 88,8 segundos de reloj y ningún reintento.
+- Una imagen salió con dos personas en un tren, porque su descripción llegó vacía, y otra con una señal de salida inventada. Rehíce las dos.
+- En un caso práctico, la decisión buena era dejar una caja en el suelo. Lo rehíce y añadí la regla al prompt.
+- Otro modelo acierta 14 de las 15 preguntas sin leer las lecciones.
+- Es un borrador: no lo ha revisado una persona, y por eso no está en `ejemplos/`.

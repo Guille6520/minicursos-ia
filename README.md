@@ -4,9 +4,7 @@ Un minicurso de tres lecciones con texto, test, imágenes, voz y vídeo, generad
 
 Le doy un tema y un público, por ejemplo «Prevención de riesgos en almacén» para operarios nuevos, y me devuelve el temario, el texto de cada lección, un test con explicaciones, imágenes, narración y un vídeo por lección. Cada llamada a un modelo queda medida en tokens, segundos y euros.
 
-![Recorrido por la app de revisión](docs/img/recorrido.gif)
-
-*Grabado con el primer curso de ejemplo, que se generó en serie: por eso marca 3,7 minutos.*
+![Una lección del curso de ejemplo](docs/img/web-leccion.jpg)
 
 ## Qué problema resuelve
 
@@ -28,18 +26,21 @@ El curso de ejemplo de este repositorio se generó entero en **80 segundos** y c
 </picture>
 
 - **Texto.** Claude genera el temario, las lecciones y los tests como JSON con salida estructurada. Pydantic comprueba las reglas del curso: 3 lecciones, de 320 a 520 palabras cada una, 5 preguntas con 4 opciones y puntos clave cortos. Si la respuesta no cumple, se reintenta una vez enseñándole al modelo el error.
+- **Práctica.** Cada lección trae un caso en el que hay que decidir con prisa, una lista para el puesto, lo que se hace y lo que no, y las preguntas que el alumno debe hacer en su centro.
 - **Prueba del test.** Otro modelo responde cada test dos veces sin ver la solución: sin la lección y con ella. Si acierta sin leerla, la pregunta mide sentido común; si falla con la lección delante, la pregunta es ambigua o la clave está mal. Son avisos para quien revisa, no un filtro.
-- **Diapositivas.** Cada sección de una lección es una diapositiva. Su texto es lo que se narra y sus puntos clave lo que se ve, así que voz y vídeo salen del mismo dato.
+- **Diapositivas.** Cada sección de una lección es una diapositiva. Su texto es lo que se narra y sus puntos clave lo que se ve, así que voz y vídeo salen del mismo dato. Cada una lleva su propia imagen.
 - **Voz.** Se genera un MP3 por diapositiva. Así sé exactamente cuánto dura cada una, y el vídeo cambia de diapositiva en el momento justo.
-- **Vídeo.** Pillow dibuja las diapositivas y ffmpeg las monta con la narración, sin modelos de vídeo. La sincronía se comprueba fotograma a fotograma en los tests.
-- **Revisión.** En la app de revisión cada pieza se aprueba, se edita o se regenera, y se pueden añadir indicaciones. Si cambia el texto de una lección, su voz y su vídeo quedan desactualizados y no se pueden aprobar hasta regenerarlos.
-- **Exportación.** Solo sale lo aprobado: una web estática, las preguntas en XML de Moodle y un paquete SCORM 1.2 que comunica la nota del test al LMS.
+- **Vídeo.** Pillow dibuja las capas y ffmpeg las monta con la narración: la imagen se mueve despacio y los puntos van entrando. No uso modelos de vídeo. Los tests comprueban con fotogramas que cada cosa aparece cuando toca.
+- **Revisión.** La app enseña una pieza cada vez, y se aprueba, se edita o se regenera con indicaciones. La aprobación vale para ese contenido exacto: si algo cambia después, vuelve a pendiente. Si cambia el texto de una lección, su voz y su vídeo quedan desactualizados y no se pueden aprobar hasta regenerarlos.
+- **Exportación.** Solo sale lo aprobado: una web con subtítulos, avance guardado y guía para imprimir, las preguntas en XML de Moodle y un paquete SCORM 1.2 que comunica la nota del test al LMS.
 
 Cada proveedor está detrás de una interfaz pequeña (`generar_texto`, `generar_imagen`, `generar_voz`). Para cambiar de modelo basta con tocar el `.env`.
 
+![App de revisión](docs/img/app-revision.jpg)
+
 ## Coste y tiempo de un curso real
 
-Generé el curso de ejemplo de principio a fin con `minicursos todo --paralelo` el 23 de diciembre de 2026. Las cifras de la tabla salen de [informe_generacion.json](ejemplos/prevencion-riesgos-almacen/informe_generacion.json); cada llamada, una por línea, está en [llamadas.jsonl](ejemplos/prevencion-riesgos-almacen/llamadas.jsonl).
+Generé el curso de ejemplo de principio a fin con `minicursos todo` el 23 de diciembre de 2026. Las cifras de la tabla salen de [informe_generacion.json](ejemplos/prevencion-riesgos-almacen/informe_generacion.json); cada llamada, una por línea, está en [llamadas.jsonl](ejemplos/prevencion-riesgos-almacen/llamadas.jsonl).
 
 | Pieza | Modelo | Llamadas | Segundos | Coste |
 |---|---|---|---|---|
@@ -54,6 +55,8 @@ Generé el curso de ejemplo de principio a fin con `minicursos todo --paralelo` 
 - **Las llamadas repetidas:** las lecciones 1 y 3 salieron con 314 y 264 palabras, por debajo del mínimo de 320. Pydantic las rechazó y el reintento ya cumplía. Los dos intentos fallidos costaron 0,0015 € y están en el informe.
 - **Las imágenes:** gastaron 230 neuronas. Las primeras 10.000 de cada día son gratis en Cloudflare, así que en la práctica generar el curso costó **0,0107 €**.
 
+**El curso de ejemplo es anterior a la práctica y a las imágenes por sección.** Con ellas, el mismo tema hace 50 llamadas, tarda **89 segundos** y cuesta **0,0207 €** a precio de lista ([informe](docs/medidas-curso-ampliado/informe.json)). Ese curso no está en el repositorio porque todavía no lo ha revisado nadie.
+
 ### La revisión
 
 - **Primero, diez revisores de IA.** Cada uno miró una cosa: ortografía, prevención de riesgos, afirmaciones sin fuente, tests, imágenes, vídeos... Encontraron, por ejemplo, que el curso llamaba «incidente» a lo que es un accidente, y que un test daba por bueno retirar una carga a punto de caer cuando la lección dice que no se toca.
@@ -65,9 +68,9 @@ Qué piezas se editaron y cuáles se regeneraron está en [revision.json](ejempl
 
 ### En paralelo
 
-Con `minicursos todo --paralelo`, las lecciones se siguen escribiendo una detrás de otra, porque cada una lee las anteriores para no repetirse. Lo demás arranca en cuanto tiene lo que necesita: el test, la voz y la imagen de una lección en cuanto existe su texto, y el vídeo en cuanto tiene voz e imagen. Las diapositivas de cada narración se piden a la vez.
+Con `minicursos todo`, las lecciones se siguen escribiendo una detrás de otra, porque cada una lee las anteriores para no repetirse. Lo demás arranca en cuanto tiene lo que necesita: el test, la voz y la imagen de una lección en cuanto existe su texto, y el vídeo en cuanto tiene voz e imagen. Las diapositivas de cada narración se piden a la vez.
 
-El 21 de diciembre de 2026 generé el mismo tema dos veces de cada forma. Los informes están en [docs/medidas-paralelo](docs/medidas-paralelo).
+Con `--en-serie` se hace todo de una en una. El 21 de diciembre de 2026 generé el mismo tema dos veces de cada forma, antes de ampliar los cursos. Los informes están en [docs/medidas-paralelo](docs/medidas-paralelo).
 
 | Ejecución | Tiempo de reloj | Llamadas | Coste | Lecciones reintentadas |
 |---|---|---|---|---|
@@ -79,6 +82,14 @@ El 21 de diciembre de 2026 generé el mismo tema dos veces de cada forma. Los in
 - La comparación justa es la primera pareja, con el mismo reintento: unas 2,4 veces más rápido. En la segunda la diferencia se exagera, porque la ejecución en serie tuvo dos reintentos y la paralela ninguno.
 - El coste no cambia: son las mismas llamadas. Lo que varía entre ejecuciones son los reintentos.
 - Son dos ejecuciones de cada, así que tomo la cifra como orientativa. El curso de ejemplo, generado después en paralelo y con dos reintentos, tardó 80 segundos.
+
+### Observabilidad
+
+![Cascada de llamadas de un curso](docs/img/observabilidad.jpg)
+
+- **En la app y con `minicursos observar`:** una cascada con cada llamada, el p50 y el p95 de cada modelo, los fallos, los reintentos y lo que hizo esperar a todo lo demás. En esa ejecución fueron el texto de la lección 1 (14 segundos), el vídeo de la 3 y el temario.
+- **Tope de gasto por curso** (`TOPE_GASTO_EUR`, 0,25 € si no se cambia): al llegar, se para antes de la siguiente llamada.
+- **Trazas con OpenTelemetry**, opcionales, para verlo en el panel que ya use la empresa. Llevan el modelo, los tokens y el coste, nunca el contenido. Las he comprobado con tests, no contra un colector real.
 
 ### De dónde salen los precios
 
@@ -128,6 +139,8 @@ Los detalles y las cifras están en [docs/notas-pruebas.md](docs/notas-pruebas.m
   - Esos tests ya no tenían ninguna respuesta delatada por la longitud. El problema es de fondo: en prevención de riesgos, la opción correcta casi siempre es la conducta prudente, y eso se adivina.
   - Regenerar los tests pidiendo preguntas que exijan haber leído la lección tampoco sirvió: otra vez 15 de 15.
   - Lo que sí hace la prueba es decírselo a quien revisa, con una cifra en vez de una impresión. Creo que lo que lo arreglaría son los documentos de la empresa (punto 3 de lo que haría después): sus normas concretas no se adivinan.
+- **Lo aprobado podía dejar de ser lo que aprobé.** Regenerar una pieza por la línea de órdenes no le quitaba el visto bueno, y se podía exportar algo que nadie había mirado. Lo encontré en una auditoría del proyecto; ahora la aprobación guarda una huella del contenido. El resto de lo que salió está en [docs/auditoria.md](docs/auditoria.md).
+- **Una descripción de imagen vacía pasaba la validación.** El modelo de imagen se inventó a dos personas en un tren para una lección de equipos de protección. Ahora Pydantic la rechaza.
 - **La respuesta correcta caía en la segunda opción en 8 de 15 preguntas.** Pedirlo en el prompt no bastó, así que la posición la reparte el código.
 - **El demuxer `concat` de ffmpeg y la última diapositiva.**
   - El truco de repetir la última imagen, que recomiendan muchas guías, alargaba el vídeo 30 segundos.
@@ -143,7 +156,7 @@ Los detalles y las cifras están en [docs/notas-pruebas.md](docs/notas-pruebas.m
 ## Qué haría después
 
 1. **Probar el paquete SCORM en un Moodle real** y en la plataforma que use la empresa.
-2. **Cronometrar la revisión con una persona de formación.** Ese es el tiempo que de verdad decide si se llega a las 24 horas.
+2. **Cronometrar la revisión con una persona de formación.** La app ya lleva el cronómetro. Ese es el tiempo que de verdad decide si se llega a las 24 horas.
 3. **Documentos de la empresa como fuente** (su evaluación de riesgos, sus procedimientos), para que las lecciones citen sus normas en vez de remitir a ellas. Así el test podría preguntar por esas normas, que no se adivinan, y la prueba con otro modelo diría si lo consigue.
 4. **Usuarios y registro de quién aprueba qué** en la app de revisión, si la usara más de una persona.
 
@@ -154,22 +167,24 @@ Necesitas Python 3.11, [uv](https://docs.astral.sh/uv/) y ffmpeg (en Windows: `w
 ```powershell
 python -m uv sync
 copy .env.example .env    # y rellena ANTHROPIC_API_KEY, CLOUDFLARE_ACCOUNT_ID y CLOUDFLARE_API_TOKEN
-python -m uv run pytest   # 92 tests, sin red: los proveedores son simulados
+python -m uv run pytest   # 128 tests, sin red: los proveedores son simulados
 ```
 
 | Orden | Qué hace |
 |---|---|
-| `minicursos todo --tema "..." --publico "..."` | Genera el curso entero y apunta el tiempo de reloj; con `--paralelo`, adelanta lo que no espera a nada |
+| `minicursos todo --tema "..." --publico "..."` | Genera el curso entero y apunta el tiempo de reloj |
+| `minicursos continuar salida/<curso>` | Termina un curso que se quedó a medias sin repetir lo hecho |
 | `minicursos revisar` | Abre la app de revisión en el navegador |
-| `minicursos exportar salida/<curso>` | Exporta lo aprobado: web, Moodle XML y SCORM 1.2 |
+| `minicursos exportar salida/<curso>` | Exporta lo aprobado: web, Moodle XML y SCORM 1.2. Con `--vista-previa` saca un borrador con todo, marcado como tal |
+| `minicursos observar salida/<curso>` | Tiempos, fallos y coste de cada modelo; con `--html archivo`, en una página |
 | `minicursos generar`, `probar-test`, `voz`, `imagenes`, `video` | Cada fase por separado |
-| `--simulado` | En `todo`, `generar`, `probar-test`, `voz` e `imagenes`: lo mismo sin red ni gasto, con respuestas de prueba |
+| `--simulado` | En `todo`, `continuar`, `generar`, `probar-test`, `voz` e `imagenes`: lo mismo sin red ni gasto, con respuestas de prueba |
 
 Las órdenes se ejecutan con `python -m uv run`, por ejemplo `python -m uv run minicursos revisar`.
 
 La app tiene también un modo simulado, para enseñarla sin claves.
 
-Las claves solo viven en `.env`, que no se sube al repositorio. El registro tacha cualquier clave que aparezca en un mensaje de error antes de escribirlo en disco.
+Las claves solo viven en `.env`, que no se sube al repositorio. El registro y la app tachan cualquier clave que aparezca en un mensaje de error. La app solo escucha en el propio ordenador.
 
 ## Licencia
 
