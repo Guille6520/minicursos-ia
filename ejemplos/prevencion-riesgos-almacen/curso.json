@@ -3,43 +3,43 @@
   "publico": "operarios nuevos",
   "temario": {
     "titulo": "Prevención de riesgos en almacén para operarios nuevos",
-    "descripcion": "Minicurso de tres lecciones cortas para quienes empiezan a trabajar en un almacén y necesitan reconocer los riesgos más habituales antes de su primera jornada. Se centra en hábitos concretos del día a día y en seguir los procedimientos de cada empresa.",
+    "descripcion": "Minicurso de tres lecciones cortas para personas que acaban de incorporarse a un almacén. Repasa los riesgos más habituales del día a día y las medidas básicas para evitarlos, siguiendo siempre los procedimientos de la propia empresa.",
     "objetivos": [
-      "Identificar los riesgos principales de las zonas de almacén en las que trabajará",
-      "Aplicar las normas básicas de orden y señalización en pasillos y zonas de paso",
-      "Comprobar el estado del equipo de protección individual antes de empezar a trabajar",
-      "Localizar los medios de emergencia y el procedimiento de aviso de su empresa"
+      "Identificar los riesgos principales presentes en las zonas de trabajo del almacén",
+      "Aplicar las pautas básicas de orden y señalización en el puesto de trabajo",
+      "Comprobar el estado de los equipos de protección individual antes de empezar la jornada",
+      "Notificar accidentes y casi accidentes y saber qué hacer si suena la alarma"
     ],
     "lecciones": [
       {
         "numero": 1,
         "titulo": "Riesgos habituales en el almacén",
         "objetivos": [
-          "Identificar los riesgos de caída, golpe y atrapamiento presentes en pasillos y muelles",
-          "Reconocer la señalización de seguridad de la zona de trabajo",
-          "Señalar situaciones de riesgo en una escena habitual de almacén"
+          "Identificar al menos cuatro riesgos habituales en las zonas de recepción, almacenaje y expedición",
+          "Relacionar cada zona de la nave con sus riesgos más frecuentes",
+          "Distinguir las señales de seguridad más comunes de la instalación"
         ]
       },
       {
         "numero": 2,
-        "titulo": "Orden, almacenaje y zonas de paso",
+        "titulo": "Orden, señalización y zonas de paso",
         "objetivos": [
-          "Aplicar las pautas de orden y limpieza en pasillos y zonas de paso",
-          "Comprobar que la carga apilada está estable y no invade la zona de circulación",
-          "Detectar un derrame o un obstáculo en el suelo y reportarlo según el procedimiento de la empresa"
+          "Aplicar las normas de orden y limpieza en pasillos y zonas de paso",
+          "Reconocer la señalización de suelo, estanterías y zonas restringidas",
+          "Comprobar que la zona de trabajo queda libre de obstáculos al finalizar una tarea"
         ]
       },
       {
         "numero": 3,
-        "titulo": "Equipo de protección y actuación ante emergencias",
+        "titulo": "Equipos de protección y actuación ante incidencias",
         "objetivos": [
-          "Comprobar el estado del calzado, los guantes y el chaleco antes de cada turno",
-          "Localizar la salida de emergencia, el punto de reunión y los extintores de su zona",
-          "Aplicar el procedimiento de aviso de incidentes de su empresa"
+          "Comprobar el estado del calzado, guantes y chaleco antes de empezar la jornada",
+          "Aplicar el procedimiento de la empresa para notificar un accidente o un casi accidente",
+          "Localizar los equipos de emergencia y la salida de evacuación más cercana"
         ]
       }
     ],
-    "descripcion_portada": "Tidy industrial warehouse interior with neatly stacked pallets along clean aisles, yellow safety lines painted on the concrete floor, and a pair of high-visibility vests and hard hats resting on a wooden bench in the foreground. Soft overhead lighting, shelving in the background, no people in motion, no visible text or lettering anywhere in the image."
+    "descripcion_portada": "A single yellow safety helmet resting on a plain wooden shelf against a clean white wall in the foreground. Softly blurred behind, a tidy warehouse with neatly stacked pallets on sturdy racks. Wide clear floor, bright even daylight, empty scene, no people, no text, realistic photography."
   },
   "lecciones": [
     {
@@ -47,129 +47,142 @@
       "titulo": "Riesgos habituales en el almacén",
       "secciones": [
         {
-          "titulo": "Por qué importa conocer el almacén",
-          "texto": "Cuando llegas a un almacén nuevo todo parece igual de urgente. Pero hay tres tipos de riesgo que se repiten en casi todos: caídas, golpes y atrapamientos. Los accidentes casi nunca son mala suerte. Suelen venir de algo que ya estaba ahí y que nadie vio a tiempo. Esta lección te ayuda a verlo antes de que pase. Si no tienes claro algo de tu puesto, pregunta a tu responsable antes de empezar.",
+          "titulo": "Bienvenida y zonas de la nave",
+          "texto": "Bienvenido al almacén. Antes de tocar nada, conviene saber dónde están los riesgos. En este curso veremos tres zonas: recepción, almacenaje y expedición. Cada una tiene sus peligros, y muchos se pueden ver venir. Por eso, si reconoces los riesgos desde el primer turno, trabajarás con más tranquilidad y menos sustos. En esta lección vamos a recorrer la nave zona por zona.",
           "puntos_clave": [
-            "Caídas, golpes y atrapamientos son los riesgos más frecuentes",
-            "Casi todo accidente avisa antes con una señal visible",
-            "Ante la duda, pregunta antes de actuar"
+            "Recepción, almacenaje y expedición",
+            "Cada zona, sus riesgos"
           ]
         },
         {
-          "titulo": "Caídas y golpes en pasillos y muelles",
-          "texto": "Las caídas suelen empezar por un suelo mojado, un cable tirado o un palé mal apilado que invade el pasillo. Imagina que vas con una carretilla cargada y un palé de cajas asoma por el lateral del pasillo. Un golpe así puede tirar cajas, romper una estantería o hacerte perder el equilibrio. En el muelle el riesgo cambia: el borde de la rampa, el hueco entre el camión y la plataforma y los vehículos que maniobran. Antes de moverte, mira por dónde vas y por dónde viene el resto.",
+          "titulo": "Riesgos en recepción",
+          "texto": "En recepción llega mucha mercancía en poco tiempo. Los camiones se descargan en la rampa, y ahí aparecen los atropellos, los golpes con palés y las caídas al bajar del remolque. Imagina que descargas una caja que pesa más de lo que parece y el suelo está mojado. Es una situación que te puedes encontrar. No empieces hasta que el suelo esté seco y el camión, bien inmovilizado. En los primeros turnos da apuro parar el ritmo, pero nadie te va a agradecer un parte de baja. Si algo no encaja, para y pide ayuda.",
           "puntos_clave": [
-            "Un suelo mojado o un cable en el paso causa muchas caídas",
-            "Un palé que invade el pasillo puede provocar golpes",
-            "En el muelle, cuidado con el borde y el hueco del camión"
+            "Suelo seco",
+            "Camión inmovilizado",
+            "Si algo no encaja, para"
           ]
         },
         {
-          "titulo": "Atrapamientos y señalización",
-          "texto": "Los atrapamientos ocurren cuando una parte del cuerpo queda entre dos superficies, por ejemplo entre el palé y la pared, o entre el camión y el muelle al cerrarse la plataforma. Aquí la señalización es tu mejor aliada. Las franjas amarillas y negras marcan obstáculos o bordes peligrosos. Las zonas de paso peatonal suelen estar señaladas en el suelo. Los carteles azules dan una obligación y los rojos prohíben algo. Si una señal no está clara, no la ignores: avisa. Qué zonas son de paso y qué normas rigen en cada una depende de tu empresa, así que sigue siempre lo que marque su plan.",
+          "titulo": "Riesgos en almacenaje",
+          "texto": "En las estanterías el riesgo principal es la caída de material. Un palé mal colocado, una carga que sobresale o un producto apoyado sin sujetar pueden caer sobre quien pasa por debajo. Fíjate en los largueros, que son las barras horizontales que sujetan los palés, y en el peso máximo que indica cada nivel. Si ves algo torcido o dañado, no lo toques ni intentes arreglarlo tú. Avisa al encargado de turno y marca la zona como te hayan enseñado en la empresa. Mientras tanto, no te pongas debajo de esa zona.",
           "puntos_clave": [
-            "El atrapamiento ocurre entre dos superficies que se cierran",
-            "Franjas amarillas y negras indican obstáculos o bordes",
-            "Azul obliga, rojo prohíbe: sigue lo que marque tu empresa"
+            "Mira hacia arriba",
+            "¿Torcido o dañado? No lo toques",
+            "Avisa y aléjate"
           ]
         },
         {
-          "titulo": "Practica la mirada de riesgo",
-          "texto": "Cuando veas una fotografía o un plano del almacén, busca tres cosas: qué está en el suelo, qué está al alcance de un vehículo y qué señal está tapada o falta. Con esa rutina, en pocos minutos encontrarás varias situaciones de riesgo. Prueba a encontrar al menos tres. Recuerda que el riesgo no está en la persona sino en la situación, y que lo que tú puedes hacer es avisar y no dejar que quede como está.",
+          "titulo": "Riesgos en expedición",
+          "texto": "En expedición se junta todo: carretillas, peatones, pasillos estrechos y prisas por cargar el camión. Por eso hay que estar muy atento a las colisiones. Antes de cruzar, mira y escucha. Haz contacto visual con quien conduce y pasa solo cuando te haya visto y el paso esté libre. Y si no tienes formación ni autorización para una máquina, no te subas, aunque te pidan un favor rápido para mover un palé. Las reglas de prioridad y de velocidad las marca cada empresa, así que sigue las de tu centro desde el primer día, aunque en otro sitio te hayan enseñado otra cosa.",
           "puntos_clave": [
-            "Busca qué hay en el suelo, qué está al alcance de vehículos y qué señal falta",
-            "Intenta encontrar al menos tres situaciones de riesgo",
-            "El riesgo está en la situación, avisa y no lo dejes pasar"
+            "Mira y escucha",
+            "Que te vean antes de pasar",
+            "Sin autorización, no te subas"
+          ]
+        },
+        {
+          "titulo": "Señales y cierre",
+          "texto": "La instalación tiene señales de seguridad en paredes, suelos y estanterías. Un cartel amarillo advierte de un peligro. Una línea amarilla en el suelo, en cambio, suele marcar por dónde se pasa o dónde se deja el material. Las azules obligan a algo, por ejemplo llevar protección. Las verdes indican salidas y botiquines. Las rojas indican prohibición o señalan equipos contra incendios. La próxima vez que recorras la nave, localiza al menos tres señales y comprueba con alguien del turno que sabes qué significan. La próxima lección es Orden, señalización y zonas de paso.",
+          "puntos_clave": [
+            "Amarillo: peligro. Azul: obligación",
+            "Verde: salida o botiquín",
+            "Rojo: prohibición o incendios"
           ]
         }
       ],
-      "descripcion_imagen": "Wide view of a tidy warehouse aisle with tall steel pallet racks, neatly stacked cardboard boxes, a yellow and black hatched floor marking along the edge of the lane, a blue mandatory sign with a white pedestrian figure on a pillar, a fire extinguisher on a red wall, and a pair of orange safety helmets and high-visibility vests resting on a wooden bench in the foreground. No people moving, no text or lettering visible in the image, realistic industrial lighting, sharp focus."
+      "descripcion_imagen": "Clean, well-organized warehouse interior with tidy steel racking filled with neatly stacked pallets, clear yellow floor markings along the aisles, and a yellow safety sign and green exit sign mounted on the wall. In the foreground, a row of folded high-visibility vests and a pair of safety boots rest on a wooden bench. No people in motion, no visible text, bright even lighting, realistic photographic style."
     },
     {
       "numero": 2,
-      "titulo": "Orden, almacenaje y zonas de paso",
+      "titulo": "Orden, señalización y zonas de paso",
       "secciones": [
         {
           "titulo": "Por qué el orden importa",
-          "texto": "Un almacén ordenado es un almacén seguro. Cuando los pasillos están libres, puedes moverte sin mirar al suelo a cada paso. Cuando hay cajas fuera de sitio, palets mal colocados o restos en el suelo, el riesgo aumenta sin que lo notes. Piensa en tu jornada. Si dejas una caja de cartón en mitad del pasillo para recogerla después, otra persona puede tropezar con ella o chocar contra la pila. Y muchas veces ese después nunca llega. El orden no es una tarea extra. Forma parte del trabajo. Al terminar cada tarea, pregúntate si la zona queda como la encontraste o mejor.",
+          "texto": "En un almacén, muchos accidentes empiezan por algo pequeño: un palé mal colocado, una caja en el suelo o un cable cruzado en un pasillo. Antes de empezar a trabajar, mira por dónde vas a pasar. Si ves algo fuera de sitio en el suelo, retíralo si la empresa te lo permite y es seguro; si no, avisa. Si está en una estantería, no lo toques y avisa. El orden no es una tarea extra. Forma parte de tu trabajo.",
           "puntos_clave": [
-            "El orden reduce tropiezos y choques en el almacén",
-            "Lo que dejas fuera de sitio puede hacer daño a otro",
-            "Mantener limpio también es parte del trabajo"
+            "Algo pequeño también tumba",
+            "Mira por dónde vas a pasar"
           ]
         },
         {
-          "titulo": "Comprueba que la carga está estable",
-          "texto": "Antes de dejar una carga apilada, revisa tres cosas. La base debe estar nivelada. Las cajas deben quedar bien encajadas y sin voladizos. Y la pila no debe invadir la zona de circulación. Si una caja sobresale hacia el pasillo, cualquier persona o carretilla que pase puede golpearla. Imagina que estás preparando un pedido de bebidas en un palé alto. Si la última capa queda desplazada, al retirar una caja de abajo puede venirse todo abajo. Si la pila se mueve al empujarla con la mano, no está estable. Avisa antes de seguir y corrige la colocación según el procedimiento de tu empresa y la altura máxima que te haya indicado tu responsable.",
+          "titulo": "Pasillos y zonas de paso",
+          "texto": "Los pasillos son para circular, no para almacenar. Si dejas una carretilla, un carro o un palé en medio, otra persona puede tropezar o chocar contigo sin verte. Por ejemplo, si estás preparando un pedido y dejas la transpaleta atravesada en el pasillo cinco minutos, alguien que pasa con otra carga no tendrá espacio para girar. Mantén libres las salidas, las vías de evacuación y el acceso a los extintores. Lo que cuenta como zona de paso y las distancias concretas las marca cada empresa en sus normas internas, así que síguelas.",
           "puntos_clave": [
-            "Base nivelada y cajas bien encajadas",
-            "Nada debe sobresalir hacia el pasillo",
-            "Si la pila se mueve, no la dejes así"
+            "Pasillo: circular, no almacenar",
+            "Salidas y extintores, siempre libres"
           ]
         },
         {
-          "titulo": "Detecta y reporta lo que hay en el suelo",
-          "texto": "Un derrame de aceite, agua o líquido de embalaje es uno de los riesgos más frecuentes en las zonas de paso. Un palé suelto, un fleje tirado o una caja caída también lo son. Al caminar, mantén la mirada en el suelo unos metros por delante. Si ves un derrame, no intentes limpiarlo sin saber qué es ni con qué material. Señaliza la zona con los conos o cartelería que tenga tu empresa, aparta a las personas de la zona y avisa a tu responsable o al servicio indicado en el procedimiento. Si el derrame es grande o resbala, delimita la zona antes de que llegue alguien. Lo mismo vale para un obstáculo que no puedes retirar con seguridad.",
+          "titulo": "Señalización que tienes que reconocer",
+          "texto": "Las marcas en el suelo, las señales en las estanterías y los carteles de zona restringida te dan información útil. Ya sabes que una línea en el suelo no es un cartel de peligro: suele separar por dónde se pasa y dónde se deja el material. Los carteles en la estantería indican carga máxima o alturas permitidas. Las zonas restringidas pueden tener acceso solo para personal autorizado. Si no sabes qué significa una marca, pregunta antes de entrar o de dejar material allí. El significado exacto de cada color y cada señal está en la documentación de tu empresa.",
           "puntos_clave": [
-            "Mira el suelo unos metros por delante al caminar",
-            "No limpies un derrame sin saber qué es",
-            "Señaliza, aparta a la gente y avisa"
+            "Línea en el suelo: paso o material",
+            "En estantería: carga máxima",
+            "¿Dudas? Pregunta antes de entrar"
           ]
         },
         {
-          "titulo": "Mantén libres las zonas de paso",
-          "texto": "Las zonas de paso sirven para circular, no para guardar material. Respeta las marcas del suelo y la señalización de tu empresa. Si una zona marcada está llena, no la uses como almacén provisional. Busca el sitio que indique el procedimiento o pide ayuda a tu responsable. Un carro vacío, una caja o un transpalé dejado en un cruce es un obstáculo para quien llega detrás de ti. Antes de salir de tu puesto, mira hacia atrás y comprueba que tu zona queda libre. En la siguiente lección veremos el equipo de protección y actuación ante emergencias.",
+          "titulo": "Deja tu zona libre al terminar",
+          "texto": "Cuando acabes una tarea, antes de irte al siguiente punto, haz una revisión rápida. Mira el suelo a tu alrededor. Recoge flejes, que son las tiras que atan los palés, envoltorios, cajas vacías y herramientas. Comprueba que ninguna carga que hayas colocado tú quede apoyada de forma inestable en el borde de una estantería. Por ejemplo, si acabas de reponer un producto en su hueco, retira el cartón vacío y cierra la caja de herramientas antes de coger el siguiente pedido. Al final del turno, con el cansancio, es lo primero que apetece saltarse. Pero tarda un minuto y evita que otro compañero tropiece o pierda tiempo buscando algo.",
           "puntos_clave": [
-            "Las zonas de paso son solo para circular",
-            "Respeta las marcas y la señalización del suelo",
-            "Deja el puesto libre antes de irte"
+            "Mira el suelo antes de irte",
+            "Fuera flejes y cartones",
+            "Un minuto y listo"
+          ]
+        },
+        {
+          "titulo": "Lo que viene después",
+          "texto": "Hoy has visto cómo mantener el orden, reconocer las señales del almacén y dejar tu zona libre. En la próxima lección hablaremos de los equipos de protección y de cómo actuar ante incidencias. Antes de esa sesión, observa durante tu turno cómo están señalizados los pasillos y pregunta en tu turno qué zonas están restringidas.",
+          "puntos_clave": [
+            "Orden, señales y zona libre",
+            "Siguiente: protección e incidencias"
           ]
         }
       ],
-      "descripcion_imagen": "A clean, orderly warehouse aisle with straight rows of neatly stacked cardboard boxes on wooden pallets, floor freshly swept and dry, yellow safety floor markings clearly visible along the walkway edges, a yellow wet floor warning cone placed at a safe distance near an empty section, a pair of yellow safety gloves and a hard hat resting on a clear shelf in the foreground, no people in the frame, soft overhead industrial lighting, realistic photograph style, no text or lettering anywhere in the image"
+      "descripcion_imagen": "A pair of yellow work gloves laid flat side by side on a clean steel workbench against a plain light grey wall. Softly blurred, organised warehouse shelving in the distance, wide empty floor, bright even lighting, no people, no text, close-up realistic photography."
     },
     {
       "numero": 3,
-      "titulo": "Equipo de protección y actuación ante emergencias",
+      "titulo": "Equipos de protección y actuación ante incidencias",
       "secciones": [
         {
-          "titulo": "Revisa tu equipo antes de cada turno",
-          "texto": "Antes de empezar, revisa tu calzado, tus guantes y tu chaleco. Mira la suela y la punta del calzado. Si tiene un corte, una grieta o se ha quedado sin agarre, no entres a trabajar con él. Revisa los guantes. Si tienen agujeros o están muy gastados, cámbialos. El chaleco tiene que estar limpio y las bandas reflectantes deben verse. Imagina que llegas al muelle y tu chaleco está tan sucio que los conductores de carretilla no te distinguen. Eso es un fallo de equipo, y tienes que avisarlo. Si algo no está bien, pide otro a tu responsable. Usar material defectuoso es un riesgo que tú puedes evitar en dos minutos.",
+          "titulo": "Revisa tu equipo antes de empezar",
+          "texto": "Antes de fichar y de tocar ningún material, revisa tu equipo. Empieza por el calzado. La suela no debe estar despegada ni rota, y la puntera no debe tener golpes que la deformen. Sigue con los guantes. Si tienen cortes, agujeros o están muy gastados, cámbialos. Por último, mira el chaleco. Las bandas reflectantes deben verse bien y no deben estar rasgadas. Imagina que llegas a las seis de la mañana y tu guante tiene un corte en el pulgar. Puede parecer poca cosa, pero es justo donde agarras la caja. Si algo no está bien, no lo des por bueno. Pide el recambio antes de empezar, aunque te dé apuro el primer día. Un guante roto deja de protegerte justo donde más lo necesitas.",
           "puntos_clave": [
-            "Revisa calzado, guantes y chaleco antes de cada turno",
-            "Un equipo dañado no se usa: pide uno nuevo",
-            "El chaleco debe estar limpio para verse bien"
+            "Botas, guantes y chaleco",
+            "¿Roto? Pide el recambio"
           ]
         },
         {
-          "titulo": "Localiza salidas, punto de reunión y extintores",
-          "texto": "En cada zona del almacén hay una salida de emergencia, un punto de reunión y extintores. Tienes que saber dónde están los tres en tu zona. No basta con verlos una vez. Pide a tu responsable que te enseñe la ruta desde tu puesto hasta la salida más cercana. Fíjate en si el camino está libre. Si una salida está bloqueada por palés o cajas, avísalo ese mismo día. Comprueba también que el extintor más cercano tiene la presión en la zona verde del manómetro y que no está tapado. Lo que aprendes en esa ruta te servirá cuando haya humo y no veas bien.",
+          "titulo": "Cuando algo sale mal",
+          "texto": "Un accidente es algo que ha causado daño, por pequeño que sea. Un casi accidente, lo que en muchas empresas llaman incidente, es algo que pudo causarlo y no lo causó. Por ejemplo, una carretilla que frena de golpe junto a ti, o una caja que casi cae desde una estantería mal cargada. Los dos se notifican. Aunque nadie haya salido herido, el aviso sirve para saber dónde hay que actuar antes de que pase algo peor. Si hay alguien herido, lo primero es pedir ayuda; el parte viene después. Sigue el procedimiento de la empresa. Avisa en el momento a tu encargado, o a quien lleve la prevención, y rellena el parte que te indique. Si no ha pasado nada, da pereza avisar. Pero ese frenazo es un aviso gratis que puede ahorrarle el golpe a otro. No intentes ocultarlo ni arreglarlo tú solo si no sabes hacerlo. Y no busques culpables: el parte sirve para corregir el sitio, no para castigar a nadie.",
           "puntos_clave": [
-            "Conoce la salida, el punto de reunión y los extintores de tu zona",
-            "Recorre la ruta con tu responsable desde tu puesto",
-            "Una salida bloqueada se avisa el mismo día"
+            "Accidente: hubo daño",
+            "Casi accidente: pudo haberlo",
+            "Avisa siempre de los dos"
           ]
         },
         {
-          "titulo": "Avisa del incidente según el procedimiento",
-          "texto": "Si ocurre un incidente, lo primero es que tú estés a salvo. Después, avisa. Cada empresa tiene su procedimiento de aviso. Puede ser un aviso por radio, un timbre, una llamada a una extensión o hablar directamente con el responsable de turno. Sigue el que te hayan enseñado. No intentes arreglarlo tú solo si no te han formado para ello. Por ejemplo, si ves un derrame de aceite cerca de una carretilla, no lo limpies con la mano ni cruces el charco. Avisa, señaliza la zona si el procedimiento lo indica y espera instrucciones. Cuando avises, di qué ha pasado, dónde y si hay alguien herido.",
+          "titulo": "Localiza los equipos de emergencia",
+          "texto": "El primer día, camina por la nave con tu responsable y busca los equipos de emergencia. Localiza el botiquín, el extintor más cercano a tu zona y el pulsador de alarma. Después, localiza la salida de evacuación más próxima a tu puesto y comprueba que no esté bloqueada por palés ni carros. Fíjate también en el punto de encuentro que marca el plano de evacuación. Quédate con referencias que no se mueven, como un pilar, una puerta o las luces de emergencia. Los palés cambian de sitio, así que piensa también por dónde irías si ese paso estuviera cortado. Si suena la alarma, deja lo que tengas en la mano y sigue las indicaciones de quien dirija la evacuación. No vuelvas a por nada personal. Pregunta cualquier duda hoy, no durante una emergencia.",
           "puntos_clave": [
-            "Primero tu seguridad, después el aviso",
-            "Sigue el procedimiento de aviso de tu empresa",
-            "Di qué pasa, dónde y si hay heridos"
+            "Botiquín, extintor y pulsador",
+            "Tu salida, siempre libre",
+            "Fíjate en pilares y puertas"
           ]
         },
         {
-          "titulo": "Practica antes de que haga falta",
-          "texto": "Una emergencia dura poco y no hay tiempo para pensar. Por eso conviene repasar estos pasos antes de que pasen. Revisa tu equipo cada mañana. Recorre tu ruta de salida de vez en cuando, y siempre que cambie la distribución del almacén. Y pregunta a tu responsable cuándo se hacen los simulacros. Participar en un simulacro te enseña más que leer cualquier papel. Si tienes dudas sobre tu equipo o sobre el aviso de incidentes, pregunta antes de tu siguiente turno. Preguntar no es mostrar debilidad. Es prevenir.",
+          "titulo": "Lo que te llevas hoy",
+          "texto": "Hoy has aprendido tres hábitos. Revisar tu equipo antes de empezar. Avisar de cada accidente y de cada casi accidente. Saber dónde están los equipos de emergencia y cuál es tu salida. Ninguno de los tres lleva mucho tiempo, y todos ayudan a prevenir accidentes o a reaccionar mejor. Verás a algún veterano saltarse pasos. No copies la maña sin preguntar: si dudas de cómo se hace en tu empresa, pregúntalo antes de ponerte a trabajar.",
           "puntos_clave": [
-            "Repasa equipo, ruta y aviso antes de que haga falta",
-            "Participa en los simulacros de la empresa",
-            "Pregunta cuando tengas dudas"
+            "Revisa tu equipo",
+            "Avisa en el momento",
+            "Conoce tu salida"
           ]
         }
       ],
-      "descripcion_imagen": "A clean, orderly warehouse aisle with an empty painted floor and neat storage racks. On a metal bench in the foreground, a pair of safety boots, a pair of work gloves and a folded high-visibility vest are arranged neatly. On the wall nearby, a red fire extinguisher hangs on a bracket, and a green emergency exit sign with a running-figure pictogram and no words is mounted above a steel door at the end of the aisle. No people are visible. Bright, even overhead lighting, realistic industrial photography style."
+      "descripcion_imagen": "A pair of brown safety boots standing neatly on a low wooden shelf inside a plain open locker against a white wall. Clean bare concrete floor all around, bright soft daylight, simple uncluttered composition, no people, no text, close-up realistic photography."
     }
   ],
   "tests": [
@@ -177,59 +190,59 @@
       "numero": 1,
       "preguntas": [
         {
-          "enunciado": "Vas con una carretilla cargada por un pasillo y de pronto ves que un palé de cajas asoma por el lateral del pasillo. ¿Qué es lo más adecuado?",
+          "enunciado": "Estás a punto de descargar una caja de un camión en la rampa y notas que el suelo está mojado. ¿Qué es lo más adecuado?",
           "opciones": [
-            "Acelerar un poco para pasar antes de que el palé te alcance",
-            "Frenar, mirar por dónde viene el resto y avisar del palé mal colocado",
-            "Empujar el palé con la carretilla para apartarlo del camino",
-            "Seguir despacio y ya comunicarlo cuando termines el turno"
+            "Empezar la descarga con cuidado, porque la caja no parece pesar demasiado",
+            "No empezar hasta que el suelo esté seco y el camión, bien inmovilizado",
+            "Secar el suelo tú mismo con lo que tengas a mano y descargar sin avisar",
+            "Descargar deprisa para acabar antes de que el suelo se moje más"
           ],
           "correcta": 1,
-          "explicacion": "La lección insiste en mirar por dónde vas y por dónde viene el resto antes de moverte, y en avisar de la situación en lugar de dejarla como está. La trampa más tentadora es intentar resolverlo tú con la carretilla, lo que puede tirar cajas o provocar un golpe; avisar no implica esperar al final del turno."
+          "explicacion": "Mojado y con peso, el resbalón está servido. Esperar a que el suelo esté seco cuesta menos que una lesión."
         },
         {
-          "enunciado": "Estás en el muelle y tienes que cruzar cerca del borde de la rampa, donde hay un camión maniobrando. ¿Qué debes hacer antes de moverte?",
+          "enunciado": "Al revisar las estanterías, ves un larguero torcido y un palé con la carga que sobresale del nivel. ¿Qué debes hacer?",
           "opciones": [
-            "Cruzar rápido aprovechando un hueco en la maniobra del camión",
-            "Confiar en que el conductor del camión te ha visto",
-            "Mirar por dónde vas y si hay vehículos maniobrando",
-            "Cruzar por el hueco entre el camión y la plataforma para ahorrar tiempo"
+            "Recolocar tú la carga que sobresale para que quede alineada con el resto",
+            "Apuntalar tú el larguero torcido con lo que haya hasta que vengan",
+            "Avisar al encargado de turno, marcar la zona y no ponerte debajo",
+            "Retirar tú el palé de abajo para aliviar el peso y evitar que todo se caiga"
           ],
           "correcta": 2,
-          "explicacion": "En el muelle la lección destaca el borde de la rampa, el hueco entre camión y plataforma y los vehículos que maniobran, y pide mirar antes de moverte tanto por dónde vas como por dónde viene el resto. La trampa es creer que basta con confiar en que te han visto o aprovechar un hueco, cuando el riesgo está precisamente en la maniobra."
+          "explicacion": "Una estantería dañada puede venirse abajo al moverle la carga. Tu parte es avisar y que nadie pase por debajo."
         },
         {
-          "enunciado": "Hay una zona en la que podrías quedar atrapado entre el palé y la pared. ¿Qué señal te ayuda a detectar un obstáculo o borde peligroso?",
+          "enunciado": "Vas a cruzar el pasillo de expedición y oyes una carretilla acercarse, aunque no la ves. ¿Cuál es la forma correcta de cruzar?",
           "opciones": [
-            "Un cartel azul con una flecha de dirección",
-            "Un cartel rojo sin texto colocado en la estantería",
-            "La ausencia de marcas en el suelo, que indica que el paso está libre",
-            "Las franjas amarillas y negras"
+            "Cruzar rápido antes de que llegue, porque seguro que la carretilla frena al verte",
+            "Cruzar por la parte más estrecha del pasillo para estar el menor tiempo posible",
+            "Avisar a un compañero de que vas a cruzar y pasar sin detenerte a comprobar nada",
+            "Mirar, escuchar y pasar solo cuando quien conduce te haya visto y haya paso"
           ],
           "correcta": 3,
-          "explicacion": "La lección indica que las franjas amarillas y negras marcan obstáculos o bordes peligrosos. Los carteles azules dan obligaciones y los rojos prohíben algo, así que no sirven para señalar un borde; y la falta de marcas no garantiza que el paso esté libre."
+          "explicacion": "Que tú oigas la carretilla no quiere decir que te hayan visto. Pasa cuando estés seguro de las dos cosas: te han visto y hay paso."
         },
         {
-          "enunciado": "Al revisar el almacén encuentras una señal que no se entiende bien porque está medio tapada por un palé. ¿Qué debes hacer?",
+          "enunciado": "Te incorporas a un nuevo centro y en tu anterior trabajo te enseñaron a cruzar y a circular de otra forma. ¿Qué criterio debes seguir?",
           "opciones": [
-            "Avisar a tu responsable para que la revise",
-            "Ignorarla si la zona parece tranquila, porque seguro que no es importante",
-            "Retirar tú el palé y leer la señal sin decir nada",
-            "Esperar a que alguien más se dé cuenta por si ya la conoce"
+            "Las reglas de prioridad y de velocidad de tu centro actual, desde el primer día",
+            "El que aprendiste antes, porque la experiencia previa suele ser más segura que una norma nueva",
+            "Combinar ambos criterios y elegir en cada caso el que te parezca más prudente",
+            "Fijarte en los compañeros más veteranos y copiar lo que ellos hagan, sin preguntar"
           ],
           "correcta": 0,
-          "explicacion": "La lección dice que si una señal no está clara no se debe ignorar, sino avisar, y que lo que tú puedes hacer es avisar y no dejar que quede como está. La trampa es asumir que otro ya lo habrá comunicado o que la zona parece segura, cuando el riesgo sigue ahí."
+          "explicacion": "Cada nave tiene sus recorridos y sus normas. Lo que en otro sitio funcionaba aquí puede cruzarte con una carretilla, y la maña de un veterano también."
         },
         {
-          "enunciado": "Quieres practicar la mirada de riesgo con una foto del almacén. ¿Qué rutina propone el texto?",
+          "enunciado": "Recorres la instalación y encuentras una señal azul en una pared. ¿Qué indica?",
           "opciones": [
-            "Mirar el suelo, el alcance de los vehículos y las señales",
-            "Memorizar todas las normas de la empresa antes de mirar la foto",
-            "Contar cuántas personas aparecen en la imagen y dónde están",
-            "Fijarte solo en las estanterías más altas, donde suelen caerse las cargas"
+            "Una obligación, por ejemplo llevar algún tipo de protección",
+            "Una zona de peligro que debes evitar mientras no esté señalizada otra cosa",
+            "La ubicación de un equipo contra incendios que debes conocer",
+            "Una salida de emergencia o un botiquín al que puedes acudir"
           ],
           "correcta": 0,
-          "explicacion": "El texto propone tres preguntas concretas para revisar una imagen: qué hay en el suelo, qué está al alcance de un vehículo y qué señal falta o está tapada. La trampa es pensar que hay que memorizar normas o fijarse solo en un tipo de elemento, cuando la rutina es observar la situación completa."
+          "explicacion": "Azul es obligación: casco, chaleco, botas o lo que indique el dibujo. El peligro va en amarillo."
         }
       ]
     },
@@ -237,59 +250,59 @@
       "numero": 2,
       "preguntas": [
         {
-          "enunciado": "Estás terminando una tarea y una caja de cartón ha quedado en mitad del pasillo. Tu responsable te ha dicho que hay mucho trabajo. ¿Qué es lo que mejor encaja con lo que indica la lección?",
+          "enunciado": "Al empezar tu turno, ves una caja de cartón atravesada en el pasillo por el que vas a pasar con la transpaleta. ¿Qué es lo más adecuado?",
           "opciones": [
-            "Dejarla ahí y recogerla en cuanto tengas un hueco, porque ya la tienes localizada",
-            "Apartarla a un lado del pasillo y dejarla para que la recoja el siguiente turno",
-            "Empujarla hasta el final del pasillo para que no moleste, y avisar después a quien corresponda",
-            "Llevarla a su sitio antes de dar la tarea por terminada"
+            "Pasar por encima con cuidado para no perder tiempo y avisar al acabar el turno",
+            "Dejarla como está, porque no es tu zona y ya se ocupará quien la haya puesto ahí",
+            "Apartarla con el pie a un lado del pasillo y seguir el pedido sin comentarlo",
+            "Retirarla si te lo permiten y es seguro, y si no, avisar a tu responsable"
           ],
           "correcta": 3,
-          "explicacion": "La lección insiste en que el orden forma parte del trabajo y que al terminar cada tarea la zona debe quedar como la encontraste o mejor. La trampa tentadora es el 'después', que muchas veces no llega; empujar la caja a otro punto de la zona de paso tampoco soluciona el obstáculo."
+          "explicacion": "Si pasas de largo, el siguiente se la come. Quítala si puedes hacerlo sin riesgo; si no, avisa."
         },
         {
-          "enunciado": "Acabas de montar una pila de cajas en un palé. Al comprobarla, notas que la última capa sobresale ligeramente hacia el pasillo y que la pila se mueve cuando la empujas con la mano. ¿Qué debes hacer?",
+          "enunciado": "Estás preparando un pedido y necesitas dejar la transpaleta un momento mientras coges un producto de la estantería. ¿Qué debes hacer?",
           "opciones": [
-            "Avisar y corregir la colocación según el procedimiento",
-            "Dejarla así, porque si está bien apoyada en la base no pasa nada",
-            "Colocar un calzo en el lado que sobresale y seguir con el resto de la carga",
-            "Reducir un poco la altura de la pila retirando la caja superior y continuar sin avisar"
+            "No dejarla en el pasillo: es para circular y tiene que quedar libre",
+            "Dejarla atravesada solo unos minutos, porque es muy poco tiempo para molestar",
+            "Arrimarla a la estantería de enfrente, aunque siga dentro del pasillo",
+            "Dejarla en el pasillo siempre que haya luz y no veas a nadie cerca"
           ],
           "correcta": 0,
-          "explicacion": "La lección indica que la pila no debe tener voladizos ni invadir la circulación, y que si se mueve al empujarla no está estable: hay que avisar y corregir según el procedimiento y la altura máxima de tu empresa. La trampa es improvisar una solución (calzar o quitar una caja) sin avisar, cuando lo que se pide es parar y corregir de forma controlada."
+          "explicacion": "Cinco minutos bastan para que alguien venga cargado y no tenga por dónde pasar."
         },
         {
-          "enunciado": "Mientras caminas por un pasillo ves un charco de aceite junto a un palé. Tienes un trapo a mano y parece un derrame pequeño. ¿Cuál es la actuación correcta según la lección?",
+          "enunciado": "Ves una línea amarilla pintada en el suelo junto a una zona de estanterías y no sabes exactamente qué significa. ¿Qué es lo correcto?",
           "opciones": [
-            "Limpiarlo con el trapo, porque los derrames pequeños se recogen en un momento",
-            "Señalizar la zona, apartar a la gente y avisar a tu responsable",
-            "Pisar con cuidado alrededor del charco para que nadie resbale mientras terminas tu tarea",
-            "Cubrirlo con una caja vacía para que no se vea y avisar al final del turno"
+            "Dar por hecho que es zona de almacenaje y dejar allí el material si hay sitio",
+            "Preguntar antes de entrar o dejar material y mirar la documentación interna",
+            "Suponer que es un paso libre, porque las líneas amarillas siempre marcan caminos",
+            "Guiarte por lo que significaba una línea amarilla en tu anterior trabajo"
           ],
           "correcta": 1,
-          "explicacion": "La lección pide no intentar limpiar un derrame sin saber qué es ni con qué material: hay que señalizar, apartar a las personas y avisar. La trampa es subestimar un derrame pequeño de aceite, que puede resbalar igualmente; cubrirlo o esquivarlo sin avisar deja el riesgo activo."
+          "explicacion": "En cada empresa las líneas pueden querer decir cosas distintas. Preguntar lleva diez segundos."
         },
         {
-          "enunciado": "Llevas un transpalé y necesitas dejarlo un momento porque la zona marcada del suelo para depósitos temporales está llena. ¿Qué debes hacer?",
+          "enunciado": "Acabas de reponer un producto en una estantería. ¿Qué haces antes de coger el siguiente pedido?",
           "opciones": [
-            "Dejarlo en el cruce más cercano, que solo será un momento",
-            "Usar el hueco libre al lado de la zona marcada, porque no supone un problema para nadie",
-            "Buscar el sitio que marque el procedimiento o preguntar",
-            "Dejarlo en la zona marcada encima de lo que haya, ya que la señalización no impide apilar"
+            "Dejar el cartón vacío junto a la estantería y retirarlo luego con los demás residuos",
+            "Pasar directamente al siguiente pedido y dejar el orden para el final del turno",
+            "Mirar el suelo, recoger cajas y herramientas y ver que la carga esté estable",
+            "Revisar solo la carga que acabas de colocar, sin fijarte en lo que quede en el suelo"
           ],
           "correcta": 2,
-          "explicacion": "La lección señala que las zonas de paso sirven para circular y que, si una zona marcada está llena, no debe usarse como almacén provisional: hay que buscar el sitio indicado o pedir ayuda. La trampa es pensar que un momento en un cruce o en un hueco contiguo no molesta, cuando la lección dice que se convierte en obstáculo para quien llega detrás."
+          "explicacion": "El cartón que dejas en el suelo es el tropiezo del compañero que viene detrás."
         },
         {
-          "enunciado": "Estás a punto de terminar tu puesto y tu turno. ¿Qué comprobación indica la lección antes de salir?",
+          "enunciado": "Durante el turno, un compañero deja una carga apoyada en el borde de una estantería, con aspecto de poder caerse. ¿Cuál es la actuación adecuada?",
           "opciones": [
-            "Mirar hacia atrás y comprobar que tu zona queda libre de obstáculos",
-            "Revisar que el ordenador o la carretilla han quedado apagados y cargando",
-            "Confirmar con tu compañero que la última carga ha salido del almacén",
-            "Anotar en el parte cualquier incidencia que hayas visto durante la jornada"
+            "Avisar a tu responsable, sin tocarla y sin ponerte debajo",
+            "No decir nada, porque no la has puesto tú y no es tu responsabilidad",
+            "Retirarla tú mismo sin avisar, para que no se caiga y nadie se entere",
+            "Dejarla hasta el final del turno, porque lo más probable es que aguante"
           ],
           "correcta": 0,
-          "explicacion": "La lección indica que, antes de salir de tu puesto, hay que mirar hacia atrás y comprobar que la zona queda libre, como parte del criterio de dejar el lugar como lo encontraste o mejor. Las otras opciones son tareas administrativas o de cierre habituales, pero no son la comprobación que plantea la lección sobre el espacio de trabajo."
+          "explicacion": "Si intentas cogerla, te puede caer encima. Avisa y que nadie pase por debajo hasta que lo arreglen."
         }
       ]
     },
@@ -297,59 +310,59 @@
       "numero": 3,
       "preguntas": [
         {
-          "enunciado": "Llegas a tu puesto y notas que la suela de tu calzado tiene una grieta y que los guantes tienen un pequeño agujero. ¿Qué debes hacer antes de empezar a trabajar?",
+          "enunciado": "Llegas a las seis de la mañana a tu puesto y, al revisar el equipo, ves que uno de tus guantes tiene un corte en el pulgar. ¿Qué debes hacer?",
           "opciones": [
-            "No entrar a trabajar con el calzado dañado, cambiar los guantes y pedir material nuevo a tu responsable",
-            "Empezar a trabajar con cuidado y cambiar el calzado al final del turno si sigue igual",
-            "Usar los guantes solo para las tareas ligeras y cubrir la grieta del calzado con cinta",
-            "Avisar al compañero del turno siguiente para que revise el material cuando llegue"
+            "Pedir el recambio y no empezar hasta tener un guante en buen estado",
+            "Usarlo con cuidado, ya que el corte está en una zona poco expuesta al roce",
+            "Seguir con él y cambiarlo cuando tengas un rato libre a media mañana",
+            "Ponerle cinta adhesiva en el corte y ver al final de la jornada si aguanta"
           ],
           "correcta": 0,
-          "explicacion": "La lección indica que si el calzado tiene un corte, grieta o ha perdido agarre no debes entrar a trabajar con él, y que los guantes con agujeros se cambian. La trampa más tentadora es seguir trabajando con cuidado, como si el riesgo se pudiera controlar a mano, o dejarlo para otro turno, cuando el texto pide actuar antes de empezar."
+          "explicacion": "El corte está justo donde agarras la caja. Pedir otro guante lleva dos minutos."
         },
         {
-          "enunciado": "Al revisar tu chaleco de cara al turno, ves que está tan sucio que apenas se distinguen las bandas reflectantes. ¿Qué es lo correcto?",
+          "enunciado": "Una carretilla frena de golpe a un metro de ti. No ha pasado nada, pero te has asustado. ¿Cómo debes actuar?",
           "opciones": [
-            "Limpiarlo con un trapo y seguir trabajando si las bandas se ven un poco",
-            "Usarlo igual, porque lo importante es que lo lleves puesto durante la jornada",
-            "Esperar a que alguien del turno de tarde te diga si puede servir",
-            "Pedir otro a tu responsable y avisar del fallo de equipo"
+            "No hacer nada, porque si no hay heridos no hay nada que comunicar",
+            "Esperar a ver si vuelve a ocurrir y, solo en ese caso, avisar a tu responsable",
+            "Comentarlo con un compañero, que seguro que ya se encargará de decírselo a alguien",
+            "Avisar en el momento y rellenar el parte que te indique la empresa"
           ],
           "correcta": 3,
-          "explicacion": "La lección dice que el chaleco debe estar limpio y las bandas visibles, y que si no lo está es un fallo de equipo que hay que avisar y pedir otro a tu responsable. La trampa es intentar apañarlo tú o usarlo porque 'algo se ve', cuando lo que hace falta es que los conductores de carretilla te distingan."
+          "explicacion": "Si no ha pasado nada da pereza avisar, pero ese frenazo a un metro es el aviso gratis que puede evitar el golpe de mañana."
         },
         {
-          "enunciado": "Acabas de incorporarte a una nueva zona del almacén. ¿Cuál es la forma correcta de conocer las salidas de emergencia y los extintores?",
+          "enunciado": "Durante tu primer día en la nave, ¿qué tienes que hacer respecto a la salida de evacuación más próxima a tu puesto?",
           "opciones": [
-            "Fijarte en el plano colgado junto a la puerta de entrada y memorizar los símbolos",
-            "Pedir a tu responsable que recorra contigo la ruta de salida",
-            "Preguntar a un compañero con experiencia cuál es la salida y dónde están los extintores",
-            "Recorrer la zona una vez durante el primer día y confiar en recordarlo si surge algo"
+            "Mirarla en el plano de evacuación y esperar a un simulacro para ir hasta ella",
+            "Localizarla, comprobar que está despejada y fijarte en qué hay cerca",
+            "Confiar en que la señalización del pasillo te llevará hasta ella si suena la alarma",
+            "Localizarla y dejar junto a ella tus cosas para tenerlas a mano en una emergencia"
           ],
           "correcta": 1,
-          "explicacion": "La lección pide que te enseñe el responsable la ruta desde tu puesto a la salida más cercana, fijándote en que el camino esté libre, y que sepas dónde están los tres elementos de tu zona sin basta con verlos una vez. La trampa es quedarse con un plano o con lo que te cuente un compañero, sin comprobar la ruta real."
+          "explicacion": "Con humo o sin luz no vas a ponerte a buscarla. Tienes que saber de antes dónde está y que se puede llegar."
         },
         {
-          "enunciado": "Durante tu turno ves un derrame de aceite junto a una carretilla. ¿Qué debes hacer?",
+          "enunciado": "Suena la alarma mientras estás preparando un pedido y tienes una caja en la mano. ¿Qué debes hacer?",
           "opciones": [
-            "Limpiarlo rápidamente con un trapo para que nadie resbale",
-            "Cruzar el charco con cuidado para colocarte en el lado de la carretilla y vigilar la zona",
-            "Avisar según el procedimiento de la empresa, señalizar si está previsto y esperar instrucciones",
-            "Apartar la carretilla de la zona del derrame antes de avisar para evitar que alguien se acerque"
+            "Terminar de colocar la caja antes de salir, para no dejar el pedido a medias",
+            "Salir corriendo por la primera puerta que veas, sin esperar las indicaciones de nadie",
+            "Dejar la caja, seguir las indicaciones y no volver a por nada personal",
+            "Pasar primero por la taquilla a recoger tus cosas y después ir al punto de encuentro"
           ],
           "correcta": 2,
-          "explicacion": "La lección indica que no debes limpiar el derrame con la mano ni cruzar el charco, sino avisar, señalizar si el procedimiento lo indica y esperar instrucciones. La trampa más tentadora es intentar solucionarlo tú porque parece sencillo, o mover la carretilla por tu cuenta, cuando no te han formado para ello."
+          "explicacion": "La caja y el móvil se recuperan. Seguir a quien dirige la evacuación evita que acabes en una salida cortada."
         },
         {
-          "enunciado": "Se produce un incidente en tu zona y un compañero parece herido. ¿Qué orden de actuación es el correcto?",
+          "enunciado": "Todavía no has empezado a trabajar en tu puesto y tienes dudas sobre cómo se notifican los accidentes en tu empresa. ¿Qué es lo más adecuado?",
           "opciones": [
-            "Ponerte a salvo, avisar por el procedimiento y decir si hay heridos",
-            "Acercarte de inmediato a ayudar al compañero herido y avisar después si no hay respuesta",
-            "Avisar primero a tu responsable de turno por teléfono personal y esperar a que decida qué hacer",
-            "Intentar arreglar la situación tú mismo antes de avisar para no alarmar a los demás"
+            "Preguntar en tu empresa antes de ponerte a trabajar",
+            "Esperar a que pase algo de verdad y aprenderlo en ese momento",
+            "Consultar en internet cómo lo hacen otras empresas del sector",
+            "Preguntar a un compañero, aunque no conozca bien el procedimiento"
           ],
           "correcta": 0,
-          "explicacion": "La lección establece que lo primero es estar a salvo, después avisar siguiendo el procedimiento de la empresa, y al avisar decir qué ha pasado, dónde y si hay heridos. La trampa es lanzarse a ayudar sin asegurarse de que el entorno es seguro, o dar el aviso por un canal que no es el de la empresa."
+          "explicacion": "Cada empresa tiene su parte y su forma de avisar. Mejor saberlo antes de que haga falta."
         }
       ]
     }
@@ -368,27 +381,32 @@
         {
           "diapositiva": 1,
           "archivo": "leccion_1/audio/diapo_01.mp3",
-          "duracion_s": 26.472
+          "duracion_s": 26.256
         },
         {
           "diapositiva": 2,
           "archivo": "leccion_1/audio/diapo_02.mp3",
-          "duracion_s": 29.16
+          "duracion_s": 33.6
         },
         {
           "diapositiva": 3,
           "archivo": "leccion_1/audio/diapo_03.mp3",
-          "duracion_s": 37.584
+          "duracion_s": 32.592
         },
         {
           "diapositiva": 4,
           "archivo": "leccion_1/audio/diapo_04.mp3",
-          "duracion_s": 25.128
+          "duracion_s": 35.616
+        },
+        {
+          "diapositiva": 5,
+          "archivo": "leccion_1/audio/diapo_05.mp3",
+          "duracion_s": 38.352
         }
       ],
       "pausa_s": 0.6,
       "archivo": "leccion_1/narracion_leccion_1.mp3",
-      "duracion_s": 125.472
+      "duracion_s": 174.144
     },
     {
       "numero": 2,
@@ -398,32 +416,37 @@
         {
           "diapositiva": 0,
           "archivo": "leccion_2/audio/diapo_00.mp3",
-          "duracion_s": 4.992
+          "duracion_s": 5.088
         },
         {
           "diapositiva": 1,
           "archivo": "leccion_2/audio/diapo_01.mp3",
-          "duracion_s": 38.688
+          "duracion_s": 28.44
         },
         {
           "diapositiva": 2,
           "archivo": "leccion_2/audio/diapo_02.mp3",
-          "duracion_s": 42.576
+          "duracion_s": 32.712
         },
         {
           "diapositiva": 3,
           "archivo": "leccion_2/audio/diapo_03.mp3",
-          "duracion_s": 39.624
+          "duracion_s": 34.8
         },
         {
           "diapositiva": 4,
           "archivo": "leccion_2/audio/diapo_04.mp3",
-          "duracion_s": 34.8
+          "duracion_s": 39.672
+        },
+        {
+          "diapositiva": 5,
+          "archivo": "leccion_2/audio/diapo_05.mp3",
+          "duracion_s": 19.416
         }
       ],
       "pausa_s": 0.6,
       "archivo": "leccion_2/narracion_leccion_2.mp3",
-      "duracion_s": 163.08
+      "duracion_s": 163.128
     },
     {
       "numero": 3,
@@ -438,57 +461,116 @@
         {
           "diapositiva": 1,
           "archivo": "leccion_3/audio/diapo_01.mp3",
-          "duracion_s": 42.048
+          "duracion_s": 47.904
         },
         {
           "diapositiva": 2,
           "archivo": "leccion_3/audio/diapo_02.mp3",
-          "duracion_s": 35.688
+          "duracion_s": 58.2
         },
         {
           "diapositiva": 3,
           "archivo": "leccion_3/audio/diapo_03.mp3",
-          "duracion_s": 39.312
+          "duracion_s": 47.352
         },
         {
           "diapositiva": 4,
           "archivo": "leccion_3/audio/diapo_04.mp3",
-          "duracion_s": 35.112
+          "duracion_s": 30.048
         }
       ],
       "pausa_s": 0.6,
       "archivo": "leccion_3/narracion_leccion_3.mp3",
-      "duracion_s": 160.296
+      "duracion_s": 191.64
     }
   ],
   "imagenes": [
     {
-      "pieza": "portada",
-      "archivo": "imagenes/portada.jpg",
-      "prompt": "Tidy industrial warehouse interior with neatly stacked pallets along clean aisles, yellow safety lines painted on the concrete floor, and a pair of high-visibility vests and hard hats resting on a wooden bench in the foreground. Soft overhead lighting, shelving in the background, no people in motion, no visible text or lettering anywhere in the image. Realistic documentary photograph, natural light, consistent warm color palette, no text, no letters, no logos, no signs with writing.",
+      "pieza": "leccion_1",
+      "archivo": "imagenes/leccion_1.jpg",
+      "prompt": "Clean, well-organized warehouse interior with tidy steel racking filled with neatly stacked pallets, clear yellow floor markings along the aisles, and a yellow safety sign and green exit sign mounted on the wall. In the foreground, a row of folded high-visibility vests and a pair of safety boots rest on a wooden bench. No people in motion, no visible text, bright even lighting, realistic photographic style. Realistic documentary photograph, natural light, consistent warm color palette, no text, no letters, no logos, no signs with writing.",
       "ancho": 1024,
       "alto": 1024
     },
     {
-      "pieza": "leccion_1",
-      "archivo": "imagenes/leccion_1.jpg",
-      "prompt": "Wide view of a tidy warehouse aisle with tall steel pallet racks, neatly stacked cardboard boxes, a yellow and black hatched floor marking along the edge of the lane, a blue mandatory sign with a white pedestrian figure on a pillar, a fire extinguisher on a red wall, and a pair of orange safety helmets and high-visibility vests resting on a wooden bench in the foreground. No people moving, no text or lettering visible in the image, realistic industrial lighting, sharp focus. Realistic documentary photograph, natural light, consistent warm color palette, no text, no letters, no logos, no signs with writing.",
+      "pieza": "portada",
+      "archivo": "imagenes/portada.jpg",
+      "prompt": "A single yellow safety helmet resting on a plain wooden shelf against a clean white wall in the foreground. Softly blurred behind, a tidy warehouse with neatly stacked pallets on sturdy racks. Wide clear floor, bright even daylight, empty scene, no people, no text, realistic photography. Realistic documentary photograph, natural light, consistent warm color palette, no text, no letters, no logos, no signs with writing.",
       "ancho": 1024,
       "alto": 1024
     },
     {
       "pieza": "leccion_2",
       "archivo": "imagenes/leccion_2.jpg",
-      "prompt": "A clean, orderly warehouse aisle with straight rows of neatly stacked cardboard boxes on wooden pallets, floor freshly swept and dry, yellow safety floor markings clearly visible along the walkway edges, a yellow wet floor warning cone placed at a safe distance near an empty section, a pair of yellow safety gloves and a hard hat resting on a clear shelf in the foreground, no people in the frame, soft overhead industrial lighting, realistic photograph style, no text or lettering anywhere in the image. Realistic documentary photograph, natural light, consistent warm color palette, no text, no letters, no logos, no signs with writing.",
+      "prompt": "A pair of yellow work gloves laid flat side by side on a clean steel workbench against a plain light grey wall. Softly blurred, organised warehouse shelving in the distance, wide empty floor, bright even lighting, no people, no text, close-up realistic photography. Realistic documentary photograph, natural light, consistent warm color palette, no text, no letters, no logos, no signs with writing.",
       "ancho": 1024,
       "alto": 1024
     },
     {
       "pieza": "leccion_3",
       "archivo": "imagenes/leccion_3.jpg",
-      "prompt": "A clean, orderly warehouse aisle with an empty painted floor and neat storage racks. On a metal bench in the foreground, a pair of safety boots, a pair of work gloves and a folded high-visibility vest are arranged neatly. On the wall nearby, a red fire extinguisher hangs on a bracket, and a green emergency exit sign with a running-figure pictogram and no words is mounted above a steel door at the end of the aisle. No people are visible. Bright, even overhead lighting, realistic industrial photography style. Realistic documentary photograph, natural light, consistent warm color palette, no text, no letters, no logos, no signs with writing.",
+      "prompt": "A pair of brown safety boots standing neatly on a low wooden shelf inside a plain open locker against a white wall. Clean bare concrete floor all around, bright soft daylight, simple uncluttered composition, no people, no text, close-up realistic photography. Realistic documentary photograph, natural light, consistent warm color palette, no text, no letters, no logos, no signs with writing.",
       "ancho": 1024,
       "alto": 1024
+    }
+  ],
+  "pruebas_test": [
+    {
+      "numero": 1,
+      "modelo": "claude-haiku-5-5",
+      "huella": "7d4152a8e7eae2aa",
+      "sin_leccion": [
+        1,
+        2,
+        3,
+        0,
+        0
+      ],
+      "con_leccion": [
+        1,
+        2,
+        3,
+        0,
+        0
+      ]
+    },
+    {
+      "numero": 2,
+      "modelo": "claude-haiku-5-5",
+      "huella": "f619065fd90f2576",
+      "sin_leccion": [
+        3,
+        0,
+        1,
+        2,
+        0
+      ],
+      "con_leccion": [
+        3,
+        0,
+        1,
+        2,
+        0
+      ]
+    },
+    {
+      "numero": 3,
+      "modelo": "claude-haiku-5-5",
+      "huella": "1cd022256ed5d4ed",
+      "sin_leccion": [
+        0,
+        3,
+        1,
+        1,
+        0
+      ],
+      "con_leccion": [
+        0,
+        3,
+        1,
+        2,
+        0
+      ]
     }
   ],
   "videos": [

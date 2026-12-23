@@ -1,18 +1,20 @@
 # Minicursos con IA y revisión humana
 
-Un minicurso de tres lecciones con texto, test, imágenes, voz y vídeo, generado en **menos de minuto y medio** por **0,01 €** y revisado por una persona antes de publicarse. Lo hice pensando en equipos de formación que hoy tardan más de un mes en sacar un curso.
+Un minicurso de tres lecciones con texto, test, imágenes, voz y vídeo, generado en **menos de minuto y medio** por **0,01 €** y revisado por una persona en **media hora**. Lo hice pensando en equipos de formación que hoy tardan más de un mes en sacar un curso.
 
 Le doy un tema y un público, por ejemplo «Prevención de riesgos en almacén» para operarios nuevos, y me devuelve el temario, el texto de cada lección, un test con explicaciones, imágenes, narración y un vídeo por lección. Cada llamada a un modelo queda medida en tokens, segundos y euros.
 
 ![Recorrido por la app de revisión](docs/img/recorrido.gif)
 
+*Grabado con el primer curso de ejemplo, que se generó en serie: por eso marca 3,7 minutos.*
+
 ## Qué problema resuelve
 
 Producir un curso de formación lleva más de un mes en muchas empresas: guion, revisión, locución, vídeo y montaje en la plataforma. Quería comprobar si se puede bajar a 24 horas sin perder el control de lo que se publica, y con el coste medido en lugar de estimado.
 
-El curso de ejemplo de este repositorio se generó entero en **3,7 minutos** y costó **0,0104 €** a precio de lista. Después añadí la generación en paralelo, y con ella el mismo curso sale en **54 a 78 segundos** por el mismo coste.
+El curso de ejemplo de este repositorio se generó entero en **80 segundos** y costó **0,0131 €** a precio de lista. Revisarlo me llevó **una media hora**.
 
-**Conclusión:** generar el curso ya no es el cuello de botella, y eso está medido. Lo que decide si se llega a 24 horas es la revisión humana, y esa todavía no la he cronometrado con nadie ajeno al proyecto.
+**Conclusión:** generar el curso ya no es el cuello de botella, y eso está medido. Lo que decide si se llega a 24 horas es la revisión humana. La mía fue de una media hora, calculada a ojo y conociendo el proyecto; falta cronometrarla con una persona de formación.
 
 - **Curso de ejemplo:** [ejemplos/prevencion-riesgos-almacen](ejemplos/prevencion-riesgos-almacen). Incluye la web exportada, las preguntas para Moodle, el informe de coste y el registro de cada llamada.
 - **Verlo en el navegador:** https://guille6520.github.io/minicursos-ia/ejemplos/prevencion-riesgos-almacen/web/
@@ -37,23 +39,29 @@ Cada proveedor está detrás de una interfaz pequeña (`generar_texto`, `generar
 
 ## Coste y tiempo de un curso real
 
-Generé el curso de ejemplo de principio a fin con `minicursos todo` el 18 de diciembre de 2026. Las cifras de la tabla salen de [informe_generacion.json](ejemplos/prevencion-riesgos-almacen/informe_generacion.json); cada llamada, una por línea, está en [llamadas.jsonl](ejemplos/prevencion-riesgos-almacen/llamadas.jsonl).
+Generé el curso de ejemplo de principio a fin con `minicursos todo --paralelo` el 23 de diciembre de 2026. Las cifras de la tabla salen de [informe_generacion.json](ejemplos/prevencion-riesgos-almacen/informe_generacion.json); cada llamada, una por línea, está en [llamadas.jsonl](ejemplos/prevencion-riesgos-almacen/llamadas.jsonl).
 
 | Pieza | Modelo | Llamadas | Segundos | Coste |
 |---|---|---|---|---|
-| Temario, 3 lecciones y 3 tests | Claude Haiku 5.5 | 8 (una repetida) | 72,52 | 0,00807 € |
-| Narración (15 diapositivas, 6.710 caracteres) | Edge TTS | 15 | 92,75 | 0 € |
-| Portada y 3 imágenes | flux-1-schnell | 4 | 15,73 | 0,00237 € a precio de lista |
-| 3 vídeos | ffmpeg, en local | 3 | 34,80 | 0 € |
-| **Total** | | **30** | **215,80** | **0,01044 €** |
+| Temario, 3 lecciones y 3 tests | Claude Haiku 5.5 | 9 (dos repetidas) | 79,73 | 0,00946 € |
+| Prueba de los 3 tests | Claude Haiku 5.5 | 6 | 5,43 | 0,00123 € |
+| Narración (17 diapositivas, 7.061 caracteres) | Edge TTS | 17 | 56,66 | 0 € |
+| Portada y 3 imágenes | flux-1-schnell | 4 | 15,17 | 0,00237 € a precio de lista |
+| 3 vídeos | ffmpeg, en local | 3 | 68,07 | 0 € |
+| **Total** | | **39** | **225,05** | **0,01305 €** |
 
-En la revisión regeneré las 15 voces y los 3 vídeos: 18 llamadas más, 96 segundos y 0 €. Por eso `llamadas.jsonl` tiene 48 líneas, las 30 de la generación y esas 18.
+- **Tiempo de reloj** de principio a fin: **80 segundos**. Es mucho menos que la suma de las llamadas porque se hacen varias a la vez.
+- **Las llamadas repetidas:** las lecciones 1 y 3 salieron con 314 y 264 palabras, por debajo del mínimo de 320. Pydantic las rechazó y el reintento ya cumplía. Los dos intentos fallidos costaron 0,0015 € y están en el informe.
+- **Las imágenes:** gastaron 230 neuronas. Las primeras 10.000 de cada día son gratis en Cloudflare, así que en la práctica generar el curso costó **0,0107 €**.
 
-- **Tiempo de reloj** de principio a fin: **3,7 minutos**. Es algo más que la suma de las llamadas por el trabajo local entre ellas.
-- **La llamada repetida:** la lección 2 salió con 270 palabras, Pydantic la rechazó y el reintento ya cumplía. Ese intento fallido costó 0,0007 € y está en el informe.
-- **Las imágenes:** gastaron 230 neuronas. Las primeras 10.000 de cada día son gratis en Cloudflare, así que en la práctica el curso costó **0,0081 €**.
-- **Prueba del test:** la añadí después de generar el ejemplo, así que no está en la tabla. Son 6 llamadas a Haiku por curso, unos 5,5 segundos y 0,0011 €.
-- **Revisión:** la hice en la app. Corregí una evaluación que la lección prometía y el test no hacía, un «una palé», una frecuencia de repaso dada como norma general y las 8 preguntas en las que la respuesta correcta se delataba por larga. Regenerar las voces y los vídeos afectados llevó 96 segundos y no costó nada. Qué piezas edité y cuáles regeneré está en [revision.json](ejemplos/prevencion-riesgos-almacen/revision.json), y el detalle de cada corrección, en [docs/notas-pruebas.md](docs/notas-pruebas.md).
+### La revisión
+
+- **Primero, diez revisores de IA.** Cada uno miró una cosa: ortografía, prevención de riesgos, afirmaciones sin fuente, tests, imágenes, vídeos... Encontraron, por ejemplo, que el curso llamaba «incidente» a lo que es un accidente, y que un test daba por bueno retirar una carga a punto de caer cuando la lección dice que no se toca.
+- **Después, yo.** Revisé los textos, los tests y la voz en una media hora. Pedí explicaciones más cortas en los tests, diapositivas con menos texto y un tono más cercano a un turno real: las prisas, el apuro de parar, la maña del veterano. Eso me lo dan los años de jefe de almacén; a la IA se le había pasado.
+- **Rehacer lo afectado** fueron 55 llamadas más, 192 segundos y 0,0041 €: tres imágenes, la voz y los vídeos dos veces, y la prueba de los tests. Con la revisión incluida, el curso costó 0,0172 €.
+- **La voz final** la comprobé también transcribiéndola: dice lo mismo que el texto en las tres lecciones.
+
+Qué piezas se editaron y cuáles se regeneraron está en [revision.json](ejemplos/prevencion-riesgos-almacen/revision.json), y el detalle, en [docs/notas-pruebas.md](docs/notas-pruebas.md).
 
 ### En paralelo
 
@@ -70,7 +78,7 @@ El 21 de diciembre de 2026 generé el mismo tema dos veces de cada forma. Los in
 
 - La comparación justa es la primera pareja, con el mismo reintento: unas 2,4 veces más rápido. En la segunda la diferencia se exagera, porque la ejecución en serie tuvo dos reintentos y la paralela ninguno.
 - El coste no cambia: son las mismas llamadas. Lo que varía entre ejecuciones son los reintentos.
-- Son dos ejecuciones de cada, así que tomo la cifra como orientativa. El curso de ejemplo del repositorio es anterior y se generó en serie.
+- Son dos ejecuciones de cada, así que tomo la cifra como orientativa. El curso de ejemplo, generado después en paralelo y con dos reintentos, tardó 80 segundos.
 
 ### De dónde salen los precios
 
@@ -100,7 +108,7 @@ El razonamiento completo, con cifras, está en [docs/decisiones.md](docs/decisio
 - **flux-1-schnell en Cloudflare para las imágenes.** Una imagen gasta unas 58 neuronas, así que un curso entero entra en la capa gratuita diaria. Los modelos de Leonardo del mismo catálogo dan más calidad, pero gastan unas 40 veces más.
 - **Edge TTS para la voz.**
   - A favor: es gratis y suena natural en castellano (voz es-ES-ElviraNeural).
-  - En contra: no es oficial, así que dejé **Deepgram aura-2-es** detrás de la misma interfaz (`PROVEEDOR_VOZ=cloudflare`). Con aura-2-es la narración de este curso habría costado unos 0,20 $.
+  - En contra: no es oficial, así que dejé **Deepgram aura-2-es** detrás de la misma interfaz (`PROVEEDOR_VOZ=cloudflare`). Con aura-2-es la narración de este curso habría costado unos 0,21 $.
 - **Sin modelo de vídeo.** Para un curso interesa que el texto clave se lea bien y cambie justo cuando lo dice la voz. Un montaje con ffmpeg lo consigue gratis y siempre igual; un modelo de vídeo sería caro, lento y dibujaría las mismas posturas incorrectas que el de imagen.
 
 ## Qué no funcionó
@@ -114,9 +122,9 @@ Los detalles y las cifras están en [docs/notas-pruebas.md](docs/notas-pruebas.m
   - El antes y el después están en [docs/img](docs/img).
 - **La respuesta correcta se delata por ser la más larga.**
   - Pasó en 12 de 15 preguntas con Haiku y en 13 de 15 con Sonnet, aunque el prompt lo prohíbe.
-  - No lo he resuelto con el modelo: el código marca esas preguntas y quien revisa las corrige. En el curso de ejemplo hubo que corregir 8.
+  - No lo he resuelto con el modelo: el código marca las más claras y quien revisa las corrige. En el curso de ejemplo la correcta era la más larga en 11 de 15; ahora no lo es en ninguna.
 - **Los tests se aciertan sin leer la lección.**
-  - Di los tres tests del curso de ejemplo, ya revisados, a otro modelo sin la lección: Haiku acertó las 15 preguntas, y Sonnet también. Al azar, acertar las 5 de un test pasa una vez de cada mil.
+  - Di los tres tests del primer curso de ejemplo, ya corregidos, a otro modelo sin la lección: Haiku acertó las 15 preguntas, y Sonnet también. En el curso de ejemplo actual, después de la revisión, Haiku acierta 14. Al azar, acertar las 5 de un test pasa una vez de cada mil.
   - Esos tests ya no tenían ninguna respuesta delatada por la longitud. El problema es de fondo: en prevención de riesgos, la opción correcta casi siempre es la conducta prudente, y eso se adivina.
   - Regenerar los tests pidiendo preguntas que exijan haber leído la lección tampoco sirvió: otra vez 15 de 15.
   - Lo que sí hace la prueba es decírselo a quien revisa, con una cifra en vez de una impresión. Creo que lo que lo arreglaría son los documentos de la empresa (punto 3 de lo que haría después): sus normas concretas no se adivinan.
@@ -127,7 +135,7 @@ Los detalles y las cifras están en [docs/notas-pruebas.md](docs/notas-pruebas.m
   - La solución fue alargar la última imagen con `tpad` y cortar a la duración exacta de la narración.
 - **Las lecciones prometían cosas que el curso no hacía.**
   - La primera versión anunciaba una «lección siguiente» que no existía. Se arregló pasando el temario completo a cada lección.
-  - En el curso de ejemplo, una lección hablaba de una evaluación con fotografía que el test no tiene. Esto no lo detecta el código; lo detectó la revisión humana.
+  - En el primer curso de ejemplo, una lección hablaba de una evaluación con fotografía que el test no tiene. En el actual, un objetivo pedía señalar riesgos en un plano que no existe. Esto no lo detecta el código, solo la revisión.
 - **SCORM 1.2 sin probar en un LMS real.**
   - Lo comprobado: el manifiesto y el paquete con tests, y las páginas en el navegador con una API de SCORM simulada (con 4 de 5 aciertos apunta un 80 y «passed»).
   - Lo que falta: probarlo en un Moodle de verdad.
