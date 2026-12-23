@@ -144,7 +144,9 @@ Generé «Prevención de riesgos en almacén» para operarios nuevos cuatro vece
 - Diapositivas con ganchos cortos en vez de un segundo resumen.
 - Hablar del turno real (prisas, cansancio, veteranos que se saltan pasos) y no mandar siempre a «tu responsable».
 
-**Comprobaciones de los archivos finales.** Transcribí las tres narraciones con Whisper y coinciden con el texto. De los vídeos miré fotogramas repartidos. Rehacer lo afectado en las dos pasadas fueron 55 llamadas, 191,7 segundos y 0,0041 €.
+**Imágenes y vídeos.** Las 4 imágenes y los 3 vídeos los revisé el 23 de diciembre de 2026 y los di por buenos, sin cambios. No lo cronometré: la media hora de arriba es solo de textos, tests y voz.
+
+**Comprobaciones de los archivos finales.** Transcribí las tres narraciones con Whisper y coinciden con el texto. Rehacer lo afectado en las dos pasadas fueron 55 llamadas, 191,7 segundos y 0,0041 €.
 
 **Lo que no está medido.** Generar (0,0131 €) y rehacer (0,0053 €, contando la prueba de abajo) suman 0,0184 €. El coste de los diez revisores de IA no está ahí: no pasaron por el registro de llamadas y no lo sé.
 

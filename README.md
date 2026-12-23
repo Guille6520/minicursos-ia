@@ -1,6 +1,6 @@
 # Minicursos con IA y revisión humana
 
-Un minicurso de tres lecciones con texto, test, imágenes, voz y vídeo, generado en **menos de minuto y medio** por **0,01 €**: es el curso de ejemplo. Después lo repasaron diez revisores de IA y, al final, lo revisé yo en **una media hora**, calculada a ojo. Con la versión actual, que añade una práctica por lección y una imagen por sección, generarlo cuesta unos **0,02 €**. Lo hice pensando en equipos de formación que hoy tardan más de un mes en sacar un curso.
+Un minicurso de tres lecciones con texto, test, imágenes, voz y vídeo, generado en **menos de minuto y medio** por **0,01 €**: es el curso de ejemplo. Después lo repasaron diez revisores de IA y, al final, lo revisé yo: textos, tests y voz en **una media hora**, calculada a ojo, y las imágenes y los vídeos aparte, sin cronometrar. Con la versión actual, que añade una práctica por lección y una imagen por sección, generarlo cuesta unos **0,02 €**. Lo hice pensando en equipos de formación que hoy tardan más de un mes en sacar un curso.
 
 Le doy un tema y un público, por ejemplo «Prevención de riesgos en almacén» para operarios nuevos, y me devuelve el temario, el texto de cada lección, un test con explicaciones, imágenes, narración y un vídeo por lección. Cada llamada a un modelo queda medida en tokens, segundos y euros.
 
@@ -10,9 +10,9 @@ Le doy un tema y un público, por ejemplo «Prevención de riesgos en almacén»
 
 Producir un curso de formación lleva más de un mes en muchas empresas: guion, revisión, locución, vídeo y montaje en la plataforma. Quería comprobar si se puede bajar a 24 horas sin perder el control de lo que se publica, y con el coste medido en lugar de estimado.
 
-El curso de ejemplo de este repositorio se generó entero en **80 segundos** y costó **0,0131 €** a precio de lista, en una sola ejecución. Revisarlo me llevó **una media hora**, después de una primera pasada con revisores de IA que no está medida.
+El curso de ejemplo de este repositorio se generó entero en **80 segundos** y costó **0,0131 €** a precio de lista, en una sola ejecución. Revisar los textos, los tests y la voz me llevó **una media hora**, después de una primera pasada con revisores de IA que no está medida. Las imágenes y los vídeos los revisé aparte, sin cronometrar.
 
-**Conclusión:** generar el curso ya no es el cuello de botella, y eso está medido. Lo que decide si se llega a 24 horas es la revisión humana. La mía fue de una media hora, calculada a ojo y conociendo el proyecto; falta cronometrarla con una persona de formación.
+**Conclusión:** generar el curso ya no es el cuello de botella, y eso está medido. Lo que decide si se llega a 24 horas es la revisión humana. La mía fue de una media hora para textos, tests y voz, calculada a ojo y conociendo el proyecto, más las imágenes y los vídeos, que no cronometré. Falta medirla entera con una persona de formación.
 
 - **Curso de ejemplo:** [ejemplos/prevencion-riesgos-almacen](ejemplos/prevencion-riesgos-almacen). Incluye la web exportada, las preguntas para Moodle, el informe de coste y el registro de cada llamada.
 - **Verlo en el navegador:** https://guille6520.github.io/minicursos-ia/ejemplos/prevencion-riesgos-almacen/web/
@@ -61,6 +61,7 @@ Generé el curso de ejemplo de principio a fin con `minicursos todo` el 23 de di
 
 - **Primero, diez revisores de IA.** Cada uno miró una cosa: ortografía, prevención de riesgos, afirmaciones sin fuente, tests, imágenes, vídeos... Encontraron, por ejemplo, que el curso llamaba «incidente» a lo que es un accidente, y que un test daba por bueno retirar una carga a punto de caer cuando la lección dice que no se toca.
 - **Después, yo.** Revisé los textos, los tests y la voz en una media hora. Pedí explicaciones más cortas en los tests, diapositivas con menos texto y un tono más cercano a un turno real: las prisas, el apuro de parar, la maña del veterano. Eso me lo dan los años de jefe de almacén; a la IA se le había pasado.
+- **Las imágenes y los vídeos** los revisé el 23 de diciembre: las 4 imágenes y los 3 vídeos, y los di por buenos. No lo cronometré, así que no entra en la media hora.
 - **Rehacer lo afectado** fueron 61 llamadas más, 196 segundos y 0,0053 €: tres imágenes, la voz y los vídeos dos veces, y la prueba de los tests tres veces. Generar y rehacer suman 0,0184 €.
 - **Lo que no está medido:** el coste de los diez revisores de IA. No pasaron por el registro del proyecto, así que no entran en esos 0,0184 € ni tengo una cifra que dar.
 - **La voz final** la comprobé también transcribiéndola: dice lo mismo que el texto en las tres lecciones.
@@ -127,7 +128,7 @@ El razonamiento completo, con cifras, está en [docs/decisiones.md](docs/decisio
 
 Hoy el curso tiene siempre 3 lecciones, y no he generado ninguno más largo.
 
-**Lo medido**, con el curso de ejemplo y en una ejecución: 8,8 minutos de vídeo, 0,0131 € y 80 segundos de generación. Revisar los textos, los tests y la voz, una media hora a ojo.
+**Lo medido**, con el curso de ejemplo y en una ejecución: 8,8 minutos de vídeo, 0,0131 € y 80 segundos de generación. Revisar los textos, los tests y la voz, una media hora a ojo. Las imágenes y los vídeos no los cronometré, así que no están en la tabla.
 
 **Lo extrapolado**, suponiendo que todo crece igual que el vídeo. Un curso de 2 horas serían unas 14 veces el de ejemplo:
 
@@ -135,10 +136,10 @@ Hoy el curso tiene siempre 3 lecciones, y no he generado ninguno más largo.
 |---|---|---|
 | Generar, coste | 0,0131 € | unos 0,18 € |
 | Generar, tiempo | 80 s | unos 18 minutos |
-| Revisar, una persona | media hora, a ojo | unas 7 horas |
+| Revisar textos, tests y voz, una persona | media hora, a ojo | unas 7 horas |
 
 - **El coste de generar no es el problema.** Con práctica e imagen por sección sube algo más, y cada lección lee las anteriores, así que el texto crecería un poco más deprisa que en la tabla. Aun así hablamos de céntimos.
-- **El tiempo de revisión sí.** Siete horas caben en las 24, pero son un día entero de una persona que sepa del tema, y nadie revisa igual de bien la séptima hora que la primera.
+- **El tiempo de revisión sí.** Siete horas, sin contar imágenes ni vídeos, caben en las 24, pero son un día entero de una persona que sepa del tema, y nadie revisa igual de bien la séptima hora que la primera.
 - **Lo que no sé** es si la calidad aguanta: con más lecciones hay más riesgo de repetirse o contradecirse. Eso habría que probarlo antes de prometer nada.
 
 ## Qué no funcionó
