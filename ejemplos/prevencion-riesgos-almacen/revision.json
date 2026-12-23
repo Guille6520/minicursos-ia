@@ -6,7 +6,8 @@
       "aviso": "",
       "editada_a_mano": true,
       "regeneraciones": 0,
-      "cambiado": "2026-12-23T00:10:52+00:00"
+      "cambiado": "2026-12-23T00:10:52+00:00",
+      "huella": "0a7c62d2e6c065e4"
     },
     "leccion_1.voz": {
       "estado": "aprobada",
@@ -14,7 +15,8 @@
       "aviso": "",
       "editada_a_mano": false,
       "regeneraciones": 2,
-      "cambiado": "2026-12-23T00:10:52+00:00"
+      "cambiado": "2026-12-23T00:10:52+00:00",
+      "huella": "4e4becd24621c7a8"
     },
     "leccion_1.video": {
       "estado": "aprobada",
@@ -22,7 +24,8 @@
       "aviso": "",
       "editada_a_mano": false,
       "regeneraciones": 2,
-      "cambiado": "2026-12-23T00:10:52+00:00"
+      "cambiado": "2026-12-23T00:10:52+00:00",
+      "huella": "9f0d3235d8e1b132"
     },
     "leccion_2.voz": {
       "estado": "aprobada",
@@ -30,7 +33,8 @@
       "aviso": "",
       "editada_a_mano": false,
       "regeneraciones": 2,
-      "cambiado": "2026-12-23T00:10:52+00:00"
+      "cambiado": "2026-12-23T00:10:52+00:00",
+      "huella": "7a03fa57f031bcf0"
     },
     "leccion_2.video": {
       "estado": "aprobada",
@@ -38,7 +42,8 @@
       "aviso": "",
       "editada_a_mano": false,
       "regeneraciones": 2,
-      "cambiado": "2026-12-23T00:10:52+00:00"
+      "cambiado": "2026-12-23T00:10:52+00:00",
+      "huella": "5d7ec5df8268c7fd"
     },
     "leccion_3.voz": {
       "estado": "aprobada",
@@ -46,7 +51,8 @@
       "aviso": "",
       "editada_a_mano": false,
       "regeneraciones": 2,
-      "cambiado": "2026-12-23T00:10:52+00:00"
+      "cambiado": "2026-12-23T00:10:52+00:00",
+      "huella": "c766a09e65812382"
     },
     "leccion_3.video": {
       "estado": "aprobada",
@@ -54,7 +60,8 @@
       "aviso": "",
       "editada_a_mano": false,
       "regeneraciones": 2,
-      "cambiado": "2026-12-23T00:10:52+00:00"
+      "cambiado": "2026-12-23T00:10:52+00:00",
+      "huella": "675d32c707212534"
     },
     "leccion_1.texto": {
       "estado": "aprobada",
@@ -62,7 +69,8 @@
       "aviso": "",
       "editada_a_mano": true,
       "regeneraciones": 0,
-      "cambiado": "2026-12-23T00:10:52+00:00"
+      "cambiado": "2026-12-23T00:10:52+00:00",
+      "huella": "29666b7e8dd3580a"
     },
     "leccion_1.test": {
       "estado": "aprobada",
@@ -70,7 +78,8 @@
       "aviso": "",
       "editada_a_mano": true,
       "regeneraciones": 0,
-      "cambiado": "2026-12-23T00:10:52+00:00"
+      "cambiado": "2026-12-23T00:10:52+00:00",
+      "huella": "a3b4fd9da0f8b268"
     },
     "leccion_2.texto": {
       "estado": "aprobada",
@@ -78,7 +87,8 @@
       "aviso": "",
       "editada_a_mano": true,
       "regeneraciones": 0,
-      "cambiado": "2026-12-23T00:10:52+00:00"
+      "cambiado": "2026-12-23T00:10:52+00:00",
+      "huella": "f4eb60bd65925ea7"
     },
     "leccion_2.test": {
       "estado": "aprobada",
@@ -86,7 +96,8 @@
       "aviso": "",
       "editada_a_mano": true,
       "regeneraciones": 0,
-      "cambiado": "2026-12-23T00:10:52+00:00"
+      "cambiado": "2026-12-23T00:10:52+00:00",
+      "huella": "876a2de2357be2ae"
     },
     "leccion_3.texto": {
       "estado": "aprobada",
@@ -94,7 +105,8 @@
       "aviso": "",
       "editada_a_mano": true,
       "regeneraciones": 0,
-      "cambiado": "2026-12-23T00:10:52+00:00"
+      "cambiado": "2026-12-23T00:10:52+00:00",
+      "huella": "54dd31308f155f21"
     },
     "leccion_3.test": {
       "estado": "aprobada",
@@ -102,7 +114,8 @@
       "aviso": "",
       "editada_a_mano": true,
       "regeneraciones": 0,
-      "cambiado": "2026-12-23T00:10:52+00:00"
+      "cambiado": "2026-12-23T00:10:52+00:00",
+      "huella": "a6518bd19306765f"
     },
     "portada.imagen": {
       "estado": "aprobada",
@@ -110,7 +123,8 @@
       "aviso": "",
       "editada_a_mano": false,
       "regeneraciones": 1,
-      "cambiado": "2026-12-23T00:10:52+00:00"
+      "cambiado": "2026-12-23T00:10:52+00:00",
+      "huella": "af952b7c62682e6f"
     },
     "leccion_2.imagen": {
       "estado": "aprobada",
@@ -118,7 +132,8 @@
       "aviso": "",
       "editada_a_mano": false,
       "regeneraciones": 1,
-      "cambiado": "2026-12-23T00:10:52+00:00"
+      "cambiado": "2026-12-23T00:10:52+00:00",
+      "huella": "e3887b5b905ff4b7"
     },
     "leccion_3.imagen": {
       "estado": "aprobada",
@@ -126,7 +141,8 @@
       "aviso": "",
       "editada_a_mano": false,
       "regeneraciones": 1,
-      "cambiado": "2026-12-23T00:10:52+00:00"
+      "cambiado": "2026-12-23T00:10:52+00:00",
+      "huella": "f71d94e62ed65f40"
     },
     "leccion_1.imagen": {
       "estado": "aprobada",
@@ -134,7 +150,9 @@
       "aviso": "",
       "editada_a_mano": false,
       "regeneraciones": 0,
-      "cambiado": "2026-12-23T00:10:52+00:00"
+      "cambiado": "2026-12-23T00:10:52+00:00",
+      "huella": "99353955e96ddfe7"
     }
-  }
+  },
+  "sesiones": []
 }
