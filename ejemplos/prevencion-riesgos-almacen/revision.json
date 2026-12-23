@@ -73,12 +73,12 @@
       "huella": "29666b7e8dd3580a"
     },
     "leccion_1.test": {
-      "estado": "aprobada",
+      "estado": "pendiente",
       "desactualizada": false,
       "aviso": "",
       "editada_a_mano": true,
       "regeneraciones": 0,
-      "cambiado": "2026-12-23T00:10:52+00:00",
+      "cambiado": "2026-12-23T21:25:11+00:00",
       "huella": "a3b4fd9da0f8b268"
     },
     "leccion_2.texto": {
@@ -91,12 +91,12 @@
       "huella": "f4eb60bd65925ea7"
     },
     "leccion_2.test": {
-      "estado": "aprobada",
+      "estado": "pendiente",
       "desactualizada": false,
       "aviso": "",
       "editada_a_mano": true,
       "regeneraciones": 0,
-      "cambiado": "2026-12-23T00:10:52+00:00",
+      "cambiado": "2026-12-23T21:25:11+00:00",
       "huella": "876a2de2357be2ae"
     },
     "leccion_3.texto": {
@@ -109,12 +109,12 @@
       "huella": "54dd31308f155f21"
     },
     "leccion_3.test": {
-      "estado": "aprobada",
+      "estado": "pendiente",
       "desactualizada": false,
       "aviso": "",
       "editada_a_mano": true,
       "regeneraciones": 0,
-      "cambiado": "2026-12-23T00:10:52+00:00",
+      "cambiado": "2026-12-23T21:25:11+00:00",
       "huella": "a6518bd19306765f"
     },
     "portada.imagen": {

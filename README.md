@@ -61,8 +61,8 @@ Generé el curso de ejemplo de principio a fin con `minicursos todo` el 23 de di
 
 - **Primero, diez revisores de IA.** Cada uno miró una cosa: ortografía, prevención de riesgos, afirmaciones sin fuente, tests, imágenes, vídeos... Encontraron, por ejemplo, que el curso llamaba «incidente» a lo que es un accidente, y que un test daba por bueno retirar una carga a punto de caer cuando la lección dice que no se toca.
 - **Después, yo.** Revisé los textos, los tests y la voz en una media hora. Pedí explicaciones más cortas en los tests, diapositivas con menos texto y un tono más cercano a un turno real: las prisas, el apuro de parar, la maña del veterano. Eso me lo dan los años de jefe de almacén; a la IA se le había pasado.
-- **Rehacer lo afectado** fueron 55 llamadas más, 192 segundos y 0,0041 €: tres imágenes, la voz y los vídeos dos veces, y la prueba de los tests. Generar y rehacer suman 0,0172 €.
-- **Lo que no está medido:** el coste de los diez revisores de IA. No pasaron por el registro del proyecto, así que no entran en esos 0,0172 € ni tengo una cifra que dar.
+- **Rehacer lo afectado** fueron 61 llamadas más, 196 segundos y 0,0053 €: tres imágenes, la voz y los vídeos dos veces, y la prueba de los tests tres veces. Generar y rehacer suman 0,0184 €.
+- **Lo que no está medido:** el coste de los diez revisores de IA. No pasaron por el registro del proyecto, así que no entran en esos 0,0184 € ni tengo una cifra que dar.
 - **La voz final** la comprobé también transcribiéndola: dice lo mismo que el texto en las tres lecciones.
 
 Qué piezas se editaron y cuáles se regeneraron está en [revision.json](ejemplos/prevencion-riesgos-almacen/revision.json), y el detalle, en [docs/notas-pruebas.md](docs/notas-pruebas.md).
@@ -153,10 +153,10 @@ Los detalles y las cifras están en [docs/notas-pruebas.md](docs/notas-pruebas.m
 - **La respuesta correcta se delata por su longitud.**
   - Salía la más larga en 12 de 15 preguntas con Haiku y en 13 de 15 con Sonnet, aunque el prompt lo prohíbe.
   - No lo he resuelto con el modelo: el código marca las más claras y quien revisa las corrige. En el curso de ejemplo la correcta era la más larga en 11 de 15.
-  - Al corregirlo me pasé al otro lado: quedó como la más corta en 9 de 15, y eso también se adivina. Ninguna pregunta suelta llamaba la atención, así que ahora hay además un aviso para el conjunto. Salta con 8 de 15, que por azar pasaría como mucho un 3,5 % de las veces.
+  - Al corregirlo me pasé al otro lado: quedó como la más corta en 9 de 15, y eso también se adivina. Ya está repartido: la más larga en 4 y la más corta en 3. Ninguna pregunta suelta llamaba la atención, así que ahora hay además un aviso para el conjunto. Salta con 8 de 15, que por azar pasaría como mucho un 3,5 % de las veces.
 - **Los tests se aciertan sin leer la lección.**
-  - Di los tres tests del primer curso de ejemplo, ya corregidos, a otro modelo sin la lección: Haiku acertó las 15 preguntas, y Sonnet también. En el curso de ejemplo actual, después de la revisión, Haiku acierta 14. Al azar, acertar las 5 de un test pasa una vez de cada mil.
-  - Creo que el problema es de fondo: en prevención de riesgos, la opción correcta casi siempre es la conducta prudente, y eso se adivina. No lo tengo separado del todo, porque en esos tests corregidos la correcta era la más corta en 11 de 15 y pudo ayudar.
+  - Di los tres tests del primer curso de ejemplo, ya corregidos, a otro modelo sin la lección: Haiku acertó las 15 preguntas, y Sonnet también. En el curso de ejemplo actual, Haiku acertó 14 tras la revisión y las 15 después de equilibrar las longitudes. Al azar, acertar las 5 de un test pasa una vez de cada mil.
+  - Creo que el problema es de fondo: en prevención de riesgos, la opción correcta casi siempre es la conducta prudente, y eso se adivina. No lo tengo separado del todo, porque en esos tests corregidos la correcta era la más corta en 11 de 15 y pudo ayudar. En el ejemplo actual está repartida (la más larga en 4, la más corta en 3) y Haiku las acierta igual. Son 15 preguntas y una ejecución de cada: ni demuestra que el cambio mejore el test ni que lo empeore.
   - Regenerar los tests pidiendo preguntas que exijan haber leído la lección tampoco sirvió: otra vez 15 de 15.
   - Lo que sí hace la prueba es decírselo a quien revisa, con una cifra en vez de una impresión. Creo que lo que lo arreglaría son los documentos de la empresa (punto 3 de lo que haría después): sus normas concretas no se adivinan.
 - **Lo aprobado podía dejar de ser lo que aprobé.** Regenerar una pieza por la línea de órdenes no le quitaba el visto bueno, y se podía exportar algo que nadie había mirado. Lo encontré en una auditoría del proyecto; ahora la aprobación guarda una huella del contenido. El resto de lo que salió está en [docs/auditoria.md](docs/auditoria.md).

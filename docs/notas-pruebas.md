@@ -146,9 +146,20 @@ Generé «Prevención de riesgos en almacén» para operarios nuevos cuatro vece
 
 **Comprobaciones de los archivos finales.** Transcribí las tres narraciones con Whisper y coinciden con el texto. De los vídeos miré fotogramas repartidos. Rehacer lo afectado en las dos pasadas fueron 55 llamadas, 191,7 segundos y 0,0041 €.
 
-**Lo que no está medido.** Generar (0,0131 €) y rehacer (0,0041 €) suman 0,0172 €. El coste de los diez revisores de IA no está ahí: no pasaron por el registro de llamadas y no lo sé.
+**Lo que no está medido.** Generar (0,0131 €) y rehacer (0,0053 €, contando la prueba de abajo) suman 0,0184 €. El coste de los diez revisores de IA no está ahí: no pasaron por el registro de llamadas y no lo sé.
 
 **Lo que no cambió.** Otro modelo acierta 14 de las 15 preguntas sin leer las lecciones; antes de corregir acertaba las 15.
+
+**Longitud de las opciones.** Retoqué 16 opciones de 7 preguntas, sin cambiar cuál es la correcta, y volví a pasar la prueba con Haiku 5.5: 6 llamadas, 4,2 segundos y 0,0012 €.
+
+| | Antes | Después |
+|---|---|---|
+| La correcta es la más larga | 0 de 15 | 4 de 15 |
+| La correcta es la más corta | 9 de 15 | 3 de 15 |
+| Haiku acierta sin la lección | 14 de 15 | 15 de 15 |
+| Haiku acierta con la lección | 15 de 15 | 15 de 15 |
+
+El reparto ya no da pistas, pero la prueba no sale mejor: la pregunta 2.4, que antes fallaba sin la lección, ahora la acierta. Es una sola ejecución de 15 preguntas y un acierto arriba o abajo puede ser casualidad, así que no digo que el test haya mejorado ni empeorado.
 
 ## Curso ampliado, sin revisar (23 de diciembre de 2026)
 
