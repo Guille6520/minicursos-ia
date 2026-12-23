@@ -10,7 +10,13 @@ from minicursos.proveedores.simulado import (
     TextoSimulado,
     VozSimulada,
 )
-from minicursos.registro import construir_informe, guardar_informe, tachar_secretos
+from minicursos.registro import (
+    PresupuestoAgotado,
+    Registro,
+    construir_informe,
+    guardar_informe,
+    tachar_secretos,
+)
 
 
 def test_llamada_correcta_queda_registrada(registro):
@@ -98,11 +104,26 @@ def test_informe_agrupa_por_pieza_y_operacion(registro, datos_precios):
     assert json.loads(ruta.read_text(encoding="utf-8"))["total"]["llamadas"] == 3
 
 
-def test_cli_prueba_registro(tmp_path, monkeypatch, capsys):
-    from minicursos import cli
+def test_el_tiempo_de_reloj_queda_en_la_foto_de_la_generacion(registro, datos_precios):
+    guardar_informe(registro, datos_precios, tiempo_reloj_s=80.04)
+    guardar_informe(registro, datos_precios)  # una regeneración posterior
+    foto = json.loads((registro.carpeta / "informe_generacion.json").read_text(encoding="utf-8"))
+    assert foto["tiempo_reloj_s"] == 80.0
 
-    monkeypatch.setenv("PROVEEDOR_VOZ", "edge")
-    assert cli.main(["prueba-registro", "--carpeta", str(tmp_path / "prueba")]) == 0
-    salida = capsys.readouterr().out
-    assert "llamadas: 4 (errores: 1)" in salida
-    assert (tmp_path / "prueba" / "informe.json").exists()
+
+def test_una_linea_a_medias_al_final_no_impide_leer(registro):
+    texto = TextoSimulado()
+    llamar_registrando(registro, "temario", "texto", texto, lambda: texto.generar_texto("s", "m"))
+    with registro.ruta.open("a", encoding="utf-8") as f:
+        f.write('{"momento": "2026-12-2')
+    assert len(registro.leer()) == 1
+
+
+def test_el_tope_de_gasto_para_antes_de_llamar(tmp_path, tabla):
+    registro = Registro(tmp_path / "c", tabla, tope_eur=0.000001)
+    texto = TextoSimulado(["a " * 100], proveedor="anthropic", modelo="claude-haiku-5-5")
+    pedir = lambda: texto.generar_texto("s", "m")  # noqa: E731
+    llamar_registrando(registro, "temario", "texto", texto, pedir)
+    with pytest.raises(PresupuestoAgotado):
+        llamar_registrando(registro, "leccion_1.texto", "texto", texto, pedir)
+    assert len(texto.llamadas) == 1

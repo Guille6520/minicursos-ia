@@ -1,7 +1,7 @@
 # Precios oficiales que uso para estimar el coste de cada llamada.
 # Todos están en dólares, que es como los publican los proveedores.
 # Cada bloque dice de dónde sale el dato y cuándo lo consulté. Si un precio cambia,
-# se toca aquí y en el README, y en ningún otro sitio.
+# se toca aquí. El código solo lee este archivo; el README y docs/decisiones.md los citan.
 
 [cambio]
 # Tipo de referencia del BCE: 1 euro = 1,0704 dólares
