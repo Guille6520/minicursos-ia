@@ -146,6 +146,8 @@ Generé «Prevención de riesgos en almacén» para operarios nuevos cuatro vece
 
 **Comprobaciones de los archivos finales.** Transcribí las tres narraciones con Whisper y coinciden con el texto. De los vídeos miré fotogramas repartidos. Rehacer lo afectado en las dos pasadas fueron 55 llamadas, 191,7 segundos y 0,0041 €.
 
+**Lo que no está medido.** Generar (0,0131 €) y rehacer (0,0041 €) suman 0,0172 €. El coste de los diez revisores de IA no está ahí: no pasaron por el registro de llamadas y no lo sé.
+
 **Lo que no cambió.** Otro modelo acierta 14 de las 15 preguntas sin leer las lecciones; antes de corregir acertaba las 15.
 
 ## Curso ampliado, sin revisar (23 de diciembre de 2026)

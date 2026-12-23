@@ -1,6 +1,6 @@
 # Minicursos con IA y revisión humana
 
-Un minicurso de tres lecciones con texto, test, imágenes, voz y vídeo, generado en **menos de minuto y medio** por **0,01 €** y revisado por una persona en **media hora**. Lo hice pensando en equipos de formación que hoy tardan más de un mes en sacar un curso.
+Un minicurso de tres lecciones con texto, test, imágenes, voz y vídeo, generado en **menos de minuto y medio** por **0,01 €**. Después lo repasaron diez revisores de IA y, al final, lo revisé yo en **una media hora**, calculada a ojo. Lo hice pensando en equipos de formación que hoy tardan más de un mes en sacar un curso.
 
 Le doy un tema y un público, por ejemplo «Prevención de riesgos en almacén» para operarios nuevos, y me devuelve el temario, el texto de cada lección, un test con explicaciones, imágenes, narración y un vídeo por lección. Cada llamada a un modelo queda medida en tokens, segundos y euros.
 
@@ -10,7 +10,7 @@ Le doy un tema y un público, por ejemplo «Prevención de riesgos en almacén»
 
 Producir un curso de formación lleva más de un mes en muchas empresas: guion, revisión, locución, vídeo y montaje en la plataforma. Quería comprobar si se puede bajar a 24 horas sin perder el control de lo que se publica, y con el coste medido en lugar de estimado.
 
-El curso de ejemplo de este repositorio se generó entero en **80 segundos** y costó **0,0131 €** a precio de lista. Revisarlo me llevó **una media hora**.
+El curso de ejemplo de este repositorio se generó entero en **80 segundos** y costó **0,0131 €** a precio de lista, en una sola ejecución. Revisarlo me llevó **una media hora**, después de una primera pasada con revisores de IA que no está medida.
 
 **Conclusión:** generar el curso ya no es el cuello de botella, y eso está medido. Lo que decide si se llega a 24 horas es la revisión humana. La mía fue de una media hora, calculada a ojo y conociendo el proyecto; falta cronometrarla con una persona de formación.
 
@@ -61,7 +61,8 @@ Generé el curso de ejemplo de principio a fin con `minicursos todo` el 23 de di
 
 - **Primero, diez revisores de IA.** Cada uno miró una cosa: ortografía, prevención de riesgos, afirmaciones sin fuente, tests, imágenes, vídeos... Encontraron, por ejemplo, que el curso llamaba «incidente» a lo que es un accidente, y que un test daba por bueno retirar una carga a punto de caer cuando la lección dice que no se toca.
 - **Después, yo.** Revisé los textos, los tests y la voz en una media hora. Pedí explicaciones más cortas en los tests, diapositivas con menos texto y un tono más cercano a un turno real: las prisas, el apuro de parar, la maña del veterano. Eso me lo dan los años de jefe de almacén; a la IA se le había pasado.
-- **Rehacer lo afectado** fueron 55 llamadas más, 192 segundos y 0,0041 €: tres imágenes, la voz y los vídeos dos veces, y la prueba de los tests. Con la revisión incluida, el curso costó 0,0172 €.
+- **Rehacer lo afectado** fueron 55 llamadas más, 192 segundos y 0,0041 €: tres imágenes, la voz y los vídeos dos veces, y la prueba de los tests. Generar y rehacer suman 0,0172 €.
+- **Lo que no está medido:** el coste de los diez revisores de IA. No pasaron por el registro del proyecto, así que no entran en esos 0,0172 € ni tengo una cifra que dar.
 - **La voz final** la comprobé también transcribiéndola: dice lo mismo que el texto en las tres lecciones.
 
 Qué piezas se editaron y cuáles se regeneraron está en [revision.json](ejemplos/prevencion-riesgos-almacen/revision.json), y el detalle, en [docs/notas-pruebas.md](docs/notas-pruebas.md).
