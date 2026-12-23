@@ -4,7 +4,7 @@ Un minicurso de tres lecciones con texto, test, imágenes, voz y vídeo, generad
 
 Le doy un tema y un público, por ejemplo «Prevención de riesgos en almacén» para operarios nuevos, y me devuelve el temario, el texto de cada lección, un test con explicaciones, imágenes, narración y un vídeo por lección. Cada llamada a un modelo queda medida en tokens, segundos y euros.
 
-![Una lección del curso de ejemplo](docs/img/web-leccion.jpg)
+![Reviso una pieza en la app, la apruebo y abro la lección en la web](docs/img/recorrido.gif)
 
 ## Qué problema resuelve
 
@@ -187,7 +187,7 @@ Necesitas Python 3.11, [uv](https://docs.astral.sh/uv/) y ffmpeg (en Windows: `w
 ```powershell
 python -m uv sync
 copy .env.example .env    # y rellena ANTHROPIC_API_KEY, CLOUDFLARE_ACCOUNT_ID y CLOUDFLARE_API_TOKEN
-python -m uv run pytest   # 128 tests, sin red: los proveedores son simulados
+python -m uv run pytest   # 140 tests, sin red: los proveedores son simulados
 ```
 
 | Orden | Qué hace |
