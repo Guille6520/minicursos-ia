@@ -2,9 +2,17 @@
 [client]
 toolbarMode = "minimal"
 
+# Sin esto Streamlit escucha en toda la red: cualquiera de la misma wifi podría generar
+# cursos con mis claves o aprobar piezas
+[server]
+address = "localhost"
+
 [browser]
 gatherUsageStats = false
 
 [theme]
 base = "light"
-primaryColor = "#c98f00"
+primaryColor = "#0e5a6b"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#eef3f4"
+textColor = "#0b1f2a"

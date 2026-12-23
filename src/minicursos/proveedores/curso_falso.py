@@ -9,12 +9,16 @@ from __future__ import annotations
 import re
 
 from minicursos.esquemas import (
+    Caso,
+    Decision,
     Leccion,
     LeccionPlan,
+    Practica,
     Pregunta,
     RespuestasTest,
     Seccion,
     Temario,
+    Termino,
     TestLeccion,
 )
 
@@ -47,6 +51,7 @@ def leccion_falsa(numero: int) -> Leccion:
             Seccion(
                 titulo=f"Sección {i}", texto=_TEXTO_SECCION,
                 puntos_clave=["Comprueba el peso", "Despeja el camino"],
+                descripcion_imagen=f"Warehouse shelf number {i}, tidy and well lit",
             )
             for i in range(1, 5)
         ],
@@ -54,9 +59,36 @@ def leccion_falsa(numero: int) -> Leccion:
     )
 
 
+def practica_falsa(numero: int) -> Practica:
+    return Practica(
+        numero=numero,
+        caso=Caso(
+            situacion="Quedan diez minutos de turno y te piden mover un palé con el paso cortado.",
+            pregunta="¿Qué haces?",
+            decisiones=[
+                Decision(texto="Lo muevo deprisa", consecuencia="El palé roza la estantería.",
+                         adecuada=False),
+                Decision(texto="Despejo el paso", consecuencia="Tardas un minuto y llega entero.",
+                         adecuada=True),
+                Decision(texto="Lo dejo donde está", consecuencia="Alguien tropieza con él.",
+                         adecuada=False),
+            ],
+        ),
+        haz=["Comprueba el peso", "Despeja el camino"],
+        no_hagas=["No corras", "No cargues sin mirar"],
+        lista=["Mira el suelo", "Revisa los guantes", "Localiza la salida"],
+        pregunta_en_tu_centro=["¿Dónde está el punto de reunión?", "¿Quién lleva el botiquín?"],
+        terminos=[
+            Termino(termino="Palé", definicion="Plataforma sobre la que se apila la carga."),
+            Termino(termino="Muelle", definicion="Zona donde cargan y descargan los camiones."),
+        ],
+    )
+
+
 # La correcta se llama distinto para que el alumno simulado sepa encontrarla aunque
-# el orden de las opciones se baraje después
-OPCION_BUENA = "Opción buena"
+# el orden de las opciones se baraje después. Mide lo mismo que las otras, para que el modo
+# simulado no salte con el aviso de longitudes
+OPCION_BUENA = "Opción válida"
 
 
 def _opciones(correcta: int) -> list[str]:
@@ -91,6 +123,8 @@ def responder(sistema: str, mensaje: str, esquema: dict | None) -> str:
         return temario_falso(tema.group(1) if tema else "Curso de prueba").model_dump_json()
     if titulo == "Leccion":
         return leccion_falsa(numero).model_dump_json()
+    if titulo == "Practica":
+        return practica_falsa(numero).model_dump_json()
     if titulo == "TestLeccion":
         return test_falso(numero).model_dump_json()
     if titulo == "RespuestasTest":

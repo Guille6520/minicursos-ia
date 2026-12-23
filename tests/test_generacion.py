@@ -74,7 +74,7 @@ def test_curso_completo_simulado(tmp_path, registro):
     assert len(curso.lecciones) == 3
     assert [t.numero for t in curso.tests] == [1, 2, 3]
     # 1 temario + 3 lecciones + 3 tests
-    assert len(registro.leer()) == 7
+    assert len(registro.leer()) == 10  # temario, y texto, práctica y test por lección
     piezas = {x.pieza for x in registro.leer()}
     assert {"temario", "leccion_2.texto", "leccion_3.test"} <= piezas
 
@@ -93,7 +93,7 @@ def test_cli_generar_simulado(tmp_path, capsys):
     ]) == 0
     salida = capsys.readouterr().out
     assert "Lección 3" in salida
-    assert "llamadas: 13 (errores: 0)" in salida
+    assert "llamadas: 16 (errores: 0)" in salida
     assert (carpeta / "curso.json").exists()
     informe = json.loads((carpeta / "informe.json").read_text(encoding="utf-8"))
     assert informe["total"]["coste_usd"] > 0

@@ -49,6 +49,7 @@
         {
           "titulo": "Bienvenida y zonas de la nave",
           "texto": "Bienvenido al almacén. Antes de tocar nada, conviene saber dónde están los riesgos. En este curso veremos tres zonas: recepción, almacenaje y expedición. Cada una tiene sus peligros, y muchos se pueden ver venir. Por eso, si reconoces los riesgos desde el primer turno, trabajarás con más tranquilidad y menos sustos. En esta lección vamos a recorrer la nave zona por zona.",
+          "descripcion_imagen": "",
           "puntos_clave": [
             "Recepción, almacenaje y expedición",
             "Cada zona, sus riesgos"
@@ -57,6 +58,7 @@
         {
           "titulo": "Riesgos en recepción",
           "texto": "En recepción llega mucha mercancía en poco tiempo. Los camiones se descargan en la rampa, y ahí aparecen los atropellos, los golpes con palés y las caídas al bajar del remolque. Imagina que descargas una caja que pesa más de lo que parece y el suelo está mojado. Es una situación que te puedes encontrar. No empieces hasta que el suelo esté seco y el camión, bien inmovilizado. En los primeros turnos da apuro parar el ritmo, pero nadie te va a agradecer un parte de baja. Si algo no encaja, para y pide ayuda.",
+          "descripcion_imagen": "",
           "puntos_clave": [
             "Suelo seco",
             "Camión inmovilizado",
@@ -66,6 +68,7 @@
         {
           "titulo": "Riesgos en almacenaje",
           "texto": "En las estanterías el riesgo principal es la caída de material. Un palé mal colocado, una carga que sobresale o un producto apoyado sin sujetar pueden caer sobre quien pasa por debajo. Fíjate en los largueros, que son las barras horizontales que sujetan los palés, y en el peso máximo que indica cada nivel. Si ves algo torcido o dañado, no lo toques ni intentes arreglarlo tú. Avisa al encargado de turno y marca la zona como te hayan enseñado en la empresa. Mientras tanto, no te pongas debajo de esa zona.",
+          "descripcion_imagen": "",
           "puntos_clave": [
             "Mira hacia arriba",
             "¿Torcido o dañado? No lo toques",
@@ -75,6 +78,7 @@
         {
           "titulo": "Riesgos en expedición",
           "texto": "En expedición se junta todo: carretillas, peatones, pasillos estrechos y prisas por cargar el camión. Por eso hay que estar muy atento a las colisiones. Antes de cruzar, mira y escucha. Haz contacto visual con quien conduce y pasa solo cuando te haya visto y el paso esté libre. Y si no tienes formación ni autorización para una máquina, no te subas, aunque te pidan un favor rápido para mover un palé. Las reglas de prioridad y de velocidad las marca cada empresa, así que sigue las de tu centro desde el primer día, aunque en otro sitio te hayan enseñado otra cosa.",
+          "descripcion_imagen": "",
           "puntos_clave": [
             "Mira y escucha",
             "Que te vean antes de pasar",
@@ -84,6 +88,7 @@
         {
           "titulo": "Señales y cierre",
           "texto": "La instalación tiene señales de seguridad en paredes, suelos y estanterías. Un cartel amarillo advierte de un peligro. Una línea amarilla en el suelo, en cambio, suele marcar por dónde se pasa o dónde se deja el material. Las azules obligan a algo, por ejemplo llevar protección. Las verdes indican salidas y botiquines. Las rojas indican prohibición o señalan equipos contra incendios. La próxima vez que recorras la nave, localiza al menos tres señales y comprueba con alguien del turno que sabes qué significan. La próxima lección es Orden, señalización y zonas de paso.",
+          "descripcion_imagen": "",
           "puntos_clave": [
             "Amarillo: peligro. Azul: obligación",
             "Verde: salida o botiquín",
@@ -100,6 +105,7 @@
         {
           "titulo": "Por qué el orden importa",
           "texto": "En un almacén, muchos accidentes empiezan por algo pequeño: un palé mal colocado, una caja en el suelo o un cable cruzado en un pasillo. Antes de empezar a trabajar, mira por dónde vas a pasar. Si ves algo fuera de sitio en el suelo, retíralo si la empresa te lo permite y es seguro; si no, avisa. Si está en una estantería, no lo toques y avisa. El orden no es una tarea extra. Forma parte de tu trabajo.",
+          "descripcion_imagen": "",
           "puntos_clave": [
             "Algo pequeño también tumba",
             "Mira por dónde vas a pasar"
@@ -108,6 +114,7 @@
         {
           "titulo": "Pasillos y zonas de paso",
           "texto": "Los pasillos son para circular, no para almacenar. Si dejas una carretilla, un carro o un palé en medio, otra persona puede tropezar o chocar contigo sin verte. Por ejemplo, si estás preparando un pedido y dejas la transpaleta atravesada en el pasillo cinco minutos, alguien que pasa con otra carga no tendrá espacio para girar. Mantén libres las salidas, las vías de evacuación y el acceso a los extintores. Lo que cuenta como zona de paso y las distancias concretas las marca cada empresa en sus normas internas, así que síguelas.",
+          "descripcion_imagen": "",
           "puntos_clave": [
             "Pasillo: circular, no almacenar",
             "Salidas y extintores, siempre libres"
@@ -116,6 +123,7 @@
         {
           "titulo": "Señalización que tienes que reconocer",
           "texto": "Las marcas en el suelo, las señales en las estanterías y los carteles de zona restringida te dan información útil. Ya sabes que una línea en el suelo no es un cartel de peligro: suele separar por dónde se pasa y dónde se deja el material. Los carteles en la estantería indican carga máxima o alturas permitidas. Las zonas restringidas pueden tener acceso solo para personal autorizado. Si no sabes qué significa una marca, pregunta antes de entrar o de dejar material allí. El significado exacto de cada color y cada señal está en la documentación de tu empresa.",
+          "descripcion_imagen": "",
           "puntos_clave": [
             "Línea en el suelo: paso o material",
             "En estantería: carga máxima",
@@ -125,6 +133,7 @@
         {
           "titulo": "Deja tu zona libre al terminar",
           "texto": "Cuando acabes una tarea, antes de irte al siguiente punto, haz una revisión rápida. Mira el suelo a tu alrededor. Recoge flejes, que son las tiras que atan los palés, envoltorios, cajas vacías y herramientas. Comprueba que ninguna carga que hayas colocado tú quede apoyada de forma inestable en el borde de una estantería. Por ejemplo, si acabas de reponer un producto en su hueco, retira el cartón vacío y cierra la caja de herramientas antes de coger el siguiente pedido. Al final del turno, con el cansancio, es lo primero que apetece saltarse. Pero tarda un minuto y evita que otro compañero tropiece o pierda tiempo buscando algo.",
+          "descripcion_imagen": "",
           "puntos_clave": [
             "Mira el suelo antes de irte",
             "Fuera flejes y cartones",
@@ -134,6 +143,7 @@
         {
           "titulo": "Lo que viene después",
           "texto": "Hoy has visto cómo mantener el orden, reconocer las señales del almacén y dejar tu zona libre. En la próxima lección hablaremos de los equipos de protección y de cómo actuar ante incidencias. Antes de esa sesión, observa durante tu turno cómo están señalizados los pasillos y pregunta en tu turno qué zonas están restringidas.",
+          "descripcion_imagen": "",
           "puntos_clave": [
             "Orden, señales y zona libre",
             "Siguiente: protección e incidencias"
@@ -149,6 +159,7 @@
         {
           "titulo": "Revisa tu equipo antes de empezar",
           "texto": "Antes de fichar y de tocar ningún material, revisa tu equipo. Empieza por el calzado. La suela no debe estar despegada ni rota, y la puntera no debe tener golpes que la deformen. Sigue con los guantes. Si tienen cortes, agujeros o están muy gastados, cámbialos. Por último, mira el chaleco. Las bandas reflectantes deben verse bien y no deben estar rasgadas. Imagina que llegas a las seis de la mañana y tu guante tiene un corte en el pulgar. Puede parecer poca cosa, pero es justo donde agarras la caja. Si algo no está bien, no lo des por bueno. Pide el recambio antes de empezar, aunque te dé apuro el primer día. Un guante roto deja de protegerte justo donde más lo necesitas.",
+          "descripcion_imagen": "",
           "puntos_clave": [
             "Botas, guantes y chaleco",
             "¿Roto? Pide el recambio"
@@ -157,6 +168,7 @@
         {
           "titulo": "Cuando algo sale mal",
           "texto": "Un accidente es algo que ha causado daño, por pequeño que sea. Un casi accidente, lo que en muchas empresas llaman incidente, es algo que pudo causarlo y no lo causó. Por ejemplo, una carretilla que frena de golpe junto a ti, o una caja que casi cae desde una estantería mal cargada. Los dos se notifican. Aunque nadie haya salido herido, el aviso sirve para saber dónde hay que actuar antes de que pase algo peor. Si hay alguien herido, lo primero es pedir ayuda; el parte viene después. Sigue el procedimiento de la empresa. Avisa en el momento a tu encargado, o a quien lleve la prevención, y rellena el parte que te indique. Si no ha pasado nada, da pereza avisar. Pero ese frenazo es un aviso gratis que puede ahorrarle el golpe a otro. No intentes ocultarlo ni arreglarlo tú solo si no sabes hacerlo. Y no busques culpables: el parte sirve para corregir el sitio, no para castigar a nadie.",
+          "descripcion_imagen": "",
           "puntos_clave": [
             "Accidente: hubo daño",
             "Casi accidente: pudo haberlo",
@@ -166,6 +178,7 @@
         {
           "titulo": "Localiza los equipos de emergencia",
           "texto": "El primer día, camina por la nave con tu responsable y busca los equipos de emergencia. Localiza el botiquín, el extintor más cercano a tu zona y el pulsador de alarma. Después, localiza la salida de evacuación más próxima a tu puesto y comprueba que no esté bloqueada por palés ni carros. Fíjate también en el punto de encuentro que marca el plano de evacuación. Quédate con referencias que no se mueven, como un pilar, una puerta o las luces de emergencia. Los palés cambian de sitio, así que piensa también por dónde irías si ese paso estuviera cortado. Si suena la alarma, deja lo que tengas en la mano y sigue las indicaciones de quien dirija la evacuación. No vuelvas a por nada personal. Pregunta cualquier duda hoy, no durante una emergencia.",
+          "descripcion_imagen": "",
           "puntos_clave": [
             "Botiquín, extintor y pulsador",
             "Tu salida, siempre libre",
@@ -175,6 +188,7 @@
         {
           "titulo": "Lo que te llevas hoy",
           "texto": "Hoy has aprendido tres hábitos. Revisar tu equipo antes de empezar. Avisar de cada accidente y de cada casi accidente. Saber dónde están los equipos de emergencia y cuál es tu salida. Ninguno de los tres lleva mucho tiempo, y todos ayudan a prevenir accidentes o a reaccionar mejor. Verás a algún veterano saltarse pasos. No copies la maña sin preguntar: si dudas de cómo se hace en tu empresa, pregúntalo antes de ponerte a trabajar.",
+          "descripcion_imagen": "",
           "puntos_clave": [
             "Revisa tu equipo",
             "Avisa en el momento",
@@ -185,6 +199,7 @@
       "descripcion_imagen": "A pair of brown safety boots standing neatly on a low wooden shelf inside a plain open locker against a white wall. Clean bare concrete floor all around, bright soft daylight, simple uncluttered composition, no people, no text, close-up realistic photography."
     }
   ],
+  "practicas": [],
   "tests": [
     {
       "numero": 1,
@@ -198,29 +213,32 @@
             "Descargar deprisa para acabar antes de que el suelo se moje más"
           ],
           "correcta": 1,
-          "explicacion": "Mojado y con peso, el resbalón está servido. Esperar a que el suelo esté seco cuesta menos que una lesión."
+          "explicacion": "Mojado y con peso, el resbalón está servido. Esperar a que el suelo esté seco cuesta menos que una lesión.",
+          "seccion": null
         },
         {
           "enunciado": "Al revisar las estanterías, ves un larguero torcido y un palé con la carga que sobresale del nivel. ¿Qué debes hacer?",
           "opciones": [
-            "Recolocar tú la carga que sobresale para que quede alineada con el resto",
-            "Apuntalar tú el larguero torcido con lo que haya hasta que vengan",
+            "Recolocar tú la carga que sobresale para que quede alineada",
+            "Apuntalar tú el larguero con lo que haya hasta que vengan",
             "Avisar al encargado de turno, marcar la zona y no ponerte debajo",
-            "Retirar tú el palé de abajo para aliviar el peso y evitar que todo se caiga"
+            "Retirar tú el palé de abajo para que no se caiga todo"
           ],
           "correcta": 2,
-          "explicacion": "Una estantería dañada puede venirse abajo al moverle la carga. Tu parte es avisar y que nadie pase por debajo."
+          "explicacion": "Una estantería dañada puede venirse abajo al moverle la carga. Tu parte es avisar y que nadie pase por debajo.",
+          "seccion": null
         },
         {
           "enunciado": "Vas a cruzar el pasillo de expedición y oyes una carretilla acercarse, aunque no la ves. ¿Cuál es la forma correcta de cruzar?",
           "opciones": [
             "Cruzar rápido antes de que llegue, porque seguro que la carretilla frena al verte",
-            "Cruzar por la parte más estrecha del pasillo para estar el menor tiempo posible",
+            "Cruzar por la parte más estrecha para tardar lo menos posible",
             "Avisar a un compañero de que vas a cruzar y pasar sin detenerte a comprobar nada",
             "Mirar, escuchar y pasar solo cuando quien conduce te haya visto y haya paso"
           ],
           "correcta": 3,
-          "explicacion": "Que tú oigas la carretilla no quiere decir que te hayan visto. Pasa cuando estés seguro de las dos cosas: te han visto y hay paso."
+          "explicacion": "Que tú oigas la carretilla no quiere decir que te hayan visto. Pasa cuando estés seguro de las dos cosas: te han visto y hay paso.",
+          "seccion": null
         },
         {
           "enunciado": "Te incorporas a un nuevo centro y en tu anterior trabajo te enseñaron a cruzar y a circular de otra forma. ¿Qué criterio debes seguir?",
@@ -231,18 +249,20 @@
             "Fijarte en los compañeros más veteranos y copiar lo que ellos hagan, sin preguntar"
           ],
           "correcta": 0,
-          "explicacion": "Cada nave tiene sus recorridos y sus normas. Lo que en otro sitio funcionaba aquí puede cruzarte con una carretilla, y la maña de un veterano también."
+          "explicacion": "Cada nave tiene sus recorridos y sus normas. Lo que en otro sitio funcionaba aquí puede cruzarte con una carretilla, y la maña de un veterano también.",
+          "seccion": null
         },
         {
           "enunciado": "Recorres la instalación y encuentras una señal azul en una pared. ¿Qué indica?",
           "opciones": [
-            "Una obligación, por ejemplo llevar algún tipo de protección",
-            "Una zona de peligro que debes evitar mientras no esté señalizada otra cosa",
-            "La ubicación de un equipo contra incendios que debes conocer",
-            "Una salida de emergencia o un botiquín al que puedes acudir"
+            "Una obligación, por ejemplo llevar protección",
+            "Una zona de peligro que debes evitar",
+            "Un equipo contra incendios que debes conocer",
+            "Una salida de emergencia o un botiquín"
           ],
           "correcta": 0,
-          "explicacion": "Azul es obligación: casco, chaleco, botas o lo que indique el dibujo. El peligro va en amarillo."
+          "explicacion": "Azul es obligación: casco, chaleco, botas o lo que indique el dibujo. El peligro va en amarillo.",
+          "seccion": null
         }
       ]
     },
@@ -254,11 +274,12 @@
           "opciones": [
             "Pasar por encima con cuidado para no perder tiempo y avisar al acabar el turno",
             "Dejarla como está, porque no es tu zona y ya se ocupará quien la haya puesto ahí",
-            "Apartarla con el pie a un lado del pasillo y seguir el pedido sin comentarlo",
+            "Apartarla con el pie a un lado y seguir el pedido sin comentarlo",
             "Retirarla si te lo permiten y es seguro, y si no, avisar a tu responsable"
           ],
           "correcta": 3,
-          "explicacion": "Si pasas de largo, el siguiente se la come. Quítala si puedes hacerlo sin riesgo; si no, avisa."
+          "explicacion": "Si pasas de largo, el siguiente se la come. Quítala si puedes hacerlo sin riesgo; si no, avisa.",
+          "seccion": null
         },
         {
           "enunciado": "Estás preparando un pedido y necesitas dejar la transpaleta un momento mientras coges un producto de la estantería. ¿Qué debes hacer?",
@@ -269,7 +290,8 @@
             "Dejarla en el pasillo siempre que haya luz y no veas a nadie cerca"
           ],
           "correcta": 0,
-          "explicacion": "Cinco minutos bastan para que alguien venga cargado y no tenga por dónde pasar."
+          "explicacion": "Cinco minutos bastan para que alguien venga cargado y no tenga por dónde pasar.",
+          "seccion": null
         },
         {
           "enunciado": "Ves una línea amarilla pintada en el suelo junto a una zona de estanterías y no sabes exactamente qué significa. ¿Qué es lo correcto?",
@@ -280,18 +302,20 @@
             "Guiarte por lo que significaba una línea amarilla en tu anterior trabajo"
           ],
           "correcta": 1,
-          "explicacion": "En cada empresa las líneas pueden querer decir cosas distintas. Preguntar lleva diez segundos."
+          "explicacion": "En cada empresa las líneas pueden querer decir cosas distintas. Preguntar lleva diez segundos.",
+          "seccion": null
         },
         {
           "enunciado": "Acabas de reponer un producto en una estantería. ¿Qué haces antes de coger el siguiente pedido?",
           "opciones": [
-            "Dejar el cartón vacío junto a la estantería y retirarlo luego con los demás residuos",
-            "Pasar directamente al siguiente pedido y dejar el orden para el final del turno",
+            "Dejar el cartón vacío junto a la estantería y retirarlo luego",
+            "Pasar al siguiente pedido y dejar el orden para el final del turno",
             "Mirar el suelo, recoger cajas y herramientas y ver que la carga esté estable",
-            "Revisar solo la carga que acabas de colocar, sin fijarte en lo que quede en el suelo"
+            "Revisar solo la carga que acabas de colocar, sin mirar el suelo"
           ],
           "correcta": 2,
-          "explicacion": "El cartón que dejas en el suelo es el tropiezo del compañero que viene detrás."
+          "explicacion": "El cartón que dejas en el suelo es el tropiezo del compañero que viene detrás.",
+          "seccion": null
         },
         {
           "enunciado": "Durante el turno, un compañero deja una carga apoyada en el borde de una estantería, con aspecto de poder caerse. ¿Cuál es la actuación adecuada?",
@@ -302,7 +326,8 @@
             "Dejarla hasta el final del turno, porque lo más probable es que aguante"
           ],
           "correcta": 0,
-          "explicacion": "Si intentas cogerla, te puede caer encima. Avisa y que nadie pase por debajo hasta que lo arreglen."
+          "explicacion": "Si intentas cogerla, te puede caer encima. Avisa y que nadie pase por debajo hasta que lo arreglen.",
+          "seccion": null
         }
       ]
     },
@@ -318,7 +343,8 @@
             "Ponerle cinta adhesiva en el corte y ver al final de la jornada si aguanta"
           ],
           "correcta": 0,
-          "explicacion": "El corte está justo donde agarras la caja. Pedir otro guante lleva dos minutos."
+          "explicacion": "El corte está justo donde agarras la caja. Pedir otro guante lleva dos minutos.",
+          "seccion": null
         },
         {
           "enunciado": "Una carretilla frena de golpe a un metro de ti. No ha pasado nada, pero te has asustado. ¿Cómo debes actuar?",
@@ -329,29 +355,32 @@
             "Avisar en el momento y rellenar el parte que te indique la empresa"
           ],
           "correcta": 3,
-          "explicacion": "Si no ha pasado nada da pereza avisar, pero ese frenazo a un metro es el aviso gratis que puede evitar el golpe de mañana."
+          "explicacion": "Si no ha pasado nada da pereza avisar, pero ese frenazo a un metro es el aviso gratis que puede evitar el golpe de mañana.",
+          "seccion": null
         },
         {
           "enunciado": "Durante tu primer día en la nave, ¿qué tienes que hacer respecto a la salida de evacuación más próxima a tu puesto?",
           "opciones": [
-            "Mirarla en el plano de evacuación y esperar a un simulacro para ir hasta ella",
+            "Mirarla en el plano y esperar a un simulacro para ir hasta ella",
             "Localizarla, comprobar que está despejada y fijarte en qué hay cerca",
-            "Confiar en que la señalización del pasillo te llevará hasta ella si suena la alarma",
-            "Localizarla y dejar junto a ella tus cosas para tenerlas a mano en una emergencia"
+            "Confiar en que las señales te llevarán si suena la alarma",
+            "Localizarla y dejar allí tus cosas para tenerlas a mano"
           ],
           "correcta": 1,
-          "explicacion": "Con humo o sin luz no vas a ponerte a buscarla. Tienes que saber de antes dónde está y que se puede llegar."
+          "explicacion": "Con humo o sin luz no vas a ponerte a buscarla. Tienes que saber de antes dónde está y que se puede llegar.",
+          "seccion": null
         },
         {
           "enunciado": "Suena la alarma mientras estás preparando un pedido y tienes una caja en la mano. ¿Qué debes hacer?",
           "opciones": [
-            "Terminar de colocar la caja antes de salir, para no dejar el pedido a medias",
+            "Terminar de colocar la caja y salir después con los demás",
             "Salir corriendo por la primera puerta que veas, sin esperar las indicaciones de nadie",
             "Dejar la caja, seguir las indicaciones y no volver a por nada personal",
             "Pasar primero por la taquilla a recoger tus cosas y después ir al punto de encuentro"
           ],
           "correcta": 2,
-          "explicacion": "La caja y el móvil se recuperan. Seguir a quien dirige la evacuación evita que acabes en una salida cortada."
+          "explicacion": "La caja y el móvil se recuperan. Seguir a quien dirige la evacuación evita que acabes en una salida cortada.",
+          "seccion": null
         },
         {
           "enunciado": "Todavía no has empezado a trabajar en tu puesto y tienes dudas sobre cómo se notifican los accidentes en tu empresa. ¿Qué es lo más adecuado?",
@@ -362,7 +391,8 @@
             "Preguntar a un compañero, aunque no conozca bien el procedimiento"
           ],
           "correcta": 0,
-          "explicacion": "Cada empresa tiene su parte y su forma de avisar. Mejor saberlo antes de que haga falta."
+          "explicacion": "Cada empresa tiene su parte y su forma de avisar. Mejor saberlo antes de que haga falta.",
+          "seccion": null
         }
       ]
     }
@@ -376,32 +406,38 @@
         {
           "diapositiva": 0,
           "archivo": "leccion_1/audio/diapo_00.mp3",
-          "duracion_s": 4.728
+          "duracion_s": 4.728,
+          "frases": []
         },
         {
           "diapositiva": 1,
           "archivo": "leccion_1/audio/diapo_01.mp3",
-          "duracion_s": 26.256
+          "duracion_s": 26.256,
+          "frases": []
         },
         {
           "diapositiva": 2,
           "archivo": "leccion_1/audio/diapo_02.mp3",
-          "duracion_s": 33.6
+          "duracion_s": 33.6,
+          "frases": []
         },
         {
           "diapositiva": 3,
           "archivo": "leccion_1/audio/diapo_03.mp3",
-          "duracion_s": 32.592
+          "duracion_s": 32.592,
+          "frases": []
         },
         {
           "diapositiva": 4,
           "archivo": "leccion_1/audio/diapo_04.mp3",
-          "duracion_s": 35.616
+          "duracion_s": 35.616,
+          "frases": []
         },
         {
           "diapositiva": 5,
           "archivo": "leccion_1/audio/diapo_05.mp3",
-          "duracion_s": 38.352
+          "duracion_s": 38.352,
+          "frases": []
         }
       ],
       "pausa_s": 0.6,
@@ -416,32 +452,38 @@
         {
           "diapositiva": 0,
           "archivo": "leccion_2/audio/diapo_00.mp3",
-          "duracion_s": 5.088
+          "duracion_s": 5.088,
+          "frases": []
         },
         {
           "diapositiva": 1,
           "archivo": "leccion_2/audio/diapo_01.mp3",
-          "duracion_s": 28.44
+          "duracion_s": 28.44,
+          "frases": []
         },
         {
           "diapositiva": 2,
           "archivo": "leccion_2/audio/diapo_02.mp3",
-          "duracion_s": 32.712
+          "duracion_s": 32.712,
+          "frases": []
         },
         {
           "diapositiva": 3,
           "archivo": "leccion_2/audio/diapo_03.mp3",
-          "duracion_s": 34.8
+          "duracion_s": 34.8,
+          "frases": []
         },
         {
           "diapositiva": 4,
           "archivo": "leccion_2/audio/diapo_04.mp3",
-          "duracion_s": 39.672
+          "duracion_s": 39.672,
+          "frases": []
         },
         {
           "diapositiva": 5,
           "archivo": "leccion_2/audio/diapo_05.mp3",
-          "duracion_s": 19.416
+          "duracion_s": 19.416,
+          "frases": []
         }
       ],
       "pausa_s": 0.6,
@@ -456,27 +498,32 @@
         {
           "diapositiva": 0,
           "archivo": "leccion_3/audio/diapo_00.mp3",
-          "duracion_s": 5.736
+          "duracion_s": 5.736,
+          "frases": []
         },
         {
           "diapositiva": 1,
           "archivo": "leccion_3/audio/diapo_01.mp3",
-          "duracion_s": 47.904
+          "duracion_s": 47.904,
+          "frases": []
         },
         {
           "diapositiva": 2,
           "archivo": "leccion_3/audio/diapo_02.mp3",
-          "duracion_s": 58.2
+          "duracion_s": 58.2,
+          "frases": []
         },
         {
           "diapositiva": 3,
           "archivo": "leccion_3/audio/diapo_03.mp3",
-          "duracion_s": 47.352
+          "duracion_s": 47.352,
+          "frases": []
         },
         {
           "diapositiva": 4,
           "archivo": "leccion_3/audio/diapo_04.mp3",
-          "duracion_s": 30.048
+          "duracion_s": 30.048,
+          "frases": []
         }
       ],
       "pausa_s": 0.6,
@@ -518,7 +565,7 @@
     {
       "numero": 1,
       "modelo": "claude-haiku-5-5",
-      "huella": "7d4152a8e7eae2aa",
+      "huella": "87a05084f0f5a537",
       "sin_leccion": [
         1,
         2,
@@ -537,7 +584,7 @@
     {
       "numero": 2,
       "modelo": "claude-haiku-5-5",
-      "huella": "f619065fd90f2576",
+      "huella": "ffd4965d4e0b31d5",
       "sin_leccion": [
         3,
         0,
@@ -556,12 +603,12 @@
     {
       "numero": 3,
       "modelo": "claude-haiku-5-5",
-      "huella": "1cd022256ed5d4ed",
+      "huella": "300d640f8328dee5",
       "sin_leccion": [
         0,
         3,
         1,
-        1,
+        2,
         0
       ],
       "con_leccion": [

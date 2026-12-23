@@ -7,9 +7,11 @@
     uv run minicursos imagenes <carpeta> [--simulado]           # portada e imagen por lección
     uv run minicursos video <carpeta>                           # MP4 por lección con ffmpeg
     uv run minicursos todo --tema "..." --publico "..."       # todo lo anterior seguido
+    uv run minicursos continuar <carpeta>                       # termina un curso a medias
     uv run minicursos revisar                                   # app de revisión (Streamlit)
     uv run minicursos exportar <carpeta>                        # web, Moodle y SCORM de lo aprobado
-    uv run minicursos prueba-registro   # flujo simulado, sin red, para ver el informe
+    uv run minicursos exportar <carpeta> --vista-previa         # borrador sin aprobar
+    uv run minicursos observar <carpeta> [--html informe.html]  # tiempos, fallos y coste
     uv run minicursos informe <carpeta>  # rehace el informe.json de un curso
 """
 
@@ -18,27 +20,55 @@ from __future__ import annotations
 import argparse
 import json
 import sys
-import time
 from pathlib import Path
 
-from minicursos.calidad import aciertos, avisos_test
-from minicursos.config import cargar_ajustes, cargar_precios
+from minicursos.calidad import aciertos, avisos_curso, avisos_test
+from minicursos.config import Ajustes, cargar_ajustes, cargar_precios
+from minicursos.esquemas import Curso
 from minicursos.generacion.curso import cargar_curso, generar_texto_curso, nombre_carpeta
 from minicursos.generacion.imagenes import generar_imagenes_curso
 from minicursos.generacion.prueba_test import probar_tests_curso, prueba_vigente
 from minicursos.generacion.voz import generar_voz_curso
 from minicursos.precios import TablaPrecios
-from minicursos.proveedores.base import llamar_registrando
 from minicursos.proveedores.fabrica import (
-    MODELO_AURA,
     crear_imagen,
-    crear_proveedores,
     crear_revisor,
     crear_texto,
     crear_voz,
 )
-from minicursos.proveedores.simulado import ImagenSimulada, TextoSimulado, VozSimulada
-from minicursos.registro import Registro, guardar_informe
+from minicursos.registro import PresupuestoAgotado, Registro, guardar_informe
+
+
+def _registro(carpeta: Path, datos: dict, ajustes: Ajustes) -> Registro:
+    return Registro(carpeta, TablaPrecios(datos), ajustes.secretos(), ajustes.tope_gasto_eur)
+
+
+def _anotar_en_revision(carpeta: Path, curso: Curso, tipo: str) -> None:
+    """Rehacer piezas desde aquí cuenta igual que en la app: vuelven a pendiente."""
+    from minicursos.revision import (
+        ARCHIVO,
+        cargar_revision,
+        guardar_revision,
+        piezas_del_curso,
+        registrar_cambio,
+    )
+
+    if not (carpeta / ARCHIVO).exists():
+        return
+    revision = cargar_revision(carpeta)
+    for pieza in piezas_del_curso(curso):
+        if pieza.endswith(f".{tipo}"):
+            registrar_cambio(revision, pieza, curso, "regenerada")
+    guardar_revision(revision, carpeta)
+
+
+def _avisos(curso: Curso) -> None:
+    """Lo mismo que enseña la app a quien revisa."""
+    for test in curso.tests:
+        for aviso in avisos_test(test, prueba_vigente(curso, test.numero)):
+            print(f"    Aviso para la revisión, lección {test.numero}: {aviso}")
+    for aviso in avisos_curso(curso.tests):
+        print(f"    Aviso para la revisión, los tests: {aviso}")
 
 
 def _resumen(ruta_informe: Path) -> str:
@@ -57,59 +87,16 @@ def _resumen(ruta_informe: Path) -> str:
     return "\n".join(lineas)
 
 
-def prueba_registro(carpeta: Path) -> Path:
-    """Simula las llamadas de un curso de una lección con los precios de los modelos reales.
+def generar(
+    tema: str, publico: str, carpeta: Path | None, simulado: bool, rehacer: bool = False
+) -> Path:
+    from minicursos.generacion.lanzar import preparar_carpeta
 
-    Los textos son de mentira, pero el coste se calcula con las tarifas de los modelos
-    elegidos, así que sirve para ver el formato del informe sin gastar nada.
-    """
-    ajustes = cargar_ajustes()
-    datos = cargar_precios()
-    registro = Registro(carpeta, TablaPrecios(datos), ajustes.secretos())
-
-    texto = TextoSimulado(
-        respuestas=["palabra " * 550],
-        fallos_iniciales=1,
-        proveedor="anthropic",
-        modelo=ajustes.claude_modelo_borrador,
-    )
-    imagen = ImagenSimulada(proveedor="cloudflare", modelo=ajustes.modelo_imagen)
-    if ajustes.proveedor_voz == "cloudflare":
-        voz = VozSimulada(proveedor="cloudflare", modelo=MODELO_AURA)
-    else:
-        voz = VozSimulada(proveedor="edge", modelo=ajustes.voz_edge)
-
-    # El primer intento falla a propósito para que se vea cómo queda un error en el informe
-    for intento in (1, 2):
-        try:
-            llamar_registrando(
-                registro, "leccion_1.texto", "texto", texto,
-                lambda: texto.generar_texto("Eres un formador.", "Escribe la lección 1."),
-                intento=intento,
-            )
-            break
-        except RuntimeError:
-            continue
-
-    llamar_registrando(
-        registro, "leccion_1.imagen", "imagen", imagen,
-        lambda: imagen.generar_imagen("almacén ordenado"),
-    )
-    llamar_registrando(
-        registro, "leccion_1.voz", "voz", voz,
-        lambda: voz.generar_voz("x" * 2700),
-    )
-    return guardar_informe(registro, datos)
-
-
-def generar(tema: str, publico: str, carpeta: Path | None, simulado: bool) -> Path:
     ajustes = cargar_ajustes()
     datos = cargar_precios()
     carpeta = carpeta or ajustes.carpeta_salida / nombre_carpeta(tema)
-    carpeta.mkdir(parents=True, exist_ok=True)
-    # Cada generación empieza con su registro limpio; si quiero conservar uno, cambio de carpeta
-    (carpeta / "llamadas.jsonl").unlink(missing_ok=True)
-    registro = Registro(carpeta, TablaPrecios(datos), ajustes.secretos())
+    preparar_carpeta(carpeta, rehacer)
+    registro = _registro(carpeta, datos, ajustes)
 
     texto, texto_test = crear_texto(ajustes, simulado)
     curso = generar_texto_curso(tema, publico, carpeta, registro, texto, texto_test)
@@ -121,8 +108,7 @@ def generar(tema: str, publico: str, carpeta: Path | None, simulado: bool) -> Pa
             f"({leccion.palabras} palabras, {len(leccion.secciones)} secciones, "
             f"{len(test.preguntas)} preguntas)"
         )
-        for aviso in avisos_test(test, prueba_vigente(curso, test.numero)):
-            print(f"    Aviso para la revisión: {aviso}")
+    _avisos(curso)
     return guardar_informe(registro, datos)
 
 
@@ -130,7 +116,7 @@ def probar_test(carpeta: Path, simulado: bool) -> Path:
     ajustes = cargar_ajustes()
     datos = cargar_precios()
     curso = cargar_curso(carpeta)
-    registro = Registro(carpeta, TablaPrecios(datos), ajustes.secretos())
+    registro = _registro(carpeta, datos, ajustes)
     curso = probar_tests_curso(curso, carpeta, registro, crear_revisor(ajustes, simulado))
     for test in curso.tests:
         prueba = prueba_vigente(curso, test.numero)
@@ -140,8 +126,7 @@ def probar_test(carpeta: Path, simulado: bool) -> Path:
             f"{aciertos(test, prueba.sin_leccion)} de {total}; con la lección, "
             f"{aciertos(test, prueba.con_leccion)} de {total}"
         )
-        for aviso in avisos_test(test, prueba):
-            print(f"    Aviso para la revisión: {aviso}")
+    _avisos(curso)
     return guardar_informe(registro, datos)
 
 
@@ -150,10 +135,11 @@ def voz(carpeta: Path, simulado: bool) -> Path:
     datos = cargar_precios()
     curso = cargar_curso(carpeta)
     # El registro se añade al del texto: el informe es del curso entero
-    registro = Registro(carpeta, TablaPrecios(datos), ajustes.secretos())
+    registro = _registro(carpeta, datos, ajustes)
     proveedor = crear_voz(ajustes, simulado)
 
     curso = generar_voz_curso(curso, carpeta, registro, proveedor)
+    _anotar_en_revision(carpeta, curso, "voz")
     for a in curso.audios:
         print(
             f"  Lección {a.numero}: {a.archivo} ({a.duracion_s:.1f} s, "
@@ -166,9 +152,10 @@ def imagenes(carpeta: Path, simulado: bool) -> Path:
     ajustes = cargar_ajustes()
     datos = cargar_precios()
     curso = cargar_curso(carpeta)
-    registro = Registro(carpeta, TablaPrecios(datos), ajustes.secretos())
+    registro = _registro(carpeta, datos, ajustes)
     proveedor = crear_imagen(ajustes, simulado)
     curso = generar_imagenes_curso(curso, carpeta, registro, proveedor)
+    _anotar_en_revision(carpeta, curso, "imagen")
     for im in curso.imagenes:
         print(f"  {im.pieza}: {im.archivo} ({im.ancho}x{im.alto})")
     return guardar_informe(registro, datos)
@@ -180,47 +167,54 @@ def video(carpeta: Path) -> Path:
     ajustes = cargar_ajustes()
     datos = cargar_precios()
     curso = cargar_curso(carpeta)
-    registro = Registro(carpeta, TablaPrecios(datos), ajustes.secretos())
+    registro = _registro(carpeta, datos, ajustes)
     for ruta in generar_videos_curso(curso, carpeta, registro):
         print(f"  {ruta.relative_to(carpeta).as_posix()} ({duracion_video(ruta):.1f} s)")
+    _anotar_en_revision(carpeta, curso, "video")
     return guardar_informe(registro, datos)
 
 
 def todo(
-    tema: str, publico: str, carpeta: Path | None, simulado: bool, paralelo: bool = False
+    tema: str, publico: str, carpeta: Path | None, simulado: bool, en_serie: bool, rehacer: bool
 ) -> Path:
-    from minicursos.generacion.completo import generar_curso_completo
-    from minicursos.generacion.paralelo import generar_curso_paralelo
+    from minicursos.generacion.lanzar import generar_todo
 
     ajustes = cargar_ajustes()
-    datos = cargar_precios()
     carpeta = carpeta or ajustes.carpeta_salida / nombre_carpeta(tema)
-    carpeta.mkdir(parents=True, exist_ok=True)
-    (carpeta / "llamadas.jsonl").unlink(missing_ok=True)
-    registro = Registro(carpeta, TablaPrecios(datos), ajustes.secretos())
-    inicio = time.perf_counter()
-    generar = generar_curso_paralelo if paralelo else generar_curso_completo
-    curso = generar(
-        tema, publico, carpeta, registro, crear_proveedores(ajustes, simulado),
+    curso, reloj = generar_todo(
+        tema, publico, carpeta, ajustes, cargar_precios(), simulado, en_serie, rehacer,
         avisar=lambda paso: print(f"- {paso}...", flush=True),
     )
-    reloj = time.perf_counter() - inicio
     print(f"Curso: {curso.temario.titulo} en {carpeta}")
-    ruta = guardar_informe(registro, datos)
-    # El informe suma latencias; aquí apunto además el tiempo de reloj de principio a fin
-    informe = json.loads(ruta.read_text(encoding="utf-8"))
-    informe["tiempo_reloj_s"] = round(reloj, 1)
-    ruta.write_text(json.dumps(informe, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"Tiempo de reloj: {reloj / 60:.1f} min")
-    return ruta
+    _avisos(curso)
+    return carpeta / "informe.json"
 
 
-def exportar(carpeta: Path) -> int:
-    from minicursos.exportar import NadaQueExportar
+def observar(carpeta: Path, html: Path | None) -> int:
+    from minicursos.observabilidad import pagina_html, texto_resumen
+    from minicursos.registro import leer_llamadas
+
+    llamadas = leer_llamadas(carpeta)
+    if not llamadas:
+        print(f"No hay llamadas registradas en {carpeta}", file=sys.stderr)
+        return 1
+    print(texto_resumen(llamadas))
+    if html:
+        html.write_text(pagina_html(f"Generación de {carpeta.name}", llamadas), encoding="utf-8")
+        print(f"\nInforme: {html}")
+    return 0
+
+
+def exportar(carpeta: Path, solo_vista_previa: bool = False) -> int:
+    from minicursos.exportar import NadaQueExportar, vista_previa
     from minicursos.exportar import exportar as exportar_curso
     from minicursos.revision import cargar_revision
 
     try:
+        if solo_vista_previa:
+            print(f"Borrador sin revisar: {vista_previa(cargar_curso(carpeta), carpeta)}")
+            return 0
         r = exportar_curso(cargar_curso(carpeta), carpeta, cargar_revision(carpeta))
     except NadaQueExportar as e:
         print(e, file=sys.stderr)
@@ -245,7 +239,10 @@ def revisar() -> int:
     return subprocess.call([sys.executable, "-m", "streamlit", "run", str(app)], cwd=RAIZ)
 
 
-def main(argv: list[str] | None = None) -> int:
+REHACER = "genera aunque en la carpeta haya piezas aprobadas, que se pierden"
+
+
+def _ejecutar(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="minicursos")
     sub = parser.add_subparsers(dest="orden", required=True)
 
@@ -254,6 +251,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--publico", required=True)
     p.add_argument("--carpeta", type=Path, default=None)
     p.add_argument("--simulado", action="store_true", help="sin red: respuestas de prueba")
+    p.add_argument("--rehacer", action="store_true", help=REHACER)
 
     p = sub.add_parser("probar-test", help="otro modelo responde el test, sin y con la lección")
     p.add_argument("carpeta", type=Path)
@@ -275,17 +273,22 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--publico", required=True)
     p.add_argument("--carpeta", type=Path, default=None)
     p.add_argument("--simulado", action="store_true", help="sin red: respuestas de prueba")
-    p.add_argument(
-        "--paralelo", action="store_true", help="adelanta lo que no espera a nada (prueba)"
-    )
+    p.add_argument("--en-serie", action="store_true", help="de una en una, sin adelantar nada")
+    p.add_argument("--rehacer", action="store_true", help=REHACER)
+
+    p = sub.add_parser("continuar", help="termina un curso a medias sin repetir lo hecho")
+    p.add_argument("carpeta", type=Path)
+    p.add_argument("--simulado", action="store_true", help="sin red: respuestas de prueba")
 
     sub.add_parser("revisar", help="abre la app de revisión en el navegador")
 
     p = sub.add_parser("exportar", help="exporta lo aprobado: web, Moodle XML y SCORM 1.2")
     p.add_argument("carpeta", type=Path)
+    p.add_argument("--vista-previa", action="store_true", help="todo, con aviso de borrador")
 
-    p = sub.add_parser("prueba-registro", help="flujo simulado sin red para ver el informe")
-    p.add_argument("--carpeta", type=Path, default=Path("salida/prueba-registro"))
+    p = sub.add_parser("observar", help="tiempos, fallos, coste y cuellos de botella")
+    p.add_argument("carpeta", type=Path)
+    p.add_argument("--html", type=Path, default=None, help="guarda también un informe en HTML")
 
     p = sub.add_parser("informe", help="rehace el informe.json de un curso")
     p.add_argument("carpeta", type=Path)
@@ -293,7 +296,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     if args.orden == "generar":
-        ruta = generar(args.tema, args.publico, args.carpeta, args.simulado)
+        ruta = generar(args.tema, args.publico, args.carpeta, args.simulado, args.rehacer)
     elif args.orden == "probar-test":
         ruta = probar_test(args.carpeta, args.simulado)
     elif args.orden == "voz":
@@ -303,15 +306,20 @@ def main(argv: list[str] | None = None) -> int:
     elif args.orden == "video":
         ruta = video(args.carpeta)
     elif args.orden == "todo":
-        ruta = todo(args.tema, args.publico, args.carpeta, args.simulado, args.paralelo)
+        ruta = todo(
+            args.tema, args.publico, args.carpeta, args.simulado, args.en_serie, args.rehacer
+        )
+    elif args.orden == "continuar":
+        from minicursos.generacion.lanzar import continuar
+
+        continuar(args.carpeta, cargar_ajustes(), cargar_precios(), args.simulado)
+        ruta = args.carpeta / "informe.json"
     elif args.orden == "revisar":
         return revisar()
     elif args.orden == "exportar":
-        return exportar(args.carpeta)
-    elif args.orden == "prueba-registro":
-        # Empiezo de cero para que el informe no acumule pruebas anteriores
-        (args.carpeta / "llamadas.jsonl").unlink(missing_ok=True)
-        ruta = prueba_registro(args.carpeta)
+        return exportar(args.carpeta, args.vista_previa)
+    elif args.orden == "observar":
+        return observar(args.carpeta, args.html)
     else:
         if not (args.carpeta / "llamadas.jsonl").exists():
             print(f"No hay llamadas.jsonl en {args.carpeta}", file=sys.stderr)
@@ -321,6 +329,15 @@ def main(argv: list[str] | None = None) -> int:
 
     print(_resumen(ruta))
     return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    try:
+        return _ejecutar(argv)
+    except PresupuestoAgotado as e:
+        # No es un fallo del programa: basta con el mensaje, sin la traza
+        print(e, file=sys.stderr)
+        return 1
 
 
 if __name__ == "__main__":

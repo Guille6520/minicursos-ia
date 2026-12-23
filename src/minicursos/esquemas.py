@@ -9,6 +9,8 @@ del vídeo: su texto es lo que se narra y sus puntos clave lo que se ve en panta
 
 from __future__ import annotations
 
+from typing import Annotated
+
 from pydantic import BaseModel, Field, field_validator, model_validator
 
 NUM_LECCIONES = 3
@@ -34,6 +36,7 @@ class Temario(BaseModel):
         min_length=NUM_LECCIONES, max_length=NUM_LECCIONES
     )
     descripcion_portada: str = Field(
+        min_length=20,
         description="Descripción en inglés de la imagen de portada, para un modelo de imagen"
     )
 
@@ -48,6 +51,12 @@ class Temario(BaseModel):
 class Seccion(BaseModel):
     titulo: str = Field(min_length=3, max_length=80)
     texto: str = Field(description="Texto de la sección, pensado para leerse en voz alta")
+    # Opcional para que los cursos generados antes de tener una imagen por sección se
+    # sigan abriendo
+    descripcion_imagen: str = Field(
+        default="",
+        description="Descripción en inglés de la imagen de esta sección, para un modelo de imagen",
+    )
     puntos_clave: list[str] = Field(
         min_length=2, max_length=4,
         description="Frases cortas para la diapositiva, de 90 caracteres como mucho",
@@ -66,7 +75,10 @@ class Leccion(BaseModel):
     numero: int = Field(ge=1, le=NUM_LECCIONES)
     titulo: str = Field(min_length=3, max_length=120)
     secciones: list[Seccion] = Field(min_length=3, max_length=5)
+    # Con la descripción vacía, el modelo de imagen se inventa cualquier cosa: en una prueba
+    # salieron dos personas en un tren
     descripcion_imagen: str = Field(
+        min_length=20,
         description="Descripción en inglés de la imagen de la lección, para un modelo de imagen"
     )
 
@@ -88,12 +100,65 @@ class Leccion(BaseModel):
         return self
 
 
+class Decision(BaseModel):
+    texto: str = Field(min_length=5, max_length=160, description="Lo que haría el alumno")
+    consecuencia: str = Field(
+        min_length=10, max_length=280,
+        description="Qué pasa después si lo hace, contado como una escena y no como un sermón",
+    )
+    adecuada: bool
+
+
+class Caso(BaseModel):
+    """Una situación del puesto en la que hay que decidir. No puntúa: es para equivocarse
+    sin consecuencias antes del test."""
+
+    situacion: str = Field(min_length=40, max_length=500)
+    pregunta: str = Field(min_length=5, max_length=140)
+    decisiones: list[Decision] = Field(min_length=3, max_length=3)
+
+    @model_validator(mode="after")
+    def una_adecuada(self) -> Caso:
+        if sum(d.adecuada for d in self.decisiones) != 1:
+            raise ValueError("tiene que haber exactamente una decisión adecuada")
+        return self
+
+
+class Termino(BaseModel):
+    termino: str = Field(min_length=2, max_length=40)
+    definicion: str = Field(min_length=10, max_length=220)
+
+
+FraseCorta = Annotated[str, Field(min_length=3, max_length=130)]
+
+
+class Practica(BaseModel):
+    """Lo que convierte la lección en algo que se usa en el puesto."""
+
+    numero: int = Field(ge=1, le=NUM_LECCIONES)
+    caso: Caso
+    haz: list[FraseCorta] = Field(min_length=2, max_length=3)
+    no_hagas: list[FraseCorta] = Field(min_length=2, max_length=3)
+    lista: list[FraseCorta] = Field(
+        min_length=3, max_length=5, description="Comprobaciones para el puesto, con verbo"
+    )
+    pregunta_en_tu_centro: list[FraseCorta] = Field(
+        min_length=2, max_length=3,
+        description="Preguntas que hacer al encargado porque dependen de cada empresa",
+    )
+    terminos: list[Termino] = Field(min_length=2, max_length=4)
+
+
 class Pregunta(BaseModel):
     enunciado: str = Field(min_length=10)
     opciones: list[str] = Field(min_length=4, max_length=4)
     correcta: int = Field(ge=0, le=3, description="Índice (0 a 3) de la opción correcta")
     explicacion: str = Field(
-        min_length=10, description="Por qué la correcta es correcta y por qué fallan las demás"
+        min_length=10, description="Por qué la correcta es correcta, en una o dos frases"
+    )
+    seccion: int | None = Field(
+        default=None, ge=1, le=5,
+        description="Número de la sección de la lección donde está la respuesta, desde 1",
     )
 
     @field_validator("opciones")
@@ -155,10 +220,19 @@ class Diapositiva(BaseModel):
     narracion: str
 
 
+class Frase(BaseModel):
+    """Una frase de la narración y cuándo se oye, contando desde el inicio de su pista."""
+
+    texto: str
+    inicio_s: float
+    fin_s: float
+
+
 class Pista(BaseModel):
     diapositiva: int
     archivo: str = Field(description="Ruta relativa a la carpeta del curso")
     duracion_s: float
+    frases: list[Frase] = []
 
 
 class AudioLeccion(BaseModel):
@@ -172,7 +246,7 @@ class AudioLeccion(BaseModel):
 
 
 class Imagen(BaseModel):
-    pieza: str = Field(description='"portada" o "leccion_N"')
+    pieza: str = Field(description='"portada", "leccion_N" o "leccion_N_seccion_M"')
     archivo: str = Field(description="Ruta relativa a la carpeta del curso")
     prompt: str
     ancho: int
@@ -184,6 +258,7 @@ class Curso(BaseModel):
     publico: str
     temario: Temario | None = None
     lecciones: list[Leccion] = []
+    practicas: list[Practica] = []
     tests: list[TestLeccion] = []
     audios: list[AudioLeccion] = []
     imagenes: list[Imagen] = []
@@ -192,6 +267,18 @@ class Curso(BaseModel):
 
     def imagen(self, pieza: str) -> Imagen | None:
         return next((x for x in self.imagenes if x.pieza == pieza), None)
+
+    def imagenes_leccion(self, numero: int) -> list[Imagen]:
+        """La de la lección primero y después las de sus secciones."""
+        base = f"leccion_{numero}"
+        return sorted(
+            (x for x in self.imagenes
+             if x.pieza == base or x.pieza.startswith(f"{base}_seccion_")),
+            key=lambda x: x.pieza,
+        )
+
+    def practica(self, numero: int) -> Practica | None:
+        return next((x for x in self.practicas if x.numero == numero), None)
 
     def prueba_test(self, numero: int) -> PruebaTest | None:
         return next((x for x in self.pruebas_test if x.numero == numero), None)

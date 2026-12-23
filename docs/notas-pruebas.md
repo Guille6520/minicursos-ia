@@ -105,7 +105,7 @@ Di los tres tests del curso de ejemplo, tal como quedaron tras la revisión, a o
 | Sonnet 5.5 | 15 de 15 | 15 de 15 | 6 | 8,2 | 0,0229 € |
 
 - Los dos modelos eligieron exactamente las mismas opciones.
-- Ninguna de esas preguntas tenía ya la correcta delatada por la longitud: las había corregido en la revisión. Aun así se aciertan, porque la opción correcta es la conducta prudente.
+- Ninguna de esas preguntas saltaba ya con el aviso de longitud: las había corregido en la revisión. Pensé que se acertaban solo porque la opción correcta es la conducta prudente. El 23 de diciembre conté las longitudes y vi que la correcta era la más corta en 11 de 15, así que la longitud también pudo ayudar.
 - Regeneré los tres tests con esta indicación: «Haz preguntas que solo pueda acertar quien haya leído esta lección: sobre los pasos, el orden, los criterios y los ejemplos concretos que da el texto». Las preguntas citaban más el texto, pero Haiku volvió a acertar 15 de 15 sin la lección. Además, 5 de las 15 volvieron a tener la correcta como la opción más larga. Regenerar y volver a probar costó 0,0043 € y 32 segundos.
 
 ## Generación en paralelo (21 de diciembre de 2026)
@@ -133,7 +133,7 @@ Generé «Prevención de riesgos en almacén» para operarios nuevos cuatro vece
 - La lección 1 decía que una carga mal puesta en la estantería no se toca, y el test 2 daba por bueno retirarla.
 - El rojo se explicaba solo como «equipos contra incendios». También es prohibición ([RD 485/1997](https://www.boe.es/buscar/act.php?id=BOE-A-1997-8668)).
 - Frases sin fuente, como «la mayoría de los accidentes...» o «es la zona donde más colisiones se producen».
-- La correcta era la opción más larga en 11 de 15 preguntas, aunque el aviso del código solo saltaba en 4. Ahora no lo es en ninguna.
+- La correcta era la opción más larga en 11 de 15 preguntas, aunque el aviso del código solo saltaba en 4. Después quedó como la más corta en 9 de 15 (10 contando un empate), y eso no lo vi hasta mirar el conjunto.
 - Tres imágenes. En la de la lección 2, un banco estorbaba el acceso al extintor.
 
 **Segunda pasada: la mía**, de una media hora, sobre los textos, los tests y la voz. No la cronometré. Lo que pedí:
@@ -144,6 +144,41 @@ Generé «Prevención de riesgos en almacén» para operarios nuevos cuatro vece
 - Diapositivas con ganchos cortos en vez de un segundo resumen.
 - Hablar del turno real (prisas, cansancio, veteranos que se saltan pasos) y no mandar siempre a «tu responsable».
 
-**Comprobaciones de los archivos finales.** Transcribí las tres narraciones con Whisper y coinciden con el texto. De los vídeos miré fotogramas repartidos. Rehacer lo afectado en las dos pasadas fueron 55 llamadas, 191,7 segundos y 0,0041 €.
+**Imágenes y vídeos.** Las 4 imágenes y los 3 vídeos los revisé el 23 de diciembre de 2026 y los di por buenos, sin cambios. No lo cronometré: la media hora de arriba es solo de textos, tests y voz.
+
+**Comprobaciones de los archivos finales.** Transcribí las tres narraciones con Whisper y coinciden con el texto. Rehacer lo afectado en las dos pasadas fueron 55 llamadas, 191,7 segundos y 0,0041 €.
+
+**Lo que no está medido.** Generar (0,0131 €) y rehacer (0,0053 €, contando la prueba de abajo) suman 0,0184 €. El coste de los diez revisores de IA no está ahí: no pasaron por el registro de llamadas y no lo sé.
 
 **Lo que no cambió.** Otro modelo acierta 14 de las 15 preguntas sin leer las lecciones; antes de corregir acertaba las 15.
+
+**Longitud de las opciones.** Retoqué 16 opciones de 7 preguntas, sin cambiar cuál es la correcta, y volví a pasar la prueba con Haiku 5.5: 6 llamadas, 4,2 segundos y 0,0012 €.
+
+| | Antes | Después |
+|---|---|---|
+| La correcta es la más larga | 0 de 15 | 4 de 15 |
+| La correcta es la más corta | 9 de 15 | 3 de 15 |
+| Haiku acierta sin la lección | 14 de 15 | 15 de 15 |
+| Haiku acierta con la lección | 15 de 15 | 15 de 15 |
+
+El reparto ya no da pistas, pero la prueba no sale mejor: la pregunta 2.4, que antes fallaba sin la lección, ahora la acierta. Es una sola ejecución de 15 preguntas y un acierto arriba o abajo puede ser casualidad, así que no digo que el test haya mejorado ni empeorado.
+
+## Curso ampliado, sin revisar (23 de diciembre de 2026)
+
+`minicursos todo` con el mismo tema, ya con práctica, una imagen por sección y vídeo con movimiento. Los datos están en [medidas-curso-ampliado](medidas-curso-ampliado).
+
+| Pieza | Llamadas | Segundos | Coste |
+|---|---|---|---|
+| Temario, 3 lecciones y 3 tests | 7 | 70,64 | 0,00773 € |
+| 3 prácticas | 3 | 20,85 | 0,00246 € |
+| Prueba de los 3 tests | 6 | 5,28 | 0,00109 € |
+| Narración (5.653 caracteres) | 15 | 53,79 | 0 € |
+| 16 imágenes | 16 | 35,90 | 0,00947 € a precio de lista |
+| 3 vídeos | 3 | 83,81 | 0 € |
+| **Total** | **50** | **270,28** | **0,0207 €** |
+
+- 88,8 segundos de reloj y ningún reintento.
+- Una imagen salió con dos personas en un tren, porque su descripción llegó vacía, y otra con una señal de salida inventada. Rehíce las dos.
+- En un caso práctico, la decisión buena era dejar una caja en el suelo. Lo rehíce y añadí la regla al prompt.
+- Otro modelo acierta 14 de las 15 preguntas sin leer las lecciones.
+- Es un borrador: no lo ha revisado una persona, y por eso no está en `ejemplos/`.

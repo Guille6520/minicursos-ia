@@ -6,11 +6,14 @@ from pathlib import Path
 import pytest
 from streamlit.testing.v1 import AppTest
 
+from minicursos import cli
+from minicursos.calidad import avisos_curso
 from minicursos.config import cargar_precios
-from minicursos.generacion.curso import generar_texto_curso
+from minicursos.generacion.curso import cargar_curso, generar_texto_curso, guardar_curso
 from minicursos.generacion.imagenes import generar_imagenes_curso
+from minicursos.generacion.paralelo import generar_curso_paralelo
 from minicursos.generacion.voz import generar_voz_curso
-from minicursos.precios import TablaPrecios
+from minicursos.precios import TablaPrecios, Uso
 from minicursos.proveedores import curso_falso
 from minicursos.proveedores.simulado import ImagenSimulada, TextoSimulado, VozSimulada
 from minicursos.registro import Registro, guardar_informe
@@ -43,17 +46,22 @@ def abrir() -> AppTest:
     return at
 
 
+def ir(at: AppTest, pieza: str) -> None:
+    at.button(key=f"ir_{pieza}").click().run()
+    assert not at.exception, at.exception
+
+
 def revision(carpeta: Path) -> dict:
     return json.loads((carpeta / "revision.json").read_text(encoding="utf-8"))["piezas"]
 
 
-def test_la_app_enseña_el_curso_y_el_coste(salida):
+def test_la_app_muestra_el_curso_y_el_coste(salida):
     at = abrir()
     assert at.toggle(key="simulado").value is True  # sin claves arranca en simulado
     assert at.title[0].value == curso_falso.temario_falso("Tema de prueba").titulo
-    assert at.metric[0].value == "0 de 14"  # sin vídeos: 2 + 3 x 4 piezas
+    assert "0 de 17" in at.get("progress")[0].proto.text  # sin vídeos: 2 + 3 x 5 piezas
     assert [t.label for t in at.tabs] == [
-        "Temario y portada", "Lección 1", "Lección 2", "Lección 3", "Coste y tiempo"
+        "Revisar", "Ver y exportar", "Observabilidad"
     ]
     assert len(at.dataframe) >= 2
 
@@ -63,13 +71,17 @@ def test_aprobar_y_devolver_a_pendiente(salida):
     at.button(key="aprobar_temario").click().run()
     assert not at.exception
     assert revision(salida)["temario"]["estado"] == "aprobada"
-    assert at.metric[0].value == "1 de 14"
+    assert "1 de 17" in at.get("progress")[0].proto.text
+    # Al aprobar pasa sola a la siguiente
+    assert at.session_state["pieza"] == "portada.imagen"
+    ir(at, "temario")
     at.button(key="pendiente_temario").click().run()
     assert revision(salida)["temario"]["estado"] == "pendiente"
 
 
 def test_editar_leccion_valida_y_desactualiza_la_voz(salida):
     at = abrir()
+    ir(at, "leccion_1.texto")
     at.toggle(key="editar_leccion_1.texto").set_value(True).run()
     # Un texto demasiado corto no se guarda
     at.text_area(key="sx_leccion_1.texto_0").input("Corto.")
@@ -81,6 +93,7 @@ def test_editar_leccion_valida_y_desactualiza_la_voz(salida):
 
     # Cambiar solo el título sí se guarda, y la voz pasa a desactualizada
     at = abrir()
+    ir(at, "leccion_1.texto")
     at.toggle(key="editar_leccion_1.texto").set_value(True).run()
     at.text_input(key="st_leccion_1.texto_0").input("Título corregido a mano")
     next(b for b in at.button if b.label == "Guardar lección").click().run()
@@ -88,12 +101,14 @@ def test_editar_leccion_valida_y_desactualiza_la_voz(salida):
     estados = revision(salida)
     assert estados["leccion_1.texto"]["editada_a_mano"] is True
     assert estados["leccion_1.voz"]["desactualizada"] is True
-    assert at.button(key="aprobar_leccion_1.voz").disabled
     assert at.toggle(key="editar_leccion_1.texto").value is False
+    ir(at, "leccion_1.voz")
+    assert at.button(key="aprobar_leccion_1.voz").disabled
 
 
 def test_regenerar_una_imagen_en_simulado(salida):
     at = abrir()
+    ir(at, "leccion_2.imagen")
     at.button(key="regenerar_leccion_2.imagen").click().run()
     assert not at.exception
     assert revision(salida)["leccion_2.imagen"]["regeneraciones"] == 1
@@ -101,8 +116,23 @@ def test_regenerar_una_imagen_en_simulado(salida):
     assert sum('"leccion_2.imagen"' in x for x in llamadas) == 2
 
 
+def test_regenerar_desde_la_app_cuenta_para_el_tope(salida, monkeypatch):
+    registro = Registro(salida, TablaPrecios(cargar_precios()))
+    with registro.medir("temario", "texto", "anthropic", "claude-haiku-5-5") as m:
+        m.uso = Uso(tokens_salida=100_000)
+    antes = len(registro.leer())
+    monkeypatch.setenv("TOPE_GASTO_EUR", str(registro.gastado_eur / 2))
+    at = abrir()
+    ir(at, "portada.imagen")
+    at.button(key="regenerar_portada.imagen").click().run()
+    assert not at.exception
+    assert any("sube TOPE_GASTO_EUR en el .env" in e.value for e in at.error)
+    assert len(registro.leer()) == antes
+
+
 def test_darle_el_test_a_otro_modelo(salida):
     at = abrir()
+    ir(at, "leccion_1.test")
     assert any("Ningún otro modelo" in x.value for x in at.info)
     at.button(key="probar_leccion_1.test").click().run()
     assert not at.exception, at.exception
@@ -112,3 +142,112 @@ def test_darle_el_test_a_otro_modelo(salida):
     llamadas = (salida / "llamadas.jsonl").read_text(encoding="utf-8")
     assert "leccion_1.prueba_test" in llamadas
     assert revision(salida)["leccion_1.test"]["estado"] == "pendiente"
+
+
+def test_todas_las_piezas_se_abren_y_se_editan(salida):
+    at = abrir()
+    for boton in [b.key for b in at.button if b.key and b.key.startswith("ir_")]:
+        pieza = boton.removeprefix("ir_")
+        ir(at, pieza)
+        if any(t.key == f"editar_{pieza}" for t in at.toggle):
+            at.toggle(key=f"editar_{pieza}").set_value(True).run()
+            assert not at.exception, (pieza, at.exception)
+
+
+def test_guardar_la_practica_sin_cambios_la_deja_igual(salida):
+    antes = json.loads((salida / "curso.json").read_text(encoding="utf-8"))["practicas"]
+    at = abrir()
+    ir(at, "leccion_1.practica")
+    at.toggle(key="editar_leccion_1.practica").set_value(True).run()
+    next(b for b in at.button if b.label == "Guardar práctica").click().run()
+    assert not at.exception and not at.error
+    assert json.loads((salida / "curso.json").read_text(encoding="utf-8"))["practicas"] == antes
+
+
+def test_el_cronometro_se_guarda(salida):
+    at = abrir()
+    at.button(key="cronometro").click().run()
+    at.button(key="cronometro").click().run()
+    datos = json.loads((salida / "revision.json").read_text(encoding="utf-8"))
+    assert len(datos["sesiones"]) == 1 and datos["sesiones"][0]["fin"]
+
+
+def test_el_patron_de_longitudes_sale_igual_en_la_app_y_en_las_ordenes(salida, capsys):
+    curso = cargar_curso(salida)
+    for t in curso.tests:
+        for p in t.preguntas:
+            p.opciones = [
+                o if i == p.correcta else f"{o}, más larga" for i, o in enumerate(p.opciones)
+            ]
+    guardar_curso(curso, salida)
+    (aviso,) = avisos_curso(curso.tests)
+    assert "en 15 de 15" in aviso
+
+    at = abrir()
+    ir(at, "leccion_1.test")
+    # Una vez en el test que se revisa y otra antes de exportar
+    assert sum(aviso in x.value for x in at.warning) == 2
+    cli.main(["probar-test", str(salida), "--simulado"])
+    assert aviso in capsys.readouterr().out
+
+
+def generar_desde_la_app(at: AppTest) -> None:
+    next(x for x in at.text_input if x.label == "Tema").input("Otro tema")
+    next(x for x in at.text_input if x.label == "Público").input("operarios nuevos")
+    next(b for b in at.button if b.label.startswith("Generar (")).click().run()
+
+
+def test_la_app_genera_en_paralelo(salida, monkeypatch):
+    usados = []
+
+    def espia(*args, **kwargs):
+        usados.append("paralelo")
+        return generar_curso_paralelo(*args, **kwargs)
+
+    def en_serie(*args, **kwargs):
+        raise AssertionError("la app no tiene que generar en serie")
+
+    monkeypatch.setattr("minicursos.generacion.lanzar.generar_curso_paralelo", espia)
+    monkeypatch.setattr("minicursos.generacion.lanzar.generar_curso_completo", en_serie)
+    monkeypatch.setattr(
+        "minicursos.video.montar_video",
+        lambda capas, duraciones, audio, salida: salida.write_bytes(b"video"),
+    )
+    at = abrir()
+    generar_desde_la_app(at)
+    assert not at.exception, at.exception
+    assert usados == ["paralelo"]
+    # Ya había otro curso: tiene que quedarse abierto el nuevo
+    assert at.session_state["curso_elegido"] == salida.parent / "otro-tema"
+    curso = cargar_curso(salida.parent / "otro-tema")
+    assert len(curso.lecciones) == 3 and len(curso.videos) == 3
+
+
+def test_un_fallo_a_medias_se_ve_en_la_app(salida, monkeypatch):
+    def falla(*args, **kwargs):
+        raise RuntimeError("corte de red en la voz")
+
+    monkeypatch.setattr("minicursos.generacion.paralelo.generar_voz_leccion", falla)
+    at = abrir()
+    generar_desde_la_app(at)
+    assert not at.exception, at.exception
+    assert at.status[0].state == "error"
+    # Se ve por dónde iba, qué ha pasado y cómo seguir sin pagar otra vez lo hecho
+    assert any("Texto de la lección 1" in x.value for x in at.markdown)
+    assert any("corte de red en la voz" in x.value for x in at.error)
+    assert any("minicursos continuar" in x.value for x in at.info)
+    assert (salida.parent / "otro-tema/curso.json").exists()
+
+
+@pytest.mark.parametrize(("segundos", "texto"), [
+    (88.8, "Generar (alrededor de un minuto y medio)"),
+    (31, "Generar (alrededor de medio minuto)"),
+    (150, "Generar (alrededor de 2 minutos y medio)"),
+    (None, "Generar"),
+])
+def test_el_tiempo_del_boton_sale_de_la_medida(salida, monkeypatch, segundos, texto):
+    medida = salida.parent / "medida.json"
+    if segundos:
+        medida.write_text(json.dumps({"tiempo_reloj_s": segundos}), encoding="utf-8")
+    monkeypatch.setattr("minicursos.config.RUTA_MEDIDA", medida)
+    assert any(b.label == texto for b in abrir().button)

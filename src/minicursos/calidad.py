@@ -3,6 +3,8 @@
 No bloquean la generación: son pistas para quien revisa. El caso que me encontré al
 probar con modelos reales es que la opción correcta suele ser la más larga, y eso
 regala la respuesta. Ni Haiku 5.5 ni Sonnet 5.5 lo evitan aunque el prompt lo pida.
+Al corregirlo a mano me pasé al otro lado, y la correcta quedó como la más corta. Mirando
+las preguntas de una en una no se nota; se ve en el conjunto, y por eso hay dos avisos.
 
 Los avisos de la prueba con otro modelo (generacion/prueba_test.py) van aquí también,
 para que la línea de comandos y la app enseñen exactamente lo mismo.
@@ -10,20 +12,69 @@ para que la línea de comandos y la app enseñen exactamente lo mismo.
 
 from __future__ import annotations
 
+from math import comb
+
 from minicursos.esquemas import Pregunta, PruebaTest, TestLeccion
 
-# La correcta se marca si mide un 25 % más que la media de las otras tres
+# La correcta se marca si mide 1,25 veces la media de las otras tres, o si la media de las
+# otras mide 1,25 veces lo que ella
 UMBRAL_LONGITUD = 1.25
+
+# Cuánto me arriesgo a avisar de un patrón que solo es casualidad, en cada sentido
+FALSA_ALARMA = 0.025
+
+
+def _largo_correcta_y_otras(p: Pregunta) -> tuple[int, list[int]]:
+    largos = [len(o) for o in p.opciones]
+    return largos[p.correcta], [x for i, x in enumerate(largos) if i != p.correcta]
 
 
 def correcta_destaca_por_longitud(p: Pregunta) -> bool:
-    largos = [len(o) for o in p.opciones]
-    correcta = largos[p.correcta]
-    otras = [x for i, x in enumerate(largos) if i != p.correcta]
-    return correcta == max(largos) and correcta > UMBRAL_LONGITUD * (sum(otras) / len(otras))
+    correcta, otras = _largo_correcta_y_otras(p)
+    return correcta >= max(otras) and correcta > UMBRAL_LONGITUD * (sum(otras) / len(otras))
+
+
+def correcta_destaca_por_corta(p: Pregunta) -> bool:
+    correcta, otras = _largo_correcta_y_otras(p)
+    return correcta <= min(otras) and correcta * UMBRAL_LONGITUD < sum(otras) / len(otras)
+
+
+def veces_mas_larga_y_mas_corta(tests: list[TestLeccion]) -> tuple[int, int]:
+    """En cuántas preguntas la correcta es la más larga y en cuántas la más corta. Los empates
+    no cuentan: si otra opción mide lo mismo, la longitud no señala a la correcta."""
+    medidas = [_largo_correcta_y_otras(p) for t in tests for p in t.preguntas]
+    return sum(c > max(o) for c, o in medidas), sum(c < min(o) for c, o in medidas)
+
+
+def corte_del_patron(preguntas: int) -> int:
+    """A partir de cuántas veces deja de parecer casualidad.
+
+    Con cuatro opciones, la correcta es la más larga una de cada cuatro veces por azar.
+    Devuelve la primera cantidad que por azar sale menos de FALSA_ALARMA: 8 de 15.
+    """
+    probabilidad = 0.0
+    for k in range(preguntas, -1, -1):
+        probabilidad += comb(preguntas, k) * 0.25**k * 0.75 ** (preguntas - k)
+        if probabilidad >= FALSA_ALARMA:
+            return k + 1
+    return 0
+
+
+def avisos_curso(tests: list[TestLeccion]) -> list[str]:
+    """Patrones que solo se ven mirando todos los tests a la vez."""
+    total = sum(len(t.preguntas) for t in tests)
+    largas, cortas = veces_mas_larga_y_mas_corta(tests)
+    return [
+        f"en {veces} de {total} preguntas la correcta es la opción más {cual}: se puede "
+        "acertar sin leer (por azar serían unas "
+        f"{total / 4:.0f})"
+        for veces, cual in ((largas, "larga"), (cortas, "corta"))
+        if total and veces >= corte_del_patron(total)
+    ]
 
 
 AVISO_LONGITUD = "la opción correcta es bastante más larga que las demás y puede dar la respuesta"
+AVISO_CORTA = "la opción correcta es bastante más corta que las demás y puede dar la respuesta"
 AVISO_SIN_LECCION = "otro modelo la acertó sin leer la lección: puede ser demasiado obvia"
 AVISO_CON_LECCION = (
     "otro modelo la falló con la lección delante: revisa si es ambigua o si la clave está bien"
@@ -54,6 +105,8 @@ def avisos_pregunta(test: TestLeccion, i: int, prueba: PruebaTest | None = None)
     avisos = []
     if correcta_destaca_por_longitud(p):
         avisos.append(AVISO_LONGITUD)
+    if correcta_destaca_por_corta(p):
+        avisos.append(AVISO_CORTA)
     if prueba is not None:
         if prueba.sin_leccion[i] == p.correcta and not todo_se_acierta_sin_leccion(test, prueba):
             avisos.append(AVISO_SIN_LECCION)

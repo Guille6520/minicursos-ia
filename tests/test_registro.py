@@ -1,6 +1,7 @@
 import json
 
 import pytest
+from pydantic import ValidationError
 
 from minicursos.precios import PrecioDesconocido
 from minicursos.proveedores.base import llamar_registrando
@@ -10,7 +11,13 @@ from minicursos.proveedores.simulado import (
     TextoSimulado,
     VozSimulada,
 )
-from minicursos.registro import construir_informe, guardar_informe, tachar_secretos
+from minicursos.registro import (
+    PresupuestoAgotado,
+    Registro,
+    construir_informe,
+    guardar_informe,
+    tachar_secretos,
+)
 
 
 def test_llamada_correcta_queda_registrada(registro):
@@ -98,11 +105,84 @@ def test_informe_agrupa_por_pieza_y_operacion(registro, datos_precios):
     assert json.loads(ruta.read_text(encoding="utf-8"))["total"]["llamadas"] == 3
 
 
-def test_cli_prueba_registro(tmp_path, monkeypatch, capsys):
-    from minicursos import cli
+def test_el_tiempo_de_reloj_queda_en_la_foto_de_la_generacion(registro, datos_precios):
+    guardar_informe(registro, datos_precios, tiempo_reloj_s=80.04)
+    guardar_informe(registro, datos_precios)  # una regeneración posterior
+    foto = json.loads((registro.carpeta / "informe_generacion.json").read_text(encoding="utf-8"))
+    assert foto["tiempo_reloj_s"] == 80.0
 
-    monkeypatch.setenv("PROVEEDOR_VOZ", "edge")
-    assert cli.main(["prueba-registro", "--carpeta", str(tmp_path / "prueba")]) == 0
-    salida = capsys.readouterr().out
-    assert "llamadas: 4 (errores: 1)" in salida
-    assert (tmp_path / "prueba" / "informe.json").exists()
+
+def test_una_linea_a_medias_al_final_no_impide_leer(registro):
+    texto = TextoSimulado()
+    llamar_registrando(registro, "temario", "texto", texto, lambda: texto.generar_texto("s", "m"))
+    with registro.ruta.open("a", encoding="utf-8") as f:
+        f.write('{"momento": "2026-12-2')
+    assert len(registro.leer()) == 1
+
+
+@pytest.mark.parametrize("cortada", [
+    b'{"momento": "2026-12-2',
+    # Cortada en medio de una o con tilde: ni siquiera es texto válido
+    '{"momento": "2026-12-23", "error": "sin conexi\u00f3'.encode()[:-1],
+])
+def test_despues_de_una_linea_a_medias_se_puede_seguir_escribiendo(registro, tabla, cortada):
+    texto = TextoSimulado()
+    pedir = lambda: texto.generar_texto("s", "m")  # noqa: E731
+    llamar_registrando(registro, "temario", "texto", texto, pedir)
+    with registro.ruta.open("ab") as f:
+        f.write(cortada)
+
+    otro = Registro(registro.carpeta, tabla)
+    assert [x.pieza for x in otro.leer()] == ["temario"]
+    llamar_registrando(otro, "leccion_1.texto", "texto", texto, pedir)
+    llamar_registrando(otro, "leccion_2.texto", "texto", texto, pedir)
+    assert [x.pieza for x in otro.leer()] == ["temario", "leccion_1.texto", "leccion_2.texto"]
+
+
+def test_una_llamada_entera_sin_salto_de_linea_no_se_pierde(registro, tabla):
+    texto = TextoSimulado()
+    pedir = lambda: texto.generar_texto("s", "m")  # noqa: E731
+    llamar_registrando(registro, "temario", "texto", texto, pedir)
+    registro.ruta.write_bytes(registro.ruta.read_bytes().rstrip())
+    llamar_registrando(Registro(registro.carpeta, tabla), "portada", "texto", texto, pedir)
+    assert [x.pieza for x in registro.leer()] == ["temario", "portada"]
+
+
+def test_una_linea_rota_en_medio_se_ve(registro):
+    texto = TextoSimulado()
+    pedir = lambda: texto.generar_texto("s", "m")  # noqa: E731
+    llamar_registrando(registro, "temario", "texto", texto, pedir)
+    buena = registro.ruta.read_bytes()
+    registro.ruta.write_bytes(b"rota\n" + buena)
+    with pytest.raises(ValidationError):
+        registro.leer()
+
+
+def test_el_tope_de_gasto_para_antes_de_llamar(tmp_path, tabla):
+    registro = Registro(tmp_path / "c", tabla, tope_eur=0.000001)
+    texto = TextoSimulado(["a " * 100], proveedor="anthropic", modelo="claude-haiku-5-5")
+    pedir = lambda: texto.generar_texto("s", "m")  # noqa: E731
+    llamar_registrando(registro, "temario", "texto", texto, pedir)
+    with pytest.raises(PresupuestoAgotado):
+        llamar_registrando(registro, "leccion_1.texto", "texto", texto, pedir)
+    assert len(texto.llamadas) == 1
+
+
+def test_el_tope_cuenta_lo_gastado_en_ejecuciones_anteriores(tmp_path, tabla):
+    texto = TextoSimulado(["a " * 100], proveedor="anthropic", modelo="claude-haiku-5-5")
+    pedir = lambda: texto.generar_texto("s", "m")  # noqa: E731
+    primera = Registro(tmp_path / "c", tabla)
+    llamar_registrando(primera, "temario", "texto", texto, pedir)
+
+    # Cada ejecución cabe por separado, pero las dos juntas no
+    tope = primera.gastado_eur * 1.5
+    segunda = Registro(tmp_path / "c", tabla, tope_eur=tope)
+    assert segunda.gastado_eur == primera.gastado_eur
+    llamar_registrando(segunda, "leccion_1.texto", "texto", texto, pedir)
+    with pytest.raises(PresupuestoAgotado, match=r"sube TOPE_GASTO_EUR en el \.env"):
+        llamar_registrando(
+            Registro(tmp_path / "c", tabla, tope_eur=tope), "leccion_2.texto", "texto", texto, pedir
+        )
+    assert len(texto.llamadas) == 2
+    # Otro curso empieza de cero
+    assert Registro(tmp_path / "otro", tabla, tope_eur=tope).gastado_eur == 0

@@ -63,13 +63,13 @@
     <shuffleanswers>true</shuffleanswers>
     <answernumbering>abc</answernumbering>
     <answer fraction="0" format="html">
-      <text>Recolocar tú la carga que sobresale para que quede alineada con el resto</text>
+      <text>Recolocar tú la carga que sobresale para que quede alineada</text>
       <feedback format="html">
         <text />
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text>Apuntalar tú el larguero torcido con lo que haya hasta que vengan</text>
+      <text>Apuntalar tú el larguero con lo que haya hasta que vengan</text>
       <feedback format="html">
         <text />
       </feedback>
@@ -81,7 +81,7 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text>Retirar tú el palé de abajo para aliviar el peso y evitar que todo se caiga</text>
+      <text>Retirar tú el palé de abajo para que no se caiga todo</text>
       <feedback format="html">
         <text />
       </feedback>
@@ -110,7 +110,7 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text>Cruzar por la parte más estrecha del pasillo para estar el menor tiempo posible</text>
+      <text>Cruzar por la parte más estrecha para tardar lo menos posible</text>
       <feedback format="html">
         <text />
       </feedback>
@@ -186,25 +186,25 @@
     <shuffleanswers>true</shuffleanswers>
     <answernumbering>abc</answernumbering>
     <answer fraction="100" format="html">
-      <text>Una obligación, por ejemplo llevar algún tipo de protección</text>
+      <text>Una obligación, por ejemplo llevar protección</text>
       <feedback format="html">
         <text />
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text>Una zona de peligro que debes evitar mientras no esté señalizada otra cosa</text>
+      <text>Una zona de peligro que debes evitar</text>
       <feedback format="html">
         <text />
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text>La ubicación de un equipo contra incendios que debes conocer</text>
+      <text>Un equipo contra incendios que debes conocer</text>
       <feedback format="html">
         <text />
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text>Una salida de emergencia o un botiquín al que puedes acudir</text>
+      <text>Una salida de emergencia o un botiquín</text>
       <feedback format="html">
         <text />
       </feedback>
@@ -244,7 +244,7 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text>Apartarla con el pie a un lado del pasillo y seguir el pedido sin comentarlo</text>
+      <text>Apartarla con el pie a un lado y seguir el pedido sin comentarlo</text>
       <feedback format="html">
         <text />
       </feedback>
@@ -355,13 +355,13 @@
     <shuffleanswers>true</shuffleanswers>
     <answernumbering>abc</answernumbering>
     <answer fraction="0" format="html">
-      <text>Dejar el cartón vacío junto a la estantería y retirarlo luego con los demás residuos</text>
+      <text>Dejar el cartón vacío junto a la estantería y retirarlo luego</text>
       <feedback format="html">
         <text />
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text>Pasar directamente al siguiente pedido y dejar el orden para el final del turno</text>
+      <text>Pasar al siguiente pedido y dejar el orden para el final del turno</text>
       <feedback format="html">
         <text />
       </feedback>
@@ -373,7 +373,7 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text>Revisar solo la carga que acabas de colocar, sin fijarte en lo que quede en el suelo</text>
+      <text>Revisar solo la carga que acabas de colocar, sin mirar el suelo</text>
       <feedback format="html">
         <text />
       </feedback>
@@ -524,7 +524,7 @@
     <shuffleanswers>true</shuffleanswers>
     <answernumbering>abc</answernumbering>
     <answer fraction="0" format="html">
-      <text>Mirarla en el plano de evacuación y esperar a un simulacro para ir hasta ella</text>
+      <text>Mirarla en el plano y esperar a un simulacro para ir hasta ella</text>
       <feedback format="html">
         <text />
       </feedback>
@@ -536,13 +536,13 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text>Confiar en que la señalización del pasillo te llevará hasta ella si suena la alarma</text>
+      <text>Confiar en que las señales te llevarán si suena la alarma</text>
       <feedback format="html">
         <text />
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text>Localizarla y dejar junto a ella tus cosas para tenerlas a mano en una emergencia</text>
+      <text>Localizarla y dejar allí tus cosas para tenerlas a mano</text>
       <feedback format="html">
         <text />
       </feedback>
@@ -565,7 +565,7 @@
     <shuffleanswers>true</shuffleanswers>
     <answernumbering>abc</answernumbering>
     <answer fraction="0" format="html">
-      <text>Terminar de colocar la caja antes de salir, para no dejar el pedido a medias</text>
+      <text>Terminar de colocar la caja y salir después con los demás</text>
       <feedback format="html">
         <text />
       </feedback>
