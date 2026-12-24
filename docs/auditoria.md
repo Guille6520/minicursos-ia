@@ -40,7 +40,7 @@ No había subtítulos, el resultado de cada pregunta se veía solo por el color,
 
 ## Lo que queda
 
-- Probar el paquete SCORM en un LMS real.
+- Probar el paquete SCORM en otro LMS. En Moodle 5.3.2 ya está probado: [notas de pruebas](notas-pruebas.md).
 - Probar las trazas contra un colector de OpenTelemetry real.
 - El curso de ejemplo publicado es anterior a la práctica y a las imágenes por sección. Lo exporté con la web nueva sin cambiar su contenido.
 - El `curso.json` del ejemplo no se puede volver a exportar desde `ejemplos/`, porque ahí solo están los archivos que usa la web.
