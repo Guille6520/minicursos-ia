@@ -127,7 +127,10 @@
     });
     video.addEventListener("ended", function () { mio().segundo = 0; guardar(); });
     if (mio().segundo > 5) {
-      video.addEventListener("loadedmetadata", function () { video.currentTime = mio().segundo; });
+      var retomar = function () { video.currentTime = mio().segundo; };
+      // Con el vídeo en caché, sus datos llegan antes que este archivo y el evento ya ha pasado
+      if (video.readyState >= 1) retomar();
+      else video.addEventListener("loadedmetadata", retomar);
     }
   }
 
