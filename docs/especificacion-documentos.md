@@ -1,6 +1,6 @@
 # Especificación: cursos a partir de documentos propios
 
-Borrador del 24 de diciembre de 2026, pendiente de aprobar. Hasta entonces no escribo código.
+Escrita el 24 de diciembre de 2026 y aprobada el 30. Hechas las etapas 1 y 2 del orden de trabajo, probadas solo en modo simulado.
 
 ## Qué cambia
 
