@@ -6,6 +6,8 @@ toolbarMode = "minimal"
 # cursos con mis claves o aprobar piezas
 [server]
 address = "localhost"
+# MB por archivo: el mismo límite que documentos.py
+maxUploadSize = 20
 
 [browser]
 gatherUsageStats = false

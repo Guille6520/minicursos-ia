@@ -26,6 +26,7 @@ from xml.etree import ElementTree as ET
 from minicursos.archivos import dentro_del_curso
 from minicursos.esquemas import AudioLeccion, Curso, Leccion, Practica, TestLeccion
 from minicursos.generacion.curso import nombre_carpeta
+from minicursos.normas import Norma
 from minicursos.revision import Revision, aprobacion_vigente, piezas_del_curso
 from minicursos.subtitulos import frases_leccion, inicio_de_cada_seccion, webvtt
 
@@ -112,7 +113,19 @@ def _lista(elementos: list[str], clase: str = "") -> str:
     return f"<ul{atributo}>" + "".join(f"<li>{escape(x)}</li>" for x in elementos) + "</ul>"
 
 
-def _html_test(test: TestLeccion, secciones: list[str]) -> str:
+def _fuentes(normas: list[Norma]) -> str:
+    """De qué documento sale lo que se acaba de leer. Vacío en un curso sin documentos."""
+    if not normas:
+        return ""
+    filas = "".join(
+        "<li>" + (f"<q>{escape(n.cita)}</q>" if n.cita else f"<span>{escape(n.que)}</span>")
+        + f"<cite>{escape(n.origen)}</cite></li>"
+        for n in normas
+    )
+    return f'<details class="fuentes"><summary>De dónde sale</summary><ul>{filas}</ul></details>'
+
+
+def _html_test(test: TestLeccion, secciones: list[str], curso: Curso) -> str:
     preguntas = []
     for i, p in enumerate(test.preguntas):
         opciones = "".join(
@@ -127,7 +140,8 @@ def _html_test(test: TestLeccion, secciones: list[str]) -> str:
         )
         preguntas.append(
             f'<fieldset class="pregunta"><legend>{escape(p.enunciado)}</legend>{opciones}'
-            f'<div class="explicacion" hidden><p>{escape(p.explicacion)}</p>{repasa}</div>'
+            f'<div class="explicacion" hidden><p>{escape(p.explicacion)}</p>{repasa}'
+            f"{_fuentes(curso.normas_de([p.norma]))}</div>"
             "</fieldset>"
         )
     return (
@@ -242,13 +256,14 @@ def _html_leccion(web: _Web, x: Leccion, anterior: int | None, siguiente: int | 
         secciones.append(
             f'<section class="seccion{" con-imagen" if foto else ""}" id="seccion-{i}">'
             f"<div><h2>{escape(s.titulo)}</h2><p>{escape(s.texto)}</p>"
-            f'{_lista(s.puntos_clave, "puntos")}</div>{foto}</section>'
+            f'{_lista(s.puntos_clave, "puntos")}{_fuentes(web.curso.normas_de(s.normas))}</div>'
+            f"{foto}</section>"
         )
     partes.append(f'<article class="texto">{"".join(secciones)}</article>')
     if practica:
         partes += [_html_caso(practica), _para_el_puesto(practica)]
     if test and web.vale(f"leccion_{n}.test"):
-        partes.append(_html_test(test, [s.titulo for s in x.secciones]))
+        partes.append(_html_test(test, [s.titulo for s in x.secciones], web.curso))
 
     enlaces = [
         f'<a class="boton hueco" href="leccion_{anterior}.html">Lección anterior</a>'
@@ -351,7 +366,11 @@ def moodle_xml(curso: Curso, tests: list[TestLeccion]) -> bytes:
             q = ET.SubElement(quiz, "question", type="multichoice")
             _texto(q, "name", _limpio(f"L{test.numero} P{i}. {p.enunciado[:60]}"))
             _texto(q, "questiontext", _html(p.enunciado), "html")
-            _texto(q, "generalfeedback", _html(p.explicacion), "html")
+            comentario = _html(p.explicacion)
+            for n in curso.normas_de([p.norma]):
+                cita = f" «{_html(n.cita)}»" if n.cita else ""
+                comentario += f"<br>De dónde sale: {_html(n.origen)}.{cita}"
+            _texto(q, "generalfeedback", comentario, "html")
             for etiqueta, valor in (
                 ("defaultgrade", "1"), ("penalty", "0.3333333"), ("hidden", "0"),
                 ("single", "true"), ("shuffleanswers", "true"), ("answernumbering", "abc"),

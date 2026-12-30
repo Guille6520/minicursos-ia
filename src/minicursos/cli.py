@@ -203,29 +203,21 @@ def normas(
     rehacer: bool,
 ) -> Path | None:
     from minicursos.documentos import DocumentoNoValido
-    from minicursos.generacion.normas import CarpetaOcupada, extraer_normas, preparar_lista
+    from minicursos.generacion.lanzar import sacar_normas
+    from minicursos.generacion.normas import CarpetaOcupada
     from minicursos.normas import ruta_normas
 
     ajustes = cargar_ajustes()
-    datos = cargar_precios()
     carpeta = carpeta or ajustes.carpeta_salida / nombre_carpeta(tema)
     try:
         archivos = [(d.name, d.read_bytes()) for d in documentos]
-        lista = preparar_lista(tema, publico, archivos, carpeta, rehacer)
+        lista = sacar_normas(
+            tema, publico, archivos, carpeta, ajustes, cargar_precios(), simulado, rehacer,
+            avisar=lambda paso: print(f"- {paso}...", flush=True),
+        )
     except (DocumentoNoValido, CarpetaOcupada, OSError) as e:
         print(e, file=sys.stderr)
         return None
-    if not simulado and not lista.terminada:
-        print("El texto de los documentos se manda a la API de Anthropic.")
-    registro = _registro(carpeta, datos, ajustes)
-    try:
-        with registro.seguir("sacar normas"):
-            lista = extraer_normas(
-                lista, carpeta, registro, crear_texto(ajustes, simulado)[0],
-                avisar=lambda paso: print(f"- {paso}...", flush=True),
-            )
-    finally:
-        ruta = guardar_informe(registro, datos)
     for aviso in lista.avisos:
         print(f"  Aviso: {aviso}")
     for n in lista.normas:
@@ -242,7 +234,7 @@ def normas(
         f"Lista para leer: {ruta_normas(carpeta).with_suffix('.md')}\n"
         f"Para generar el curso con ellas: minicursos continuar \"{carpeta}\""
     )
-    return ruta
+    return carpeta / "informe.json"
 
 
 def observar(carpeta: Path, html: Path | None) -> int:

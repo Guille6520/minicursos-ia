@@ -139,6 +139,15 @@ details { border-bottom: 1px solid var(--linea); }
 summary { cursor: pointer; min-height: 52px; padding: 12px 0; font-weight: 650; }
 details p { padding-bottom: 16px; color: var(--suave); }
 
+/* De qué documento sale cada cosa */
+.fuentes { border-bottom: 0; font-size: .95rem; }
+.fuentes summary { min-height: 44px; padding: 9px 0; color: var(--principal); }
+.fuentes ul { display: grid; gap: 14px; padding: 4px 0 8px; }
+.fuentes li { border-left: 3px solid var(--linea); padding-left: 14px; overflow-wrap: anywhere; }
+.fuentes q { quotes: "«" "»"; }
+.fuentes cite { display: block; margin-top: 4px; color: var(--suave); font-style: normal; }
+@media (min-width: 820px) { .seccion:not(.con-imagen) .fuentes { grid-column: 1; } }
+
 /* Test */
 .test { background: var(--tarjeta); border: 1px solid var(--linea); border-radius: 18px;
   padding: clamp(20px, 5vw, 40px); display: grid; gap: 22px; scroll-margin-top: 76px; }

@@ -54,16 +54,22 @@ class Contradicciones(BaseModel):
 
 
 class Norma(NormaPropuesta):
+    # Quien revisa puede añadir una norma que no está escrita en ningún documento
+    cita: str = ""
+    fragmento: str = ""
     id: str
-    documento: str
+    documento: str = ""
     apartado: str = ""
     pagina: int | None = None
     avisos: list[str] = []
     # Una cita que parece una orden para el modelo no entra hasta que la acepta una persona
     retenida: bool = False
+    a_mano: bool = False
 
     @property
     def origen(self) -> str:
+        if not self.documento:
+            return "Añadida en la revisión, sin cita en los documentos"
         partes = [self.documento]
         if self.pagina is not None:
             partes.append(f"página {self.pagina}")
@@ -87,6 +93,11 @@ class ListaNormas(BaseModel):
     normas: list[Norma] = []
     descartadas: list[Descartada] = []
     contradicciones: list[ContradiccionPropuesta] = []
+    # Lo que ha decidido una persona
+    quitadas: list[Norma] = []
+    compatibles: list[list[str]] = []
+    # Ha cambiado alguna norma desde la última vez que se buscaron contradicciones
+    sin_comparar: bool = False
     terminada: bool = False
 
     def norma(self, id_norma: str) -> Norma | None:
@@ -126,7 +137,7 @@ def en_markdown(lista: ListaNormas) -> str:
         f"# Normas para «{_una_linea(lista.tema)}»", "",
         f"{len(lista.normas)} normas encontradas: {len(lista.utilizables)} listas para el curso, "
         f"{fuera} a la espera de que alguien decida y {len(lista.descartadas)} descartadas.", "",
-        "Sin revisar por una persona.", "",
+        "La lista que vale es la de la app: esta es una copia para leerla.", "",
     ]
     if not lista.terminada:
         lineas += ["**La lista está a medias: faltan documentos por leer o comparar.**", ""]
@@ -153,7 +164,8 @@ def en_markdown(lista: ListaNormas) -> str:
         ):
             if valor:
                 lineas.append(f"- {nombre}: {_una_linea(valor)}")
-        lineas.append(f"- Cita: «{_una_linea(n.cita)}»")
+        if n.cita:
+            lineas.append(f"- Cita: «{_una_linea(n.cita)}»")
         lineas.append(f"- De: {n.origen}")
         lineas += [f"- Aviso: {a}" for a in n.avisos] + [""]
     if lista.descartadas:

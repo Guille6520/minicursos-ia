@@ -9,8 +9,9 @@ from __future__ import annotations
 import contextlib
 from pathlib import Path
 
+from minicursos.edicion_normas import norma_a_mano
 from minicursos.esquemas import Curso, Leccion, Practica, Seccion, Temario, TestLeccion
-from minicursos.generacion.contraste import contrastar_lo_que_falte
+from minicursos.generacion.contraste import contrastar_lo_que_falte, contrastar_y_guardar
 from minicursos.generacion.curso import (
     generar_leccion,
     generar_practica,
@@ -20,6 +21,7 @@ from minicursos.generacion.curso import (
 from minicursos.generacion.imagenes import encargos_leccion, generar_imagen_pieza
 from minicursos.generacion.prueba_test import probar_test_y_guardar
 from minicursos.generacion.voz import generar_voz_leccion
+from minicursos.normas import cargar_normas, guardar_normas, ruta_normas
 from minicursos.proveedores.fabrica import Proveedores
 from minicursos.registro import Registro
 
@@ -83,6 +85,23 @@ def descripcion_imagen(curso: Curso, pieza: str) -> str:
     return _con_descripcion(curso, pieza).descripcion_imagen
 
 
+def editar_norma(
+    curso: Curso, carpeta: Path, id_norma: str, que: str, quien: str, cuando: str, cita: str
+) -> None:
+    """Corrige una norma de un curso ya generado, y también en la lista de la que salió. Las
+    lecciones no cambian solas: vuelven a pendiente para que alguien las regenere."""
+    lista = cargar_normas(carpeta) if ruta_normas(carpeta).exists() else None
+    i = next(i for i, n in enumerate(curso.normas) if n.id == id_norma)
+    nueva = norma_a_mano(
+        id_norma, que, quien, cuando, cita, lista.fragmentos if lista else [], curso.normas[i]
+    )
+    curso.normas[i] = nueva
+    guardar_curso(curso, carpeta)
+    if lista and (vieja := lista.norma(id_norma)):
+        lista.normas[lista.normas.index(vieja)] = nueva
+        guardar_normas(lista, carpeta)
+
+
 # --- Regeneraciones -----------------------------------------------------------------
 
 def regenerar_leccion(
@@ -119,6 +138,13 @@ def probar_test(
 ) -> None:
     """Vuelve a dar el test al otro modelo, por ejemplo después de editarlo a mano."""
     probar_test_y_guardar(curso, numero, carpeta, registro, proveedores.revisor)
+
+
+def contrastar(
+    curso: Curso, numero: int, carpeta: Path, registro: Registro, proveedores: Proveedores
+) -> None:
+    """Vuelve a comparar una lección con sus normas, por ejemplo después de editarla."""
+    contrastar_y_guardar(curso, numero, carpeta, registro, proveedores.revisor)
 
 
 def regenerar_practica(

@@ -1,6 +1,8 @@
 """El curso que sale de una lista de normas, con los proveedores simulados."""
 
 import json
+import re
+import xml.etree.ElementTree as ET
 
 import pytest
 
@@ -13,9 +15,9 @@ from minicursos.generacion.contraste import contrastar_y_guardar, contraste_vige
 from minicursos.generacion.curso import cargar_curso, generar_texto_curso, guardar_curso
 from minicursos.generacion.lanzar import CursoConRevision, SinNormas, continuar, preparar_carpeta
 from minicursos.generacion.normas import extraer_normas, preparar_lista
-from minicursos.generacion.regenerar import regenerar
+from minicursos.generacion.regenerar import editar_norma, regenerar
 from minicursos.generacion.validado import esquema_curso
-from minicursos.normas import guardar_normas
+from minicursos.normas import cargar_normas, guardar_normas
 from minicursos.proveedores import curso_falso
 from minicursos.proveedores.fabrica import Proveedores
 from minicursos.proveedores.simulado import ImagenSimulada, TextoSimulado, VozSimulada
@@ -254,3 +256,45 @@ def test_sin_normas_utilizables_o_a_medias_lo_dice(registro, datos_precios):
         guardar_normas(lista, registro.carpeta)
         with pytest.raises(SinNormas, match=mensaje):
             continuar(registro.carpeta, cargar_ajustes(), datos_precios, simulado=True)
+
+
+def test_corregir_una_norma_del_curso(curso, registro):
+    revision, carpeta = Revision(), registro.carpeta
+    for pieza in piezas_del_curso(curso):
+        aprobar(revision, pieza, curso, carpeta)
+    norma = curso.normas_de(curso.lecciones[1].normas)[0]
+    editar_norma(curso, carpeta, norma.id, norma.que, "Todo el mundo", "", norma.cita)
+    # La lista de la que salió dice lo mismo que el curso
+    assert cargar_curso(carpeta).normas == curso.normas
+    assert cargar_normas(carpeta).norma(norma.id).quien == "Todo el mundo"
+    assert "leccion_2.texto" in caducar_aprobaciones(revision, curso, carpeta)
+    assert revision.de("leccion_1.texto").estado == "aprobada"
+
+
+def test_la_web_y_moodle_dicen_de_donde_sale_cada_cosa(curso, registro):
+    revision, carpeta = Revision(), registro.carpeta
+    mala = curso.normas_de(curso.lecciones[0].secciones[0].normas)[0]
+    mala.cita, mala.documento = "La <b>velocidad</b> es de 8 km/h.", "a<img src=x>.txt"
+    for pieza in piezas_del_curso(curso):
+        aprobar(revision, pieza, curso, carpeta)
+    r = exportar(curso, carpeta, revision)
+    pagina = (r.carpeta / "leccion_1.html").read_text(encoding="utf-8")
+    assert "<q>La &lt;b&gt;velocidad&lt;/b&gt; es de 8 km/h.</q>" in pagina
+    assert "<img src=x" not in pagina and "a&lt;img src=x&gt;.txt, 1. Muelle" in pagina
+    # En el test la fuente va dentro de la explicación, que sale después de contestar
+    for bloque in re.findall(r"<fieldset.*?</fieldset>", pagina, re.S):
+        assert bloque.index('class="explicacion" hidden') < bloque.index('class="fuentes"')
+    comentarios = [
+        x.text for x in ET.parse(r.moodle).getroot().findall("question/generalfeedback/text")
+    ]
+    assert len(comentarios) == 15 and all("De dónde sale: a" in x for x in comentarios)
+    assert not any("<img" in x or "<b>" in x for x in comentarios)
+
+
+def test_sin_documentos_la_web_no_habla_de_fuentes(registro):
+    from minicursos.exportar import vista_previa
+
+    texto = TextoSimulado(curso_falso.responder)
+    c = generar_texto_curso("Tema", "operarios", registro.carpeta, registro, texto, texto)
+    web = vista_previa(c, registro.carpeta).parent
+    assert not any("De dónde sale" in x.read_text(encoding="utf-8") for x in web.glob("*.html"))

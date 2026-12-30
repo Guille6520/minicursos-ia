@@ -1,4 +1,5 @@
-"""De los documentos a la lista de normas, comprobando cada cita por código.
+"""De los documentos a la lista de normas, comprobando cada cita por código
+(edicion_normas.py).
 
 El modelo propone y el código comprueba: si la cita no está en su fragmento, o la norma
 lleva una cifra que la cita no dice, se descarta y se enseña el motivo.
@@ -10,15 +11,15 @@ import hashlib
 from collections.abc import Callable
 from pathlib import Path
 
-from minicursos.citas import cifras_que_faltan, igualar, localizar, matiz_fuera
+from minicursos.citas import igualar
 from minicursos.documentos import (
     CARPETA,
     Fragmento,
     guardar_documentos,
     leer_documentos,
     nombres_unicos,
-    parece_orden_al_modelo,
 )
+from minicursos.edicion_normas import comprobar_norma
 from minicursos.generacion import prompts
 from minicursos.generacion.validado import generar_validado
 from minicursos.normas import (
@@ -27,7 +28,6 @@ from minicursos.normas import (
     Descartada,
     ListaNormas,
     Norma,
-    NormaPropuesta,
     TandaNormas,
     cargar_normas,
     guardar_normas,
@@ -44,46 +44,6 @@ CARACTERES_POR_TANDA = 20_000
 
 class CarpetaOcupada(FileExistsError):
     pass
-
-
-def comprobar_norma(
-    propuesta: NormaPropuesta, fragmentos: dict[str, Fragmento], id_norma: str
-) -> Norma | Descartada:
-    def descartar(motivo: str) -> Descartada:
-        return Descartada(**propuesta.model_dump(), motivo=motivo)
-
-    fragmento = fragmentos.get(propuesta.fragmento)
-    if fragmento is None:
-        return descartar("dice que sale de un fragmento que no existe")
-    sitio = localizar(propuesta.cita, fragmento.texto)
-    if sitio is None:
-        return descartar("la cita no está en el documento tal cual")
-    inventadas = [x for x in propuesta.cifras if localizar(x, propuesta.cita) is None]
-    texto = " ".join((propuesta.que, propuesta.quien, propuesta.cuando))
-    if inventadas := inventadas or cifras_que_faltan(texto, propuesta.cita):
-        return descartar(f"lleva una cifra que la cita no dice: {', '.join(inventadas)}")
-
-    inicio, fin = sitio
-    literal = fragmento.texto[inicio:fin]
-    # Para enseñarla, sin los cortes de línea. El guion se queda si el modelo lo conserva
-    unir = igualar(literal)[0] in igualar(propuesta.cita)[0]
-    avisos = []
-    if matiz := matiz_fuera(fragmento.texto, inicio, fin):
-        avisos.append(
-            f"la frase original tiene además «{matiz}», que no está en la cita: mira si cambia "
-            "el sentido"
-        )
-    retenida = parece_orden_al_modelo(f"{literal} {propuesta.que}")
-    if retenida:
-        avisos.append("parece una orden para el modelo y no una norma de la empresa")
-    elif fragmento.sospechoso:
-        avisos.append("en el mismo apartado hay un texto que parece una orden para el modelo")
-    return Norma(
-        # Guardo la frase del documento y no la copia del modelo
-        **{**propuesta.model_dump(), "cita": igualar(literal, unir)[0]},
-        id=id_norma, documento=fragmento.documento, apartado=fragmento.apartado,
-        pagina=fragmento.pagina_en(inicio), avisos=avisos, retenida=retenida,
-    )
 
 
 def _tandas(fragmentos: list[Fragmento]) -> list[list[Fragmento]]:
@@ -182,8 +142,19 @@ def extraer_normas(
         lista.leidos += [f.id for f in tanda]
         guardar_normas(lista, carpeta)
 
+    return comparar_normas(lista, carpeta, registro, texto, avisar)
+
+
+def comparar_normas(
+    lista: ListaNormas,
+    carpeta: Path,
+    registro: Registro,
+    texto: ProveedorTexto,
+    avisar: Callable[[str], None] = lambda _: None,
+) -> ListaNormas:
+    """Busca contradicciones en la lista tal como está ahora."""
     lista.contradicciones = buscar_contradicciones(lista, registro, texto, avisar)
-    lista.terminada = True
+    lista.terminada, lista.sin_comparar = True, False
     guardar_normas(lista, carpeta)
     return lista
 
@@ -208,6 +179,7 @@ def buscar_contradicciones(
     salida = []
     for c in respuesta.contradicciones:
         ids = [x for x in dict.fromkeys(c.normas) if x in conocidas]
-        if len(ids) >= 2:
+        # Si una persona ya ha dicho que valen todas, no se le pregunta otra vez
+        if len(ids) >= 2 and not any(set(ids) <= set(x) for x in lista.compatibles):
             salida.append(c.model_copy(update={"normas": ids}))
     return salida
