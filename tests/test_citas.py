@@ -56,6 +56,9 @@ def test_devuelve_la_posicion_en_el_original():
         ("Hasta 2.5 m", "Hasta 2,5 m", []),
         ("Avisa a una persona", "Avisa al encargado", []),
         ("Espera 1 minuto", "Espera un minuto", []),
+        ("Cada noventa y cinco minutos", "Cada 95 minutos", []),
+        ("Cada 95 minutos", "Cada noventa minutos", ["95"]),
+        ("Son veinticinco kilos", "Son 25 kilos", []),
     ],
 )
 def test_cifras_de_la_norma_en_la_cita(norma, cita, faltan):

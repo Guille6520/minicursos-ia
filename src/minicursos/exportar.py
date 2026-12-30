@@ -437,6 +437,8 @@ def exportar(curso: Curso, carpeta: Path, revision: Revision) -> Exportacion:
 
     if not curso.temario or not vale("temario"):
         raise NadaQueExportar("Aprueba al menos el temario antes de exportar")
+    if curso.normas and not vale("normas"):
+        raise NadaQueExportar("Aprueba la lista de normas de la empresa antes de exportar")
     # Se comprueba antes de borrar la exportación anterior
     if not any(vale(f"leccion_{x.numero}.texto") for x in curso.lecciones):
         raise NadaQueExportar("No hay ninguna lección con el texto aprobado")

@@ -21,8 +21,14 @@ _EN_LETRA = {
     "ocho": "8", "nueve": "9", "diez": "10", "once": "11", "doce": "12", "trece": "13",
     "catorce": "14", "quince": "15", "veinte": "20", "treinta": "30", "cuarenta": "40",
     "cincuenta": "50", "sesenta": "60", "setenta": "70", "ochenta": "80", "noventa": "90",
-    "cien": "100", "mil": "1000",
+    "cien": "100", "mil": "1000", "dieciséis": "16", "diecisiete": "17", "dieciocho": "18",
+    "diecinueve": "19", "veintiuno": "21", "veintiún": "21", "veintidós": "22",
+    "veintitrés": "23", "veinticuatro": "24", "veinticinco": "25", "veintiséis": "26",
+    "veintisiete": "27", "veintiocho": "28", "veintinueve": "29",
 }
+_DECENAS = "treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa"
+_UNIDADES = "uno|un|una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve"
+_COMPUESTO = re.compile(rf"\b({_DECENAS}) y ({_UNIDADES})\b")
 # "Una persona" no es una cifra que haya que comprobar, pero si la norma dice 1 y el
 # documento dice "un", están diciendo lo mismo
 _UNO = {"un": "1", "uno": "1", "una": "1"}
@@ -128,10 +134,17 @@ def _canonica(numero: str) -> str:
 
 
 def cifras(texto: str, con_uno: bool = False) -> set[str]:
+    letras = _EN_LETRA | _UNO
+
+    def sumar(m: re.Match) -> str:
+        return str(int(letras[m.group(1)]) + int(letras[m.group(2)]))
+
+    # Primero "noventa y cinco", para no leer un 90 y un 5
+    texto = _COMPUESTO.sub(sumar, texto.lower())
     encontradas = {_canonica(x) for x in _NUMERO.findall(texto)}
-    letras = _EN_LETRA | _UNO if con_uno else _EN_LETRA
+    letras = letras if con_uno else _EN_LETRA
     return encontradas | {
-        letras[p] for p in re.findall(r"[^\W\d_]+", texto.lower()) if p in letras
+        letras[p] for p in re.findall(r"[^\W\d_]+", texto) if p in letras
     }
 
 

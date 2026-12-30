@@ -23,9 +23,10 @@ import json
 import sys
 from pathlib import Path
 
-from minicursos.calidad import aciertos, avisos_curso, avisos_test
+from minicursos.calidad import aciertos, avisos_curso, avisos_documentos, avisos_normas, avisos_test
 from minicursos.config import Ajustes, cargar_ajustes, cargar_precios
 from minicursos.esquemas import Curso
+from minicursos.generacion.contraste import contraste_vigente
 from minicursos.generacion.curso import cargar_curso, generar_texto_curso, nombre_carpeta
 from minicursos.generacion.imagenes import generar_imagenes_curso
 from minicursos.generacion.prueba_test import probar_tests_curso, prueba_vigente
@@ -65,6 +66,11 @@ def _anotar_en_revision(carpeta: Path, curso: Curso, tipo: str) -> None:
 
 def _avisos(curso: Curso) -> None:
     """Lo mismo que enseña la app a quien revisa."""
+    for aviso in avisos_documentos(curso):
+        print(f"    Aviso para la revisión, los documentos: {aviso}")
+    for x in curso.lecciones if curso.normas else []:
+        for aviso in avisos_normas(curso, x.numero, contraste_vigente(curso, x.numero)):
+            print(f"    Aviso para la revisión, lección {x.numero}: {aviso}")
     for test in curso.tests:
         for aviso in avisos_test(test, prueba_vigente(curso, test.numero)):
             print(f"    Aviso para la revisión, lección {test.numero}: {aviso}")
@@ -233,7 +239,8 @@ def normas(
         print(f"  Descartada: {' '.join(d.que.split())} ({d.motivo})")
     print(
         f"{len(lista.normas)} normas, {len(lista.utilizables)} listas para el curso. "
-        f"Lista para leer: {ruta_normas(carpeta).with_suffix('.md')}"
+        f"Lista para leer: {ruta_normas(carpeta).with_suffix('.md')}\n"
+        f"Para generar el curso con ellas: minicursos continuar \"{carpeta}\""
     )
     return ruta
 
@@ -331,7 +338,7 @@ def _ejecutar(argv: list[str] | None = None) -> int:
     p.add_argument("--simulado", action="store_true", help="sin red: copia frases del texto")
     p.add_argument("--rehacer", action="store_true", help="borra la lista que hubiera")
 
-    p = sub.add_parser("continuar", help="termina un curso a medias sin repetir lo hecho")
+    p = sub.add_parser("continuar", help="termina un curso a medias o lo genera desde sus normas")
     p.add_argument("carpeta", type=Path)
     p.add_argument("--simulado", action="store_true", help="sin red: respuestas de prueba")
 
@@ -371,14 +378,14 @@ def _ejecutar(argv: list[str] | None = None) -> int:
         if ruta is None:
             return 1
     elif args.orden == "continuar":
-        from minicursos.generacion.lanzar import continuar
-        from minicursos.normas import ruta_normas
+        from minicursos.generacion.lanzar import SinNormas, continuar
 
-        if ruta_normas(args.carpeta).exists() and not (args.carpeta / "curso.json").exists():
-            print("Generar el curso desde la lista de normas aún no está hecho.", file=sys.stderr)
+        try:
+            curso = continuar(args.carpeta, cargar_ajustes(), cargar_precios(), args.simulado)
+        except SinNormas as e:
+            print(e, file=sys.stderr)
             return 1
-
-        continuar(args.carpeta, cargar_ajustes(), cargar_precios(), args.simulado)
+        _avisos(curso)
         ruta = args.carpeta / "informe.json"
     elif args.orden == "revisar":
         return revisar()

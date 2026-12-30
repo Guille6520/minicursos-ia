@@ -6,6 +6,7 @@ from collections.abc import Callable
 from pathlib import Path
 
 from minicursos.esquemas import Curso
+from minicursos.generacion.contraste import contrastar_lo_que_falte
 from minicursos.generacion.curso import cargar_curso, generar_texto_curso, guardar_curso
 from minicursos.generacion.imagenes import (
     encargos_leccion,
@@ -19,6 +20,7 @@ from minicursos.generacion.prueba_test import (
 )
 from minicursos.generacion.regenerar import regenerar_video, regenerar_voz
 from minicursos.generacion.voz import generar_voz_curso
+from minicursos.normas import Norma
 from minicursos.proveedores.fabrica import Proveedores
 from minicursos.registro import Registro
 
@@ -30,14 +32,17 @@ def generar_curso_completo(
     registro: Registro,
     proveedores: Proveedores,
     avisar: Callable[[str], None] = print,
+    normas: list[Norma] | None = None,
 ) -> Curso:
     from minicursos.video import generar_videos_curso
 
     carpeta.mkdir(parents=True, exist_ok=True)
     avisar("Temario, lecciones, prácticas y test")
     curso = generar_texto_curso(
-        tema, publico, carpeta, registro, proveedores.texto, proveedores.texto_test
+        tema, publico, carpeta, registro, proveedores.texto, proveedores.texto_test,
+        Curso(tema=tema, publico=publico, normas=normas or []),
     )
+    contrastar_lo_que_falte(curso, carpeta, registro, proveedores.revisor)
     avisar("Prueba del test con otro modelo")
     curso = probar_tests_curso(curso, carpeta, registro, proveedores.revisor)
     avisar("Narración")
@@ -63,6 +68,7 @@ def continuar_curso(
         curso.tema, curso.publico, carpeta, registro, proveedores.texto,
         proveedores.texto_test, curso,
     )
+    contrastar_lo_que_falte(curso, carpeta, registro, proveedores.revisor)
     avisar("Imágenes que faltan")
     encargos = [("portada", curso.temario.descripcion_portada)]
     for x in curso.lecciones:

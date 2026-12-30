@@ -20,6 +20,8 @@ from minicursos.calidad import (
     AVISO_TEST_SIN_LECCION,
     aciertos,
     avisos_curso,
+    avisos_documentos,
+    avisos_normas,
     avisos_pregunta,
     todo_se_acierta_sin_leccion,
 )
@@ -38,6 +40,7 @@ from minicursos.esquemas import (
 )
 from minicursos.esquemas import TestLeccion as Test
 from minicursos.generacion import regenerar as regen
+from minicursos.generacion.contraste import contraste_vigente
 from minicursos.generacion.curso import cargar_curso, nombre_carpeta
 from minicursos.generacion.prueba_test import prueba_vigente
 from minicursos.observabilidad import (
@@ -208,6 +211,8 @@ piezas = piezas_del_curso(curso)
 
 
 def nombre_pieza(pieza: str) -> str:
+    if pieza == "normas":
+        return "Normas de la empresa"
     if pieza == "temario":
         return "Temario"
     if pieza == "portada.imagen":
@@ -327,7 +332,7 @@ def botones(pieza: str, editable: bool = True, con_indicaciones: bool = False) -
     editando = False
     if editable:
         editando = fila.toggle("Editar", key=f"editar_{pieza}")
-    if pieza != "temario":
+    if pieza not in ("normas", "temario"):
         with fila.popover("Regenerar"):
             indicaciones = ""
             if con_indicaciones:
@@ -360,6 +365,29 @@ def guardar_edicion(pieza: str, aplicar) -> None:
     guardar_y_recargar()
 
 
+def pieza_normas() -> None:
+    cabecera("normas", f"Normas de la empresa ({len(curso.normas)})")
+    botones("normas", editable=False)
+    st.write("El curso está escrito con estas normas. Comprueba que cada una dice lo mismo que "
+             "su cita: sin aprobar la lista no se exporta nada.")
+    # st.text no interpreta nada: lo que hay aquí sale de documentos de otros
+    for n in curso.normas:
+        with st.container(border=True):
+            st.text(f"{n.id}. {n.que}")
+            st.text(f"«{n.cita}»\n{n.origen}")
+            for aviso in n.avisos:
+                st.warning(aviso[0].upper() + aviso[1:] + ".")
+
+
+def avisar_de_las_normas(numero: int | None = None) -> None:
+    avisos = (
+        avisos_documentos(curso) if numero is None
+        else avisos_normas(curso, numero, contraste_vigente(curso, numero))
+    )
+    for aviso in avisos:
+        st.warning(aviso[0].upper() + aviso[1:] + ".")
+
+
 def pieza_temario() -> None:
     t = curso.temario
     cabecera("temario", "Temario")
@@ -383,10 +411,12 @@ def pieza_temario() -> None:
                     nuevo = Temario(
                         titulo=titulo, descripcion=descripcion, objetivos=lineas(objetivos),
                         lecciones=[
-                            LeccionPlan(numero=n, titulo=tt, objetivos=lineas(oo))
-                            for n, tt, oo in planes
+                            LeccionPlan(numero=n, titulo=tt, objetivos=lineas(oo),
+                                        normas=viejo.normas)
+                            for (n, tt, oo), viejo in zip(planes, t.lecciones, strict=True)
                         ],
                         descripcion_portada=t.descripcion_portada,
+                        sin_cubrir=t.sin_cubrir,
                     )
                     regen.editar_temario(curso, carpeta, nuevo)
                 guardar_edicion("temario", aplicar)
@@ -529,7 +559,8 @@ def pieza_leccion(x: Leccion) -> None:
                         # La descripción de cada imagen se edita con las imágenes
                         secciones=[
                             Seccion(titulo=a, texto=b, puntos_clave=lineas(c),
-                                    descripcion_imagen=vieja.descripcion_imagen)
+                                    descripcion_imagen=vieja.descripcion_imagen,
+                                    normas=vieja.normas)
                             for (a, b, c), vieja in zip(secciones, x.secciones, strict=True)
                         ],
                         descripcion_imagen=x.descripcion_imagen,
@@ -566,7 +597,7 @@ def pieza_test(t: Test) -> None:
                 def aplicar():
                     nuevo = Test(numero=t.numero, preguntas=[
                         Pregunta(enunciado=a, opciones=b, correcta=c, explicacion=d,
-                                 seccion=vieja.seccion)
+                                 seccion=vieja.seccion, norma=vieja.norma)
                         for (a, b, c, d), vieja in zip(preguntas, t.preguntas, strict=True)
                     ])
                     regen.editar_test(curso, carpeta, nuevo)
@@ -639,8 +670,11 @@ def pieza_video(n: int) -> None:
 
 
 def mostrar_pieza(pieza: str) -> None:
+    if pieza == "normas":
+        return pieza_normas()
     if pieza == "temario":
-        return pieza_temario()
+        pieza_temario()
+        return avisar_de_las_normas()
     if pieza == "portada.imagen":
         return pieza_imagenes(pieza, "Imagen de portada")
     n_texto, tipo = pieza.removeprefix("leccion_").split(".")
@@ -649,10 +683,12 @@ def mostrar_pieza(pieza: str) -> None:
     st.caption(f"Lección {n}. {leccion.titulo}")
     if tipo == "texto":
         pieza_leccion(leccion)
+        avisar_de_las_normas(n)
     elif tipo == "practica":
         pieza_practica(curso.practica(n))
     elif tipo == "test":
         pieza_test(next(t for t in curso.tests if t.numero == n))
+        avisar_de_las_normas(n)
     elif tipo == "imagen":
         pieza_imagenes(pieza, "Imágenes de la lección")
     elif tipo == "voz":

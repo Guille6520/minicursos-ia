@@ -14,7 +14,7 @@ from pathlib import Path
 from minicursos.archivos import escribir_atomico
 from minicursos.esquemas import Curso, Leccion, Practica, Temario, TestLeccion
 from minicursos.generacion import prompts
-from minicursos.generacion.validado import generar_validado
+from minicursos.generacion.validado import esquema_curso, generar_validado
 from minicursos.proveedores.base import ProveedorTexto
 from minicursos.registro import Registro
 
@@ -70,10 +70,7 @@ def generar_texto_curso(
     curso = curso or Curso(tema=tema, publico=publico)
 
     if curso.temario is None:
-        curso.temario = generar_validado(
-            registro, "temario", texto, Temario, prompts.SISTEMA,
-            prompts.temario(tema, publico), max_tokens=8000,
-        )
+        curso.temario = generar_temario(curso, registro, texto)
         guardar_curso(curso, carpeta)
 
     hechas = {x.numero for x in curso.lecciones}
@@ -98,17 +95,45 @@ def generar_texto_curso(
     return curso
 
 
+def _conocidas(curso: Curso, ids: list[str]) -> list[str]:
+    """Quita repetidas y las que el modelo se haya inventado."""
+    existentes = {n.id for n in curso.normas}
+    return [x for x in dict.fromkeys(ids) if x in existentes]
+
+
+def generar_temario(curso: Curso, registro: Registro, texto: ProveedorTexto) -> Temario:
+    temario = generar_validado(
+        registro, "temario", texto, Temario, prompts.sistema(curso),
+        prompts.temario(curso.tema, curso.publico) + prompts.normas_para_temario(curso.normas),
+        max_tokens=8000, esquema=esquema_curso(Temario, bool(curso.normas)),
+    )
+    repartidas: set[str] = set()
+    for plan in temario.lecciones:
+        # Cada norma, en una sola lección: la primera que la pide
+        plan.normas = [x for x in _conocidas(curso, plan.normas) if x not in repartidas]
+        repartidas.update(plan.normas)
+    return temario
+
+
 def generar_leccion(
-    curso: Curso, numero: int, registro: Registro, texto: ProveedorTexto
+    curso: Curso, numero: int, registro: Registro, texto: ProveedorTexto,
+    indicaciones: str = "",
 ) -> Leccion:
     """Una lección. Le paso las anteriores para que no repita lo que ya contaron."""
     plan = next(x for x in curso.temario.lecciones if x.numero == numero)
+    anteriores = [x for x in curso.lecciones if x.numero < numero]
+    mensaje = prompts.leccion(curso.temario, plan, anteriores, curso.publico)
+    if curso.normas:
+        mensaje += prompts.normas_para_leccion(curso.normas_de(plan.normas))
     leccion = generar_validado(
-        registro, f"leccion_{numero}.texto", texto, Leccion, prompts.SISTEMA,
-        prompts.leccion(curso.temario, plan, curso.lecciones, curso.publico),
+        registro, f"leccion_{numero}.texto", texto, Leccion, prompts.sistema(curso),
+        prompts.con_indicaciones(mensaje, indicaciones),
+        esquema=esquema_curso(Leccion, bool(curso.normas)),
     )
     # El modelo a veces renumera; mando yo
     leccion.numero = numero
+    for s in leccion.secciones:
+        s.normas = _conocidas(curso, s.normas)
     return leccion
 
 
@@ -116,11 +141,12 @@ def generar_practica(
     curso: Curso, leccion: Leccion, registro: Registro, texto: ProveedorTexto,
     indicaciones: str = "",
 ) -> Practica:
+    mensaje = prompts.practica(curso.temario, leccion, curso.publico)
+    if curso.normas:
+        mensaje += prompts.normas_para_practica(curso.normas_de(leccion.normas))
     practica = generar_validado(
-        registro, f"leccion_{leccion.numero}.practica", texto, Practica, prompts.SISTEMA,
-        prompts.con_indicaciones(
-            prompts.practica(curso.temario, leccion, curso.publico), indicaciones
-        ),
+        registro, f"leccion_{leccion.numero}.practica", texto, Practica, prompts.sistema(curso),
+        prompts.con_indicaciones(mensaje, indicaciones),
     )
     practica.numero = leccion.numero
     # Como en el test: el modelo tiende a poner la buena en el mismo sitio
@@ -129,11 +155,19 @@ def generar_practica(
 
 
 def generar_test(
-    curso: Curso, leccion: Leccion, registro: Registro, texto_test: ProveedorTexto
+    curso: Curso, leccion: Leccion, registro: Registro, texto_test: ProveedorTexto,
+    indicaciones: str = "",
 ) -> TestLeccion:
+    mensaje = prompts.test(curso.temario, leccion)
+    if curso.normas:
+        mensaje += prompts.normas_para_test(curso.normas_de(leccion.normas))
     test = generar_validado(
         registro, f"leccion_{leccion.numero}.test", texto_test, TestLeccion,
-        prompts.SISTEMA, prompts.test(curso.temario, leccion),
+        prompts.sistema(curso), prompts.con_indicaciones(mensaje, indicaciones),
+        esquema=esquema_curso(TestLeccion, bool(curso.normas)),
     )
     test.numero = leccion.numero
+    for p in test.preguntas:
+        # Una norma que su lección no cuenta no sirve para responder
+        p.norma = p.norma if p.norma in leccion.normas else ""
     return repartir_correctas(test, f"{curso.tema}-{leccion.numero}")

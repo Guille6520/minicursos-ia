@@ -11,6 +11,7 @@ from minicursos.config import Ajustes
 from minicursos.esquemas import Curso
 from minicursos.generacion.completo import continuar_curso, generar_curso_completo
 from minicursos.generacion.paralelo import generar_curso_paralelo
+from minicursos.normas import cargar_normas, ruta_normas
 from minicursos.precios import TablaPrecios
 from minicursos.proveedores.fabrica import crear_proveedores
 from minicursos.registro import Registro, guardar_informe
@@ -19,6 +20,10 @@ from minicursos.revision import cargar_revision
 
 
 class CursoConRevision(FileExistsError):
+    pass
+
+
+class SinNormas(ValueError):
     pass
 
 
@@ -31,6 +36,11 @@ def preparar_carpeta(carpeta: Path, rehacer: bool = False) -> None:
         raise CursoConRevision(
             f"En {carpeta} hay un curso con piezas aprobadas. Usa otra carpeta o, si de verdad "
             "quieres perder esa revisión, añade --rehacer."
+        )
+    if not rehacer and ruta_normas(carpeta).exists():
+        raise CursoConRevision(
+            f"En {carpeta} hay una lista de normas. Para generar su curso usa la orden "
+            "continuar; para otro distinto, elige otra carpeta."
         )
     carpeta.mkdir(parents=True, exist_ok=True)
     for archivo in ("llamadas.jsonl", REVISION):
@@ -69,6 +79,23 @@ def generar_todo(
     return curso, reloj
 
 
+def _empezar_desde_normas(
+    carpeta: Path, registro: Registro, ajustes: Ajustes, simulado: bool,
+    avisar: Callable[[str], None],
+) -> Curso:
+    lista = cargar_normas(carpeta)
+    if not lista.terminada:
+        raise SinNormas("La lista de normas está a medias. Repite la orden normas para acabarla.")
+    if not lista.utilizables:
+        raise SinNormas("Ninguna norma puede ir al curso: están en espera o no se encontró nada.")
+    if fuera := len(lista.normas) - len(lista.utilizables):
+        avisar(f"{fuera} normas en espera se quedan fuera del curso")
+    return generar_curso_paralelo(
+        lista.tema, lista.publico, carpeta, registro, crear_proveedores(ajustes, simulado),
+        avisar, lista.utilizables,
+    )
+
+
 def continuar(
     carpeta: Path,
     ajustes: Ajustes,
@@ -76,10 +103,14 @@ def continuar(
     simulado: bool = False,
     avisar: Callable[[str], None] = print,
 ) -> Curso:
+    """Termina un curso a medias o, si solo hay una lista de normas, lo genera con ellas."""
     registro = Registro(
         carpeta, TablaPrecios(datos_precios), ajustes.secretos(), ajustes.tope_gasto_eur
     )
     try:
+        if not (carpeta / "curso.json").exists() and ruta_normas(carpeta).exists():
+            with registro.seguir("generar curso"):
+                return _empezar_desde_normas(carpeta, registro, ajustes, simulado, avisar)
         with registro.seguir("continuar curso"):
             return continuar_curso(
                 carpeta, registro, crear_proveedores(ajustes, simulado), avisar

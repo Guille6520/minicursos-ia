@@ -251,3 +251,45 @@ def test_el_tiempo_del_boton_sale_de_la_medida(salida, monkeypatch, segundos, te
         medida.write_text(json.dumps({"tiempo_reloj_s": segundos}), encoding="utf-8")
     monkeypatch.setattr("minicursos.config.RUTA_MEDIDA", medida)
     assert any(b.label == texto for b in abrir().button)
+
+
+def test_curso_con_normas_en_la_app(salida):
+    c = cargar_curso(salida)
+    normas = [
+        {"id": "N1", "que": "Avisa por el canal 6", "cita": "Avisa por el <b>canal 6</b>.",
+         "fragmento": "d1-f1", "documento": "radio.pdf", "pagina": 2},
+    ]
+    datos = c.model_dump()
+    datos["normas"] = normas
+    datos["temario"]["sin_cubrir"] = ["Incendios"]
+    datos["lecciones"][0]["secciones"][0]["normas"] = ["N1"]
+    datos["tests"][0]["preguntas"][0]["norma"] = "N1"
+    guardar_curso(type(c).model_validate(datos), salida)
+
+    at = abrir()
+    # La lista es lo primero que hay que mirar
+    assert at.session_state["pieza"] == "normas"
+    assert any("radio.pdf, página 2" in x.value for x in at.text)
+    at.button(key="aprobar_normas").click().run()
+    assert revision(salida)["normas"]["estado"] == "aprobada"
+
+    ir(at, "temario")
+    assert any("no dicen nada de esto: Incendios" in x.value for x in at.warning)
+    ir(at, "leccion_1.texto")
+    assert any("Sección 2: no se apoya" in x.value for x in at.warning)
+
+    # Editar a mano no puede perder de qué norma sale cada cosa
+    at.toggle(key="editar_leccion_1.texto").set_value(True).run()
+    boton = next(b for b in at.button if b.label == "Guardar lección")
+    boton.click().run()
+    ir(at, "leccion_1.test")
+    at.toggle(key="editar_leccion_1.test").set_value(True).run()
+    next(b for b in at.button if b.label == "Guardar test").click().run()
+    ir(at, "temario")
+    at.toggle(key="editar_temario").set_value(True).run()
+    next(b for b in at.button if b.label == "Guardar temario").click().run()
+    assert not at.exception
+    c = cargar_curso(salida)
+    assert c.lecciones[0].secciones[0].normas == ["N1"]
+    assert c.tests[0].preguntas[0].norma == "N1"
+    assert c.temario.sin_cubrir == ["Incendios"]

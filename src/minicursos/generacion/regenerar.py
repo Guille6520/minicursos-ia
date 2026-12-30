@@ -10,15 +10,15 @@ import contextlib
 from pathlib import Path
 
 from minicursos.esquemas import Curso, Leccion, Practica, Seccion, Temario, TestLeccion
-from minicursos.generacion import prompts
+from minicursos.generacion.contraste import contrastar_lo_que_falte
 from minicursos.generacion.curso import (
+    generar_leccion,
     generar_practica,
+    generar_test,
     guardar_curso,
-    repartir_correctas,
 )
 from minicursos.generacion.imagenes import encargos_leccion, generar_imagen_pieza
 from minicursos.generacion.prueba_test import probar_test_y_guardar
-from minicursos.generacion.validado import generar_validado
 from minicursos.generacion.voz import generar_voz_leccion
 from minicursos.proveedores.fabrica import Proveedores
 from minicursos.registro import Registro
@@ -89,16 +89,13 @@ def regenerar_leccion(
     curso: Curso, numero: int, carpeta: Path, registro: Registro, proveedores: Proveedores,
     indicaciones: str = "",
 ) -> None:
-    plan = next(x for x in curso.temario.lecciones if x.numero == numero)
-    anteriores = [x for x in curso.lecciones if x.numero < numero]
-    mensaje = prompts.leccion(curso.temario, plan, anteriores, curso.publico)
-    leccion = generar_validado(
-        registro, f"leccion_{numero}.texto", proveedores.texto, Leccion, prompts.SISTEMA,
-        prompts.con_indicaciones(mensaje, indicaciones),
+    curso.lecciones[_indice(curso.lecciones, numero)] = generar_leccion(
+        curso, numero, registro, proveedores.texto, indicaciones
     )
-    leccion.numero = numero
-    curso.lecciones[_indice(curso.lecciones, numero)] = leccion
     guardar_curso(curso, carpeta)
+    # Como con la prueba del test: si falla, la lección nueva ya está guardada
+    with contextlib.suppress(Exception):
+        contrastar_lo_que_falte(curso, carpeta, registro, proveedores.revisor)
 
 
 def regenerar_test(
@@ -106,14 +103,8 @@ def regenerar_test(
     indicaciones: str = "",
 ) -> None:
     leccion = curso.lecciones[_indice(curso.lecciones, numero)]
-    test = generar_validado(
-        registro, f"leccion_{numero}.test", proveedores.texto_test, TestLeccion,
-        prompts.SISTEMA,
-        prompts.con_indicaciones(prompts.test(curso.temario, leccion), indicaciones),
-    )
-    test.numero = numero
-    curso.tests[_indice(curso.tests, numero)] = repartir_correctas(
-        test, f"{curso.tema}-{numero}"
+    curso.tests[_indice(curso.tests, numero)] = generar_test(
+        curso, leccion, registro, proveedores.texto_test, indicaciones
     )
     guardar_curso(curso, carpeta)
     # Un test nuevo necesita su propia prueba; la anterior era de otras preguntas. Si falla,
@@ -198,6 +189,8 @@ def regenerar(
         # Un temario nuevo cambiaría las lecciones de arriba abajo: eso es un curso
         # nuevo, no una corrección. El temario se edita a mano.
         raise NoRegenerable("El temario se edita a mano; para otro temario, genera otro curso")
+    if pieza == "normas":
+        raise NoRegenerable("La lista de normas sale de los documentos con la orden normas")
     if pieza == "portada.imagen":
         return regenerar_imagen(curso, "portada", carpeta, registro, proveedores)
     n_texto, tipo = pieza.removeprefix("leccion_").split(".")

@@ -166,8 +166,6 @@ def test_orden_normas_y_tope_de_gasto(tmp_path, registro, monkeypatch, capsys):
     monkeypatch.setenv("TOPE_GASTO_EUR", str(registro.gastado_eur * 2))
     assert cli.main(orden) == 0
     assert "2 normas, 2 listas para el curso" in capsys.readouterr().out
-    # Aún no se puede generar desde la lista, y lo dice en vez de fallar
-    assert cli.main(["continuar", str(registro.carpeta), "--simulado"]) == 1
 
 
 def test_un_documento_que_no_vale_no_deja_carpeta(tmp_path, capsys):

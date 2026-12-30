@@ -4,6 +4,7 @@ Las lecciones siguen saliendo una detrás de otra, porque cada una lee las anter
 para no repetirlas. Lo demás arranca en cuanto tiene lo que necesita:
 
 - la práctica, el test, la voz y las imágenes de una lección, en cuanto existe su texto;
+- el contraste con las normas, si el curso sale de documentos, también con su texto;
 - la prueba del test, en cuanto existe el test;
 - el vídeo, en cuanto la lección tiene voz y todas sus imágenes;
 - la portada, en cuanto existe el temario.
@@ -18,18 +19,19 @@ from collections.abc import Callable
 from concurrent.futures import FIRST_COMPLETED, Future, ThreadPoolExecutor, wait
 from pathlib import Path
 
-from minicursos.esquemas import Curso, Temario
-from minicursos.generacion import prompts
+from minicursos.esquemas import Curso
+from minicursos.generacion.contraste import contrastar
 from minicursos.generacion.curso import (
     generar_leccion,
     generar_practica,
+    generar_temario,
     generar_test,
     guardar_curso,
 )
 from minicursos.generacion.imagenes import encargos_leccion, generar_imagen_pieza
 from minicursos.generacion.prueba_test import probar_test
-from minicursos.generacion.validado import generar_validado
 from minicursos.generacion.voz import generar_voz_leccion
+from minicursos.normas import Norma
 from minicursos.proveedores.fabrica import Proveedores
 from minicursos.registro import Registro
 
@@ -45,16 +47,14 @@ def generar_curso_paralelo(
     registro: Registro,
     proveedores: Proveedores,
     avisar: Callable[[str], None] = print,
+    normas: list[Norma] | None = None,
 ) -> Curso:
     from minicursos.video import generar_video_leccion
 
     carpeta.mkdir(parents=True, exist_ok=True)
-    curso = Curso(tema=tema, publico=publico)
+    curso = Curso(tema=tema, publico=publico, normas=normas or [])
     avisar("Temario")
-    curso.temario = generar_validado(
-        registro, "temario", proveedores.texto, Temario, prompts.SISTEMA,
-        prompts.temario(tema, publico), max_tokens=8000,
-    )
+    curso.temario = generar_temario(curso, registro, proveedores.texto)
     guardar_curso(curso, carpeta)
     numeros = [x.numero for x in curso.temario.lecciones]
 
@@ -92,6 +92,8 @@ def generar_curso_paralelo(
                 curso.tests.append(resultado)
             elif tarea == "prueba del test":
                 curso.pruebas_test.append(resultado)
+            elif tarea == "contraste":
+                curso.contrastes.append(resultado)
             elif tarea == "voz":
                 curso.audios.append(resultado)
             elif tarea == "imagen":
@@ -110,6 +112,9 @@ def generar_curso_paralelo(
                        proveedores.texto_test)
                 lanzar("práctica", numero, generar_practica, foto(), resultado, registro,
                        proveedores.texto)
+                if curso.normas:
+                    lanzar("contraste", numero, contrastar, foto(), numero, registro,
+                           proveedores.revisor)
                 lanzar("voz", numero, generar_voz_leccion, foto(), numero, carpeta, registro,
                        proveedores.voz, HILOS_VOZ)
                 encargos = encargos_leccion(resultado)
@@ -161,6 +166,7 @@ def ordenar(curso: Curso) -> Curso:
     curso.practicas.sort(key=lambda x: x.numero)
     curso.tests.sort(key=lambda x: x.numero)
     curso.pruebas_test.sort(key=lambda x: x.numero)
+    curso.contrastes.sort(key=lambda x: x.numero)
     curso.audios.sort(key=lambda x: x.numero)
     curso.imagenes.sort(key=lambda x: (x.pieza != "portada", x.pieza))
     curso.videos.sort()

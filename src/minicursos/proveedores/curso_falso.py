@@ -12,6 +12,7 @@ from minicursos.citas import igualar
 from minicursos.esquemas import (
     Caso,
     Decision,
+    Desacuerdos,
     Leccion,
     LeccionPlan,
     Practica,
@@ -156,19 +157,42 @@ def contradicciones_falsas(mensaje: str) -> Contradicciones:
     ])
 
 
+def con_normas_falsas(respuesta, mensaje: str):
+    """Reparte las normas del mensaje por el temario, las secciones o las preguntas."""
+    normas = re.findall(r'<norma id="([^"]+)">(.*?) Cita: ', mensaje)
+    if not normas:
+        return respuesta
+    ids = [x for x, _ in normas]
+    if isinstance(respuesta, Temario):
+        for i, plan in enumerate(respuesta.lecciones):
+            plan.normas = ids[i::len(respuesta.lecciones)]
+    elif isinstance(respuesta, Leccion):
+        for i, s in enumerate(respuesta.secciones):
+            s.normas = ids[i::len(respuesta.secciones)]
+            for x, que in normas:
+                # Lo justo para no pasarse del máximo de palabras de la lección
+                if x in s.normas and len(que.split()) <= 25:
+                    s.texto += f" {que}"
+    elif isinstance(respuesta, TestLeccion):
+        for i, p in enumerate(respuesta.preguntas):
+            p.norma = ids[i % len(ids)]
+    return respuesta
+
+
 def responder(sistema: str, mensaje: str, esquema: dict | None) -> str:
     """Decide qué devolver según el esquema que se pide."""
     titulo = (esquema or {}).get("title")
     numero = int(m.group(1)) if (m := re.search(r"lecci[oó]n (\d)", mensaje)) else 1
     if titulo == "Temario":
         tema = re.search(r"Tema: (.+)", mensaje)
-        return temario_falso(tema.group(1) if tema else "Curso de prueba").model_dump_json()
+        temario = temario_falso(tema.group(1) if tema else "Curso de prueba")
+        return con_normas_falsas(temario, mensaje).model_dump_json()
     if titulo == "Leccion":
-        return leccion_falsa(numero).model_dump_json()
+        return con_normas_falsas(leccion_falsa(numero), mensaje).model_dump_json()
     if titulo == "Practica":
         return practica_falsa(numero).model_dump_json()
     if titulo == "TestLeccion":
-        return test_falso(numero).model_dump_json()
+        return con_normas_falsas(test_falso(numero), mensaje).model_dump_json()
     if titulo == "RespuestasTest":
         # Con la lección elige siempre la buena. Sin ella elige siempre la primera
         # opción, así que acierta solo las preguntas que tienen la buena en primer lugar
@@ -176,6 +200,8 @@ def responder(sistema: str, mensaje: str, esquema: dict | None) -> str:
             buenas = re.findall(rf"  (\d)\. {OPCION_BUENA}$", mensaje, flags=re.MULTILINE)
             return RespuestasTest(respuestas=[int(x) for x in buenas]).model_dump_json()
         return RespuestasTest(respuestas=[0] * 5).model_dump_json()
+    if titulo == "Desacuerdos":
+        return Desacuerdos(desacuerdos=[]).model_dump_json()
     if titulo == "TandaNormas":
         return normas_falsas(mensaje).model_dump_json()
     if titulo == "Contradicciones":
