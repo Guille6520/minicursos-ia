@@ -1,0 +1,664 @@
+{
+  "tema": "Trabajo seguro en el muelle de carga y primeros auxilios",
+  "publico": "operarios nuevos",
+  "temario": {
+    "titulo": "Trabajo seguro en el muelle de carga y primeros auxilios",
+    "descripcion": "Minicurso básico para operarios que empiezan en el muelle de carga. Repasa los riesgos más habituales de la zona, las pautas de trabajo seguro que marca cada empresa y cómo actuar ante un accidente leve o grave mientras llega ayuda.",
+    "objetivos": [
+      "Identificar los riesgos principales del muelle de carga en su zona de trabajo",
+      "Aplicar las pautas de trabajo seguro y el uso del equipo de protección que indique la empresa",
+      "Comprobar el estado del entorno y del material antes de iniciar una tarea",
+      "Actuar de forma ordenada ante un accidente siguiendo el protocolo de primeros auxilios de la empresa"
+    ],
+    "lecciones": [
+      {
+        "numero": 1,
+        "titulo": "Riesgos del muelle de carga y orden en la zona",
+        "objetivos": [
+          "Identificar los riesgos más habituales del muelle en su zona de trabajo",
+          "Comprobar que la zona de paso y la zona de carga están despejadas antes de empezar",
+          "Señalar al responsable las deficiencias que detecte en el entorno"
+        ],
+        "normas": []
+      },
+      {
+        "numero": 2,
+        "titulo": "Equipo de protección y pautas de trabajo seguro",
+        "objetivos": [
+          "Aplicar el equipo de protección individual que exige la evaluación de riesgos de su puesto",
+          "Aplicar las pautas de trabajo seguro que marque la empresa para las tareas de carga y descarga",
+          "Comprobar el estado del material auxiliar antes de usarlo"
+        ],
+        "normas": []
+      },
+      {
+        "numero": 3,
+        "titulo": "Primeros auxilios básicos en el muelle",
+        "objetivos": [
+          "Aplicar el protocolo de aviso de emergencias de la empresa ante un accidente",
+          "Identificar las señales de alarma de un accidentado que necesita atención urgente",
+          "Aplicar las medidas básicas de primeros auxilios que se han enseñado hasta que llegue la ayuda"
+        ],
+        "normas": []
+      }
+    ],
+    "descripcion_portada": "Empty loading dock interior with tidy floor markings, neatly stacked pallets pushed against the wall, a yellow safety helmet and high-visibility vest resting on a bench in the foreground, a wall-mounted first aid kit with a green cross in the background, soft industrial daylight from roller doors, no people, no text, no signs, no pictograms",
+    "sin_cubrir": []
+  },
+  "lecciones": [
+    {
+      "numero": 1,
+      "titulo": "Riesgos del muelle de carga y orden en la zona",
+      "secciones": [
+        {
+          "titulo": "Por qué el muelle es una zona de riesgo",
+          "texto": "Bienvenidos. El muelle de carga es un lugar donde pasan muchas cosas a la vez. Hay carretillas, camiones que entran y salen, palés en el suelo y gente con prisas. Cuando llegas por primera vez, todo parece un caos. Con el tiempo aprenderás a leerlo. Hoy vamos a aprender a mirar la zona con ojos de quien trabaja en ella. Esta lección no sustituye la evaluación de riesgos de tu empresa, que es el documento que manda. Aquí tienes la base para usarla en tu día a día.",
+          "descripcion_imagen": "A wide, tidy loading dock interior with an empty painted floor, neatly stacked pallets against a far wall, and a yellow floor-marking line in the foreground. No people are visible. Realistic industrial lighting, clean and calm.",
+          "puntos_clave": [
+            "El muelle concentra varios riesgos a la vez",
+            "Carretillas, camiones y palés conviven en poco espacio",
+            "La evaluación de riesgos de la empresa es el documento que manda"
+          ],
+          "normas": []
+        },
+        {
+          "titulo": "Los riesgos más habituales",
+          "texto": "Los riesgos que más se repiten en un muelle son tres. El primero es el de las carretillas y los vehículos que se mueven. El segundo es la caída, sobre todo desde la rampa o el borde del muelle. El tercero es el de la carga mal colocada, que puede caerse sobre quien pasa por debajo. Piensa en un ejemplo concreto. Llega un camión a las seis de la mañana, el turno empieza con prisa y alguien deja un palé a medio colocar junto a la puerta. Nadie lo ve al principio. Ese palé es un riesgo. Pregúntate siempre qué puede moverse, caerse o cruzarse cerca de ti.",
+          "descripcion_imagen": "A loading dock door area with a stacked pallet of cardboard boxes placed neatly against a wall, a clear floor and a metal guardrail along the edge of the dock. No people, no text, no signs. Soft morning light from a high window.",
+          "puntos_clave": [
+            "Vehículos en movimiento, caídas y cargas mal colocadas",
+            "Un palé a medio colocar junto a la puerta ya es un riesgo",
+            "Pregúntate qué puede moverse, caerse o cruzarse cerca de ti"
+          ],
+          "normas": []
+        },
+        {
+          "titulo": "Comprobar la zona antes de empezar",
+          "texto": "Antes de tocar nada, haz una revisión rápida. Mira la zona de paso y la zona de carga. Comprueba que no hay material tirado, cajas abiertas ni restos de flejes en el suelo. Asegúrate de que los pasillos están libres y de que nada bloquea la salida de emergencia. Sé sincero contigo mismo. Cuando el turno aprieta, es fácil saltarse esta revisión. Dedica un minuto. Ese minuto puede evitarte una caída. Si algo no está como debe, no lo dejes para después.",
+          "descripcion_imagen": "An empty loading bay aisle with clear floor markings, a free pathway leading to a fire exit door with no sign, and no objects blocking the way. No people. Calm, uncluttered, neutral daylight.",
+          "puntos_clave": [
+            "Revisa la zona de paso y la zona de carga antes de empezar",
+            "Busca material tirado, cajas abiertas y pasillos bloqueados",
+            "Un minuto de revisión evita muchos problemas"
+          ],
+          "normas": []
+        },
+        {
+          "titulo": "Cómo avisar de una deficiencia",
+          "texto": "Si detectas algo que no está bien, avisa al responsable. No lo arregles por tu cuenta si no es tu tarea, y no lo ignores pensando que ya lo verá otro. Explica qué has visto, dónde está y desde cuándo, si lo sabes. Por ejemplo: hay aceite en el suelo junto a la rampa cuatro, desde esta mañana. Sé consciente de que preguntar da apuro, sobre todo el primer mes. Pero preguntar y avisar es parte del trabajo seguro. Nadie espera que lo sepas todo. Lo que sí se espera es que digas lo que ves.",
+          "descripcion_imagen": "A clean supervisor's clipboard resting on a metal table in a warehouse office, beside a closed logbook and a pen. No people visible. Realistic indoor light, neutral tones.",
+          "puntos_clave": [
+            "Avisa al responsable de cualquier deficiencia que detectes",
+            "Di qué has visto, dónde está y desde cuándo",
+            "Preguntar y avisar forma parte del trabajo seguro"
+          ],
+          "normas": []
+        }
+      ],
+      "descripcion_imagen": "A tidy industrial loading dock with an open roller shutter, empty painted floor lanes and stacked pallets at the edges, viewed from a low distance. No people, no text, no signs, realistic lighting."
+    },
+    {
+      "numero": 2,
+      "titulo": "Equipo de protección y pautas de trabajo seguro",
+      "secciones": [
+        {
+          "titulo": "Qué EPI te toca en tu puesto",
+          "texto": "Empecemos por el equipo de protección individual, o EPI, que es lo que llevas puesto para protegerte. No hay una lista única para todo el muelle. Lo que te corresponde lo dice la evaluación de riesgos de tu puesto. Si descargas cajas, puede que te pidan calzado de seguridad y guantes. Si trabajas cerca de la rampa, quizá también un chaleco reflectante. Pregunta a tu responsable antes de tu primer turno y no des nada por supuesto. Ponerte el equipo no es un trámite. Es lo que te protege cuando el turno aprieta. Y el turno aprieta casi siempre. Llegas, te dan el número de muelle y ya hay un camión esperando. En ese momento es tentador dejarse los guantes para luego. No lo hagas.",
+          "descripcion_imagen": "A clean loading dock interior with a pair of safety boots and yellow gloves placed neatly on a wooden bench in the foreground, soft daylight from a roll-up door, no people visible",
+          "puntos_clave": [
+            "El EPI que necesitas lo marca la evaluación de riesgos de tu puesto",
+            "Pregunta a tu responsable antes del primer turno",
+            "Usa el equipo completo, también cuando vas con prisa"
+          ],
+          "normas": []
+        },
+        {
+          "titulo": "Pautas de trabajo seguro en la carga",
+          "texto": "La empresa tiene sus propias pautas para cargar y descargar. Síguelas tal como están escritas, aunque en otro sitio se haga distinto. Imagina que llegan dos camiones a la vez y el compañero te dice que vayas rápido. Es normal sentir el empuje del turno. Pero si una pauta te dice que esperes a que el hueco esté libre, esperas. Si tienes dudas sobre cómo colocar una carga, para y pregunta. Sé que preguntar da un poco de apuro, sobre todo el primer mes. Pero preguntar cuesta unos segundos, y improvisar puede costar mucho más. Nadie espera que lo sepas todo desde el primer día.",
+          "descripcion_imagen": "Empty loading bay with painted floor lines and stacked pallets along the back wall, neatly arranged, warm overhead light, no people in frame",
+          "puntos_clave": [
+            "Sigue las pautas escritas de tu empresa, no las de otro sitio",
+            "Si tienes dudas sobre una carga, para y pregunta",
+            "Preguntar cuesta segundos; improvisar puede costar mucho"
+          ],
+          "normas": []
+        },
+        {
+          "titulo": "Revisa el material auxiliar antes de usarlo",
+          "texto": "El material auxiliar son las herramientas y ayudas que usas para mover la carga: transpaletas, cintas, calzos y similares. Antes de usar cualquier cosa, mira su estado. Busca ruedas dañadas, cables pelados, correas gastadas o partes sueltas. Si algo no está bien, no lo uses. Déjalo marcado y avisa a tu responsable, tal como se explicó en la lección anterior al revisar la zona. Un compañero con prisa puede decirte que el carro sirve igual. Tú decides con la revisión en la mano, no con la prisa. Una revisión de un minuto evita muchos problemas, y es mucho más barata que un accidente.",
+          "descripcion_imagen": "Close-up of a hand pallet truck with a visible wheel and handle in sharp focus on a concrete floor, clean and well lit, no people in frame",
+          "puntos_clave": [
+            "Revisa ruedas, correas y partes sueltas antes de cada uso",
+            "Si algo no está bien, no lo uses y avisa",
+            "Una revisión de un minuto evita muchos problemas"
+          ],
+          "normas": []
+        },
+        {
+          "titulo": "Cuando el cansancio pesa",
+          "texto": "Al final del turno el cansancio cuenta. Te pesan las piernas, llevas horas de pie y te cuesta fijarte en los detalles. Es justo entonces cuando conviene parar un momento. Revisa otra vez tu equipo y tus calzos. Si notas que no estás en condiciones de seguir con una tarea, dilo a tu responsable. Eso no es flojear. Es parte del trabajo seguro. En la próxima lección veremos primeros auxilios básicos en el muelle, para saber qué hacer si algo sale mal.",
+          "descripcion_imagen": "Row of folded high-visibility vests and a water bottle on a shelf near a changing room door, calm late-afternoon light, no people visible",
+          "puntos_clave": [
+            "Al final del turno, el cansancio afecta a la atención",
+            "Vuelve a revisar el equipo cuando notes cansancio",
+            "Avisar que no estás bien también es trabajo seguro"
+          ],
+          "normas": []
+        }
+      ],
+      "descripcion_imagen": "Organized industrial loading dock with protective equipment and tidy storage shelves in soft daylight, no people and no text or signs visible"
+    },
+    {
+      "numero": 3,
+      "titulo": "Primeros auxilios básicos en el muelle",
+      "secciones": [
+        {
+          "titulo": "Avisar bien y sin demora",
+          "texto": "Cuando pase algo grave en el muelle, lo primero es avisar. No esperes a ver si se arregla solo. En un turno con prisas es fácil pensar que otro ya ha llamado. Pero si todos piensan lo mismo, nadie llama. Sigue el protocolo de emergencias de tu empresa: dónde está el teléfono, a quién llamas y qué datos das. Di el lugar exacto del muelle, qué ha pasado y cuántas personas están afectadas. Si no sabes el número de la zona, pregunta antes de empezar el turno, no durante la emergencia. Y si ya has avisado, vuelve a comprobarlo tú mismo.",
+          "descripcion_imagen": "A wall-mounted red emergency telephone box beside a clean loading dock door, empty corridor, bright overhead light, no people, no text, no signs or pictograms",
+          "puntos_clave": [
+            "Sigue el protocolo de emergencias de tu empresa",
+            "Di el lugar exacto del muelle y qué ha pasado",
+            "Pregunta el número de la zona antes del turno",
+            "Comprueba que el aviso se ha recibido"
+          ],
+          "normas": []
+        },
+        {
+          "titulo": "Reconocer la señal de alarma",
+          "texto": "Hay señales que no admiten espera. Una persona que no responde al hablarle, que respira con dificultad o que tiene el color de la piel muy pálido o azulado necesita atención urgente. También si sangra mucho, si se queja de un fuerte dolor de pecho o si se ha golpeado la cabeza y se confunde. Un ejemplo típico: un compañero cae desde la plataforma de carga y dice que no siente una pierna. No lo levantes para comprobar. Avisa y mantenlo quieto. Si tienes dudas sobre la gravedad, trátalo como grave. Es mejor un aviso de más que uno de menos.",
+          "descripcion_imagen": "Empty loading dock platform with a folded blue first aid kit resting on the concrete floor in the foreground, soft daylight, no people, no text, no signs or pictograms",
+          "puntos_clave": [
+            "No responde o respira con dificultad: urgente",
+            "Sangrado abundante o golpe en la cabeza",
+            "Ante la duda, trátalo como grave",
+            "No levantes a un accidentado: avisa y espera"
+          ],
+          "normas": []
+        },
+        {
+          "titulo": "Medidas básicas hasta que llegue la ayuda",
+          "texto": "Mientras llega la ayuda, aplica solo lo que te han enseñado y lo que tienes en el botiquín de la zona. Si el accidentado sangra, presiona con un paño limpio sobre la herida. Si está inconsciente pero respira, colócalo de lado con cuidado, sin girarle la cabeza a la fuerza. Si no respira, la prioridad es la reanimación, y solo si tienes formación para ello. Habla con él en todo momento. Anota la hora del accidente y lo que has hecho, porque el personal sanitario lo va a preguntar. Revisa que el botiquín del muelle esté completo antes de empezar el turno, igual que revisas el material auxiliar.",
+          "descripcion_imagen": "Neatly arranged first aid cabinet mounted on a clean white wall, open door, sterile gauze packs visible on the shelves, no people, no text, no signs or pictograms",
+          "puntos_clave": [
+            "Presiona con un paño limpio si hay sangrado",
+            "Colócalo de lado si respira pero está inconsciente",
+            "Solo aplica lo que te han enseñado",
+            "Anota la hora y lo que has hecho"
+          ],
+          "normas": []
+        },
+        {
+          "titulo": "Mantener la calma y cuidar al compañero",
+          "texto": "Un accidente impone un ritmo rápido y el cuerpo se pone nervioso. Respira hondo un segundo antes de actuar. Asigna tareas claras: uno llama, otro busca el botiquín, otro despeja la zona para que los vehículos no pasen cerca. Si nadie te ha dado instrucciones concretas, pregunta a tu responsable en el momento, aunque parezca que interrumpes. Después del incidente, el compañero que ha pasado el susto también necesita parar y hablar con su responsable. El cansancio tras una emergencia es real, y no debe pasar a otro turno sin descanso.",
+          "descripcion_imagen": "Calm loading bay with a yellow safety barrier line on the floor and a fire extinguisher on a red stand, distant view, no people, no text, no signs or pictograms",
+          "puntos_clave": [
+            "Respira antes de actuar en una emergencia",
+            "Reparte tareas: avisar, buscar, despejar",
+            "Pregunta a tu responsable en el momento",
+            "Tras el incidente, habla y descansa"
+          ],
+          "normas": []
+        }
+      ],
+      "descripcion_imagen": "Quiet loading dock at dawn, empty bay with rolled safety mats neatly stacked against a wall, no people, no text, no signs or pictograms"
+    }
+  ],
+  "practicas": [
+    {
+      "numero": 1,
+      "caso": {
+        "situacion": "Son las seis de la mañana y acaba de llegar un camión a la puerta cuatro. El encargado te mete prisa para descargar. Al pasar junto a la rampa ves un palé a medio colocar, con cajas un poco ladeadas, justo en la zona por la que tendrías que cruzar con la transpaleta.",
+        "pregunta": "¿Qué haces antes de empezar a descargar?",
+        "decisiones": [
+          {
+            "texto": "Le pides al compañero de al lado que lo arregle él mismo rápido, para no perder tiempo.",
+            "consecuencia": "Tu compañero lo recoloca a toda prisa, pero no avisa a nadie y el palé queda igual de mal apoyado en el mismo sitio.",
+            "adecuada": false
+          },
+          {
+            "texto": "Empiezas a descargar directamente, porque el palé no parece tan inclinado y el encargado tiene prisa.",
+            "consecuencia": "Mientras cruzas con la transpaleta, una caja del palé se desliza y cae al suelo, a un metro de donde estabas.",
+            "adecuada": false
+          },
+          {
+            "texto": "Te paras un minuto a revisar la zona de paso y la de carga, y avisas al responsable del palé a medio colocar antes de seguir.",
+            "consecuencia": "El responsable manda a alguien a colocarlo bien y la zona queda libre para la descarga sin contratiempos.",
+            "adecuada": true
+          }
+        ]
+      },
+      "haz": [
+        "Antes de empezar, mira la zona de paso y la de carga.",
+        "Si ves algo mal colocado o en el suelo, avisa al responsable con qué es, dónde está y desde cuándo.",
+        "Dedica el minuto de revisión aunque el turno apriete."
+      ],
+      "no_hagas": [
+        "No empieces a trabajar sin mirar antes la zona.",
+        "No arregles por tu cuenta algo que no es tu tarea.",
+        "No ignores un riesgo pensando que ya lo verá otro."
+      ],
+      "lista": [
+        "Revisa la zona de paso antes de tocar nada.",
+        "Comprueba que no hay cajas abiertas ni restos de flejes en el suelo.",
+        "Verifica que los pasillos están libres.",
+        "Asegúrate de que nada bloquea la salida de emergencia.",
+        "Avisa al responsable si algo no está como debe."
+      ],
+      "pregunta_en_tu_centro": [
+        "¿Quién es el responsable al que tengo que avisar de un riesgo en el muelle?",
+        "¿Cómo se registra o comunica un aviso de riesgo en esta empresa?",
+        "¿Qué zonas del muelle tienen un procedimiento de revisión propio?"
+      ],
+      "terminos": [
+        {
+          "termino": "Palé",
+          "definicion": "Plataforma de madera o plástico sobre la que se apilan las cargas para moverlas con carretilla o transpaleta."
+        },
+        {
+          "termino": "Flejes",
+          "definicion": "Bandas de plástico o metal que sujetan la carga apilada, y que pueden quedar sueltas en el suelo."
+        },
+        {
+          "termino": "Evaluación de riesgos",
+          "definicion": "Documento de la empresa que identifica los peligros del puesto y las medidas para controlarlos."
+        }
+      ]
+    },
+    {
+      "numero": 2,
+      "caso": {
+        "situacion": "Llegas a tu primer turno en el muelle y te dan el número de muelle. Ya hay un camión esperando con la puerta abierta. Tus guantes están en la taquilla, a unos metros, y el compañero que descarga contigo ya ha empezado a pasar cajas sin ellos.",
+        "pregunta": "¿Qué haces antes de empezar a descargar?",
+        "decisiones": [
+          {
+            "texto": "Descargas unas cuantas cajas con una mano y te pones los guantes cuando el camión esté vacío.",
+            "consecuencia": "Las primeras cajas pesan más de lo que parecían y te rozas los dedos contra el borde de la plataforma. Te pasa justo en el momento en que el turno aprieta.",
+            "adecuada": false
+          },
+          {
+            "texto": "Vas a la taquilla, te pones los guantes y el calzado que te han asignado, y luego empiezas a descargar.",
+            "consecuencia": "Tardas un par de minutos más en empezar. Cuando el compañero te pide que te des prisa, sigues tu ritmo y no pasa nada que lamentar.",
+            "adecuada": true
+          },
+          {
+            "texto": "Empiezas a descargar sin guantes, porque el compañero lo hace y el camión no espera.",
+            "consecuencia": "Notas los cantos de las cajas en las manos desde la tercera descarga. Acabas el turno con las palmas levantadas y sin saber si podrás repetir mañana.",
+            "adecuada": false
+          }
+        ]
+      },
+      "haz": [
+        "Ponte el EPI que te corresponde antes de tocar la primera carga, aunque haya prisa.",
+        "Pregunta a tu responsable qué equipo necesitas antes de tu primer turno.",
+        "Sigue las pautas escritas de la empresa para cargar y descargar, aunque otros lo hagan distinto."
+      ],
+      "no_hagas": [
+        "No dejes los guantes para luego porque el camión espere.",
+        "No improvises la colocación de una carga cuando tengas dudas: para y pregunta.",
+        "No uses un material auxiliar que tenga piezas dañadas o sueltas."
+      ],
+      "lista": [
+        "Comprueba que llevas el calzado y los guantes asignados antes de subir a la rampa.",
+        "Revisa ruedas, cables, correas y partes sueltas de la transpaleta antes de usarla.",
+        "Señala con una marca cualquier material en mal estado y avisa a tu responsable.",
+        "Repasa tu equipo y tus calzos al final del turno, cuando estés más cansado."
+      ],
+      "pregunta_en_tu_centro": [
+        "¿Qué EPI me corresponde para mi puesto según la evaluación de riesgos?",
+        "¿Dónde están las pautas escritas de carga y descarga que debo seguir?",
+        "¿A quién aviso si un material auxiliar no está en buen estado y cómo lo marco?"
+      ],
+      "terminos": [
+        {
+          "termino": "EPI",
+          "definicion": "Equipo de protección individual: lo que llevas puesto para protegerte, como calzado de seguridad, guantes o chaleco."
+        },
+        {
+          "termino": "Transpaleta",
+          "definicion": "Carro con ruedas que se usa para mover palés y cargas por el muelle."
+        },
+        {
+          "termino": "Calzo",
+          "definicion": "Cuña o tope que se coloca para inmovilizar una carga o una rueda y evitar que se mueva."
+        }
+      ]
+    },
+    {
+      "numero": 3,
+      "caso": {
+        "situacion": "Es media mañana en el muelle y vas con prisas porque hay tres camiones esperando. Un compañero se cae de la plataforma de carga y, al levantarse, te dice que no nota una pierna. Otro compañero te dice: 'Tranquilo, seguro que ya ha llamado alguien, mejor seguimos descargando y lo miramos luego'.",
+        "pregunta": "¿Qué haces en los primeros segundos?",
+        "decisiones": [
+          {
+            "texto": "Le pides que se quede quieto, avisas tú mismo al teléfono de emergencias y das el lugar exacto, lo que ha pasado y cuántas personas están afectadas.",
+            "consecuencia": "Llega la ayuda en el tiempo previsto porque los datos eran claros desde la primera llamada. Tu compañero no tiene que moverse mientras esperáis.",
+            "adecuada": true
+          },
+          {
+            "texto": "Le ayudas a levantarse y a sentarse en una caja para que esté más cómodo mientras terminas la descarga del camión.",
+            "consecuencia": "Tu compañero se queja cada vez más de la pierna y al rato no puede apoyarla. Cuando por fin se avisa, ya han pasado varios minutos y el personal sanitario tiene que empezar de cero.",
+            "adecuada": false
+          },
+          {
+            "texto": "Confías en que alguien ya haya llamado, sigues con la descarga y compruebas más tarde si el aviso se hizo.",
+            "consecuencia": "Nadie había llamado, porque cada uno pensaba lo mismo. Cuando lo compruebas, la ayuda tarda en llegar más de lo que debería.",
+            "adecuada": false
+          }
+        ]
+      },
+      "haz": [
+        "Avisa tú mismo, aunque creas que otro ya lo ha hecho.",
+        "Mantén quieto al accidentado si dice que no siente una pierna o tienes dudas de la gravedad.",
+        "Di el lugar exacto del muelle, qué ha pasado y cuántas personas están afectadas."
+      ],
+      "no_hagas": [
+        "No lo levantes para comprobar cómo está.",
+        "No des por hecho que otro ya ha llamado al servicio de emergencias.",
+        "No sigas con el trabajo mientras esperas a la ayuda, si hay un accidentado."
+      ],
+      "lista": [
+        "Localiza el teléfono de emergencias de tu zona antes de empezar el turno.",
+        "Confirma que tienes el número de la zona del muelle apuntado.",
+        "Comprueba que el botiquín del muelle está completo al inicio del turno.",
+        "Revisa que el material auxiliar esté en su sitio y listo para usar.",
+        "Anota la hora del accidente y lo que has hecho mientras llega la ayuda."
+      ],
+      "pregunta_en_tu_centro": [
+        "¿Cuál es el número de emergencias que debo marcar desde el muelle?",
+        "¿Dónde está el teléfono más cercano y el botiquín de la zona?",
+        "¿A quién debo avisar primero si hay un accidente y a quién después?"
+      ],
+      "terminos": [
+        {
+          "termino": "Botiquín de la zona",
+          "definicion": "Conjunto de material de primeros auxilios que está en el muelle para usar mientras llega la ayuda."
+        },
+        {
+          "termino": "Plataforma de carga",
+          "definicion": "Zona elevada desde la que se carga y descarga mercancía, y desde donde pueden producirse caídas."
+        },
+        {
+          "termino": "Protocolo de emergencias",
+          "definicion": "Conjunto de pasos que indica la empresa para avisar, a quién llamar y qué datos dar en un accidente."
+        }
+      ]
+    }
+  ],
+  "tests": [
+    {
+      "numero": 1,
+      "preguntas": [
+        {
+          "enunciado": "Llegas al muelle al inicio de tu turno y ves un palé a medio colocar junto a la puerta, que podría caerse. ¿Qué es lo primero que debes hacer?",
+          "opciones": [
+            "Recolocarlo tú mismo lo más rápido posible para que no moleste a nadie",
+            "Avisar al responsable explicando qué has visto, dónde está y desde cuándo",
+            "Dejarlo como está, porque seguramente ya lo habrá visto otro compañero",
+            "Apartarlo a un lado de la puerta para despejar el paso y seguir con tu trabajo"
+          ],
+          "correcta": 1,
+          "explicacion": "Si la carga no es tu tarea, lo que se espera es que lo comuniques al responsable con los detalles, no que lo arregles por tu cuenta ni que asumas que otro ya lo ha visto.",
+          "seccion": 4,
+          "norma": ""
+        },
+        {
+          "enunciado": "Antes de empezar a trabajar en la zona de carga, ¿qué revisión rápida conviene hacer?",
+          "opciones": [
+            "Revisar solo la zona de carga, que es donde vas a trabajar realmente",
+            "Comprobar únicamente que la salida de emergencia tiene la señalización en buen estado",
+            "Mirar la zona de paso y la de carga, buscando material tirado, cajas abiertas o restos de flejes",
+            "Esperar a que el turno se tranquilice para hacer una revisión más completa"
+          ],
+          "correcta": 2,
+          "explicacion": "La revisión rápida cubre la zona de paso y la de carga, y busca obstáculos y restos en el suelo antes de tocar nada. Dedicarle un minuto puede evitar una caída.",
+          "seccion": 3,
+          "norma": ""
+        },
+        {
+          "enunciado": "Durante la primera semana notas que hay aceite en el suelo junto a la rampa cuatro. Te da apuro avisar porque aún no llevas mucho tiempo. ¿Qué debes hacer?",
+          "opciones": [
+            "Esperar a tener más experiencia antes de comentar cosas que puedan parecer obvias",
+            "Limpiar el aceite con lo que tengas a mano, ya que es una cosa pequeña",
+            "Preguntar a un compañero por si ya se ha informado, sin comunicarlo al responsable",
+            "Avisar igualmente, indicando que hay aceite junto a la rampa cuatro y desde cuándo, si lo sabes"
+          ],
+          "correcta": 3,
+          "explicacion": "Preguntar y avisar forma parte del trabajo seguro, y no se espera que lo sepas todo, sino que digas lo que ves. Avisar al responsable con los detalles es lo que cuenta.",
+          "seccion": 4,
+          "norma": ""
+        },
+        {
+          "enunciado": "Un camión acaba de llegar a la puerta y el turno va con mucha prisa. ¿Qué riesgo principal debes tener presente al moverte por la zona?",
+          "opciones": [
+            "Que la carga mal colocada pueda caerse sobre quien pasa por debajo",
+            "Que el suelo esté mojado por la limpieza de la mañana y resbale al caminar",
+            "Que la iluminación de la zona de carga sea insuficiente para ver bien las cajas",
+            "Que el ruido de los camiones impida oír las señales de los compañeros"
+          ],
+          "correcta": 0,
+          "explicacion": "Entre los riesgos más repetidos en un muelle están las carretillas y vehículos, la caída desde la rampa o el borde, y la carga mal colocada que puede caer sobre quien pasa. Esa última es la que el texto relaciona con el palé mal colocado.",
+          "seccion": 2,
+          "norma": ""
+        },
+        {
+          "enunciado": "¿Cuál de estas preguntas resume mejor cómo debes mirar la zona del muelle en tu día a día?",
+          "opciones": [
+            "¿Qué zona tiene más cajas apiladas y cuál puedo evitar al pasar?",
+            "¿Qué puede moverse, caerse o cruzarse cerca de mí?",
+            "¿Qué vehículo tiene prioridad de paso según la costumbre del muelle?",
+            "¿Cuánto tiempo me queda para terminar la carga antes del cambio de turno?"
+          ],
+          "correcta": 1,
+          "explicacion": "El texto invita a preguntarse siempre qué puede moverse, caerse o cruzarse cerca, porque ahí están los riesgos. Las prioridades de paso dependen de cada empresa y no son una regla general del muelle.",
+          "seccion": 2,
+          "norma": ""
+        }
+      ]
+    },
+    {
+      "numero": 2,
+      "preguntas": [
+        {
+          "enunciado": "Llegas a tu primer turno y el responsable todavía no te ha dicho qué EPI necesitas para tu puesto. Un compañero te dice que te pongas lo que tengas a mano. ¿Qué haces?",
+          "opciones": [
+            "Te pones lo que tengas a mano, porque algo de protección es mejor que nada",
+            "Preguntas a tu responsable qué equipo te corresponde antes de empezar, sin dar nada por supuesto",
+            "Te pones el EPI de tu compañero, que sabe mejor qué hace falta en el muelle",
+            "Empiezas a trabajar sin EPI y te lo pones cuando veas que la tarea lo requiere"
+          ],
+          "correcta": 1,
+          "explicacion": "El EPI depende de la evaluación de riesgos de tu puesto, no de lo que se use en general en el muelle. Lo correcto es preguntar a tu responsable antes del primer turno.",
+          "seccion": 1,
+          "norma": ""
+        },
+        {
+          "enunciado": "Acaba de llegar un camión y te dan el número de muelle, pero hay prisa y te planteas dejarte los guantes para más tarde. ¿Qué es lo adecuado?",
+          "opciones": [
+            "Dejarte los guantes para más tarde, siempre que descargues con cuidado",
+            "Ponerte los guantes solo cuando notes que la carga pesa demasiado",
+            "Ponerte el equipo antes de empezar, aunque el turno apriete",
+            "Empezar la descarga y pedir el equipo a mitad de tarea si hace falta"
+          ],
+          "correcta": 2,
+          "explicacion": "El equipo es lo que te protege justo cuando el turno aprieta, así que no se deja para después. Ponértelo al empezar es parte del trabajo, no un trámite.",
+          "seccion": 1,
+          "norma": ""
+        },
+        {
+          "enunciado": "Llegan dos camiones a la vez y el compañero te pide que vayas más rápido. Hay una pauta de la empresa que dice que esperes a que el hueco de carga esté libre. ¿Qué haces?",
+          "opciones": [
+            "Esperas a que el hueco esté libre, porque así lo marca la pauta de la empresa",
+            "Aceleras para no retrasar al compañero, porque en el muelle se trabaja así",
+            "Haces una mezcla de ambos métodos según te parezca más eficiente",
+            "Empiezas a cargar en el hueco que veas primero y avisas después"
+          ],
+          "correcta": 0,
+          "explicacion": "Las pautas de la empresa se siguen tal como están escritas, aunque en otro sitio se haga distinto. Si la pauta dice que esperes, esperas, aunque haya presión.",
+          "seccion": 2,
+          "norma": ""
+        },
+        {
+          "enunciado": "Tienes dudas sobre cómo colocar una carga en la transpaleta y te da apuro preguntar porque es tu primer mes. ¿Qué conviene hacer?",
+          "opciones": [
+            "Colocar la carga como te parezca más lógico para no molestar al responsable",
+            "Pedirle a otro compañero que la coloque sin decir nada al responsable",
+            "Seguir adelante y corregir la colocación si la carga empieza a moverse",
+            "Parar y preguntar, porque preguntar cuesta unos segundos y improvisar puede costar mucho más"
+          ],
+          "correcta": 3,
+          "explicacion": "Preguntar tiene un coste muy pequeño comparado con un accidente por improvisar. Nadie espera que lo sepas todo desde el primer día.",
+          "seccion": 2,
+          "norma": ""
+        },
+        {
+          "enunciado": "Vas a usar una transpaleta y notas que una rueda está dañada. Un compañero con prisa te dice que sirve igual. ¿Qué haces?",
+          "opciones": [
+            "No la usas, la marcas como no válida y avisas a tu responsable",
+            "La usas con cuidado, porque el compañero conoce bien ese equipo y seguro que aguanta",
+            "La usas solo para cargas ligeras hasta que termines el turno y avisas al final",
+            "La usas una vez y, si da problemas, entonces avisas a tu responsable"
+          ],
+          "correcta": 0,
+          "explicacion": "Si el material auxiliar no está en buen estado, no se usa. Lo marcas, avisas al responsable y decides con la revisión en la mano, no con la prisa de otros.",
+          "seccion": 3,
+          "norma": ""
+        }
+      ]
+    },
+    {
+      "numero": 3,
+      "preguntas": [
+        {
+          "enunciado": "Ves que un compañero se ha caído de la plataforma de carga y está en el suelo. Te dice que no siente una pierna. ¿Qué haces primero?",
+          "opciones": [
+            "Avisas según el protocolo de emergencias y lo mantienes quieto sin moverlo",
+            "Lo levantas despacio para comprobar si puede apoyarse y ver el alcance del golpe",
+            "Esperas a ver si mejora en unos minutos antes de llamar a nadie",
+            "Le pides que se incorpore por sí mismo para evitar que se quede inmóvil"
+          ],
+          "correcta": 0,
+          "explicacion": "Ante una caída con pérdida de sensibilidad hay que avisar de inmediato y no mover al accidentado, porque un movimiento brusco puede agravar una lesión que todavía no conoces. Si tienes dudas sobre la gravedad, trátalo como grave.",
+          "seccion": 2,
+          "norma": ""
+        },
+        {
+          "enunciado": "Estás en el muelle y pasa algo grave. Crees que alguien ya habrá llamado a emergencias, así que decides seguir con tu tarea. ¿Qué es lo correcto?",
+          "opciones": [
+            "Seguir con tu tarea, porque si alguien ya ha avisado no hace falta que llames tú",
+            "Avisar solo si el responsable de la zona te lo pide expresamente",
+            "Preguntar a tus compañeros si alguno ha llamado y esperar su respuesta antes de hacer nada",
+            "Avisar tú igualmente siguiendo el protocolo y volver después a comprobar que el aviso se ha hecho"
+          ],
+          "correcta": 3,
+          "explicacion": "En una emergencia no se da por hecho que otro ha llamado, porque si todos piensan lo mismo nadie llama. Lo que toca es avisar tú y, una vez hecho, comprobarlo tú mismo.",
+          "seccion": 1,
+          "norma": ""
+        },
+        {
+          "enunciado": "Atiendes a un compañero que ha sufrido un golpe en la cabeza y empieza a confundirse al hablarle. ¿Cómo lo tratas?",
+          "opciones": [
+            "Como un caso leve mientras no pierda el conocimiento, y lo dejas seguir trabajando un rato",
+            "Lo tumbas boca arriba y le das agua para que se recupere antes de avisar a nadie",
+            "Como un caso grave, avisas y no lo dejas solo ni lo mueves",
+            "Le pides que se levante y camine para comprobar que se encuentra bien"
+          ],
+          "correcta": 2,
+          "explicacion": "Un golpe en la cabeza con confusión es una señal que no admite espera, y ante la duda hay que tratarlo como grave. Avisar pronto es mejor que avisar tarde.",
+          "seccion": 2,
+          "norma": ""
+        },
+        {
+          "enunciado": "Un compañero está inconsciente en el muelle, pero respira. Tienes que colocarlo en una posición segura mientras llega la ayuda. ¿Qué haces?",
+          "opciones": [
+            "Lo incorporas sentándolo para que la respiración le resulte más fácil",
+            "Lo colocas de lado con cuidado, sin girarle la cabeza a la fuerza",
+            "Le giras la cabeza hacia un lado para que no se ahogue con la saliva",
+            "Le levantas las piernas por encima del corazón y lo dejas así sin tocarle más"
+          ],
+          "correcta": 1,
+          "explicacion": "Si está inconsciente pero respira, la posición lateral ayuda a que no se obstruyan las vías respiratorias, siempre sin forzar el cuello. Hay que hablarle en todo momento mientras llega la ayuda.",
+          "seccion": 3,
+          "norma": ""
+        },
+        {
+          "enunciado": "Tras un accidente en el muelle, un compañero que ha pasado un buen susto quiere seguir trabajando en el siguiente turno sin parar. ¿Qué debe hacer?",
+          "opciones": [
+            "Seguir en el siguiente turno, porque el susto se le pasa trabajando",
+            "Descansar solo si el accidentado es un compañero cercano a él",
+            "Esperar a que el cansancio desaparezca por sí solo sin comentarlo con nadie",
+            "Parar y hablar con su responsable antes de pasar a otro turno sin descanso"
+          ],
+          "correcta": 3,
+          "explicacion": "El cansancio tras una emergencia es real y el compañero necesita parar y hablar con su responsable antes de volver a trabajar. Pasar directamente a otro turno sin descanso no es lo adecuado.",
+          "seccion": 4,
+          "norma": ""
+        }
+      ]
+    }
+  ],
+  "audios": [],
+  "imagenes": [],
+  "pruebas_test": [
+    {
+      "numero": 1,
+      "modelo": "claude-haiku-5-5",
+      "huella": "69081af910490964",
+      "sin_leccion": [
+        1,
+        2,
+        3,
+        0,
+        1
+      ],
+      "con_leccion": [
+        1,
+        2,
+        3,
+        0,
+        1
+      ]
+    },
+    {
+      "numero": 2,
+      "modelo": "claude-haiku-5-5",
+      "huella": "a45a2be6cbf11657",
+      "sin_leccion": [
+        1,
+        2,
+        0,
+        3,
+        0
+      ],
+      "con_leccion": [
+        1,
+        3,
+        0,
+        3,
+        0
+      ]
+    },
+    {
+      "numero": 3,
+      "modelo": "claude-haiku-5-5",
+      "huella": "e47330beb4fdedc7",
+      "sin_leccion": [
+        0,
+        3,
+        2,
+        1,
+        3
+      ],
+      "con_leccion": [
+        0,
+        3,
+        2,
+        1,
+        3
+      ]
+    }
+  ],
+  "normas": [],
+  "contrastes": [],
+  "videos": []
+}
