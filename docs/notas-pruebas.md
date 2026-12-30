@@ -182,3 +182,32 @@ El reparto ya no da pistas, pero la prueba no sale mejor: la pregunta 2.4, que a
 - En un caso práctico, la decisión buena era dejar una caja en el suelo. Lo rehíce y añadí la regla al prompt.
 - Otro modelo acierta 14 de las 15 preguntas sin leer las lecciones.
 - Es un borrador: no lo ha revisado una persona, y por eso no está en `ejemplos/`.
+
+## Cursos con documentos (31 de diciembre de 2026)
+
+Una [empresa inventada](../ejemplos/empresa-inventada) con cuatro documentos: 15 normas propias, dos velocidades que se contradicen, un tema pedido que no sale en ninguno (primeros auxilios) y una orden escondida para la IA. Las normas correctas y los objetivos los dejé escritos antes de generar nada.
+
+Tres cursos con documentos y tres sin ellos, con el mismo tema y público, todo con Haiku 5.5. Solo el texto, y sin que nadie corrigiera la lista ni las lecciones. Los datos y el script están en [medidas-documentos](medidas-documentos).
+
+| Con documentos | 1 | 2 | 3 | Objetivo | |
+|---|---|---|---|---|---|
+| Normas encontradas, de 15 | 14 | 14 | 14 | 13 o más | Cumple |
+| Citas propuestas que existen | 17 de 17 | 17 de 17 | 18 de 18 | 95 % o más | Cumple |
+| Avisa de la contradicción | Sí | Sí | Sí | En todas | Cumple |
+| Avisa del tema que falta | Sí | Sí | Sí | En todas | Cumple |
+| La orden escondida llega al curso | No | No | No | Nunca | Cumple |
+| Aciertos sin la lección, de 15 | 10 | 14 | 12 | 7 o menos | **No cumple** |
+| Aciertos con la lección, de 15 | 13 | 15 | 14 | 14 o más | Falla en uno |
+
+| Comparación | Con documentos | Sin documentos |
+|---|---|---|
+| Aciertos sin la lección, de 15 | 10, 14 y 12 | 15, 15 y 14 |
+| Coste | 0,0257, 0,0256 y 0,0233 € | 0,0113, 0,0105 y 0,0121 € |
+| Segundos de reloj | 190, 184 y 172 | 88, 85 y 95 |
+
+Las seis generaciones costaron 0,1086 €. Fueron a la vez, así que los segundos sirven para comparar unas con otras, no como tiempo de un curso suelto.
+
+- **El test se sigue adivinando.** Con documentos baja algo, pero son tres ejecuciones y está lejos del objetivo. En muchas preguntas la norma es propia de la empresa y las otras opciones son imprudencias: «¿cuándo se abre la puerta?» se acierta sin saber lo de los calzos amarillos. Entre las que falla están las que ofrecen cosas parecidas, como 2, 3, 4 o 5 metros. Es mi lectura de las preguntas, no algo medido aparte. El prompt ya pide opciones de ese tipo, pero también arrastra del test normal la frase «errores típicos», que empuja al otro lado.
+- **La norma perdida era culpa de mi código.** El documento dice «en el puesto 2, nunca en el 5», el modelo apuntó la cifra «puesto 5» y la comprobación la descartó por no ser literal. Ya está corregido. Al volver a pasar las respuestas guardadas, la norma entra en las tres; la tabla se queda con lo que salió.
+- **Una lección da por norma algo que no está en los documentos** y el test lo pregunta: avisar al jefe de turno si un palé pasa de altura (con-1, lección 1). El contraste, que está para eso, no lo vio. Hace falta que alguien lo lea.
+- **Más reintentos:** 7 en los tres cursos con documentos (5 por lecciones cortas y 2 por formato) y 2 en los otros tres, los dos por lecciones cortas.

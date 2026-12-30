@@ -159,7 +159,13 @@ Los detalles y las cifras están en [docs/notas-pruebas.md](docs/notas-pruebas.m
   - Di los tres tests del primer curso de ejemplo, ya corregidos, a otro modelo sin la lección: Haiku acertó las 15 preguntas, y Sonnet también. En el curso de ejemplo actual, Haiku acertó 14 tras la revisión y las 15 después de equilibrar las longitudes. Al azar, acertar las 5 de un test pasa una vez de cada mil.
   - Creo que el problema es de fondo: en prevención de riesgos, la opción correcta casi siempre es la conducta prudente, y eso se adivina. No lo tengo separado del todo, porque en esos tests corregidos la correcta era la más corta en 11 de 15 y pudo ayudar. En el ejemplo actual está repartida (la más larga en 4, la más corta en 3) y Haiku las acierta igual. Son 15 preguntas y una ejecución de cada: ni demuestra que el cambio mejore el test ni que lo empeore.
   - Regenerar los tests pidiendo preguntas que exijan haber leído la lección tampoco sirvió: otra vez 15 de 15.
-  - Lo que sí hace la prueba es decírselo a quien revisa, con una cifra en vez de una impresión. Creo que lo que lo arreglaría son los documentos de la empresa (punto 3 de lo que haría después): sus normas concretas no se adivinan.
+  - Lo que sí hace la prueba es decírselo a quien revisa, con una cifra en vez de una impresión.
+- **Los documentos de la empresa ayudan, pero no lo arreglan.**
+  - Creía que un test sobre normas propias no se podría adivinar. Lo medí con una empresa inventada: tres cursos con sus documentos y tres sin ellos, solo el texto y sin que nadie corrigiera nada.
+  - Sin leer la lección, Haiku acierta 10, 14 y 12 de 15 con documentos, y 15, 15 y 14 sin ellos. Mi objetivo era 7 o menos.
+  - Leyendo las preguntas, creo que el motivo son las opciones malas: muchas son imprudencias evidentes, así que gana la prudente aunque no se sepa la norma. El prompt pide lo contrario y no basta.
+  - Lo que sí funciona: encontró 14 de las 15 normas en las tres ejecuciones, avisó de la contradicción y del tema que faltaba, y no hizo caso a una orden escondida en un documento. La norma perdida era un fallo de mi comprobación, ya corregido.
+  - Todo está en [docs/notas-pruebas.md](docs/notas-pruebas.md) y [docs/medidas-documentos](docs/medidas-documentos).
 - **Lo aprobado podía dejar de ser lo que aprobé.** Regenerar una pieza por la línea de órdenes no le quitaba el visto bueno, y se podía exportar algo que nadie había mirado. Lo encontré en una auditoría del proyecto; ahora la aprobación guarda una huella del contenido. El resto de lo que salió está en [docs/auditoria.md](docs/auditoria.md).
 - **Una descripción de imagen vacía pasaba la validación.** El modelo de imagen se inventó a dos personas en un tren para una lección de equipos de protección. Ahora Pydantic la rechaza.
 - **La respuesta correcta caía en la segunda opción en 8 de 15 preguntas.** Pedirlo en el prompt no bastó, así que la posición la reparte el código.
@@ -178,7 +184,7 @@ Los detalles y las cifras están en [docs/notas-pruebas.md](docs/notas-pruebas.m
 
 1. **Probar el paquete SCORM en un Moodle real** y en la plataforma que use la empresa.
 2. **Cronometrar la revisión con una persona de formación.** La app ya lleva el cronómetro. Ese es el tiempo que de verdad decide si se llega a las 24 horas.
-3. **Documentos de la empresa como fuente** (su evaluación de riesgos, sus procedimientos), para que las lecciones citen sus normas en vez de remitir a ellas. Así el test podría preguntar por esas normas, que no se adivinan, y la prueba con otro modelo diría si lo consigue.
+3. **Tests que no se adivinen en los cursos con documentos.** Probaría con opciones malas del mismo tipo que la buena (otro canal, otra distancia, otro sitio) y con un modelo mejor solo para el test.
 4. **Usuarios y registro de quién aprueba qué** en la app de revisión, si la usara más de una persona.
 
 ## Puesta en marcha
@@ -188,7 +194,7 @@ Necesitas Python 3.11, [uv](https://docs.astral.sh/uv/) y ffmpeg (en Windows: `w
 ```powershell
 python -m uv sync
 copy .env.example .env    # y rellena ANTHROPIC_API_KEY, CLOUDFLARE_ACCOUNT_ID y CLOUDFLARE_API_TOKEN
-python -m uv run pytest   # 235 tests, sin red: los proveedores son simulados
+python -m uv run pytest   # 236 tests, sin red: los proveedores son simulados
 ```
 
 | Orden | Qué hace |

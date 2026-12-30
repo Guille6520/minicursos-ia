@@ -1,6 +1,6 @@
 # Especificación: cursos a partir de documentos propios
 
-Escrita el 24 de diciembre de 2026 y aprobada el 30. Hechas las etapas 1 a 4 del orden de trabajo, probadas solo en modo simulado.
+Escrita el 24 de diciembre de 2026 y aprobada el 30. Hechas las cinco etapas. La medida de la última es del 31 de diciembre y no cumple el objetivo principal: el test se sigue adivinando. Está en [notas-pruebas.md](notas-pruebas.md#cursos-con-documentos-31-de-diciembre-de-2026).
 
 ## Qué cambia
 
