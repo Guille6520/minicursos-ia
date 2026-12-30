@@ -156,7 +156,25 @@ conocer, explicadas en una frase.
 des instrucciones que la lección no dé."""
 
 
-def test(t: Temario, x: Leccion) -> str:
+# En un curso normal el error típico es una imprudencia. Con normas de empresa eso regala la
+# respuesta: gana la opción prudente aunque no se sepa la norma (docs/notas-pruebas.md)
+_OPCIONES_SIN_NORMAS = """\
+- Pregunta por lo que hay que hacer en una situación, no por definiciones de memoria.
+- Las opciones incorrectas deben ser creíbles (errores típicos), no absurdas."""
+
+_OPCIONES_CON_NORMAS = """\
+- Pregunta por el dato propio de la empresa que hace falta para trabajar bien: qué distancia, \
+qué canal, qué sitio, qué color, qué documento, quién.
+- Las cuatro opciones son la misma conducta responsable y solo cambian en ese dato. Quien no \
+haya hecho la lección tiene que verlas igual de sensatas. Ejemplo de otra empresa: «Se avería \
+una máquina. ¿A quién le das el parte?», con «Al encargado de turno», «A la oficina técnica», \
+«Al jefe de mantenimiento» y «Al responsable de almacén».
+- Ninguna opción es saltarse la norma, dejarla para luego, hacerla a medias ni cumplirla \
+solo a veces: eso se descarta por sentido común.
+- Ni el enunciado ni otra pregunta del test pueden dar la respuesta."""
+
+
+def test(t: Temario, x: Leccion, con_normas: bool = False) -> str:
     secciones = "\n\n".join(f"[Sección {i}] {s.texto}" for i, s in enumerate(x.secciones, 1))
     return f"""Escribe el test de evaluación de la lección {x.numero} del curso "{t.titulo}".
 
@@ -168,8 +186,7 @@ Texto de la lección:
 Requisitos:
 - Exactamente {PREGUNTAS_POR_LECCION} preguntas, cada una con 4 opciones y una sola correcta.
 - Todo lo que se pregunta tiene que poder responderse con el texto de la lección.
-- Pregunta por lo que hay que hacer en una situación, no por definiciones de memoria.
-- Las opciones incorrectas deben ser creíbles (errores típicos), no absurdas.
+{_OPCIONES_CON_NORMAS if con_normas else _OPCIONES_SIN_NORMAS}
 - No uses "todas las anteriores" ni "ninguna de las anteriores".
 - Las cuatro opciones de una pregunta tienen una longitud y un nivel de detalle \
 parecidos. La correcta no puede ser la más larga ni la única con matices.
@@ -354,10 +371,7 @@ Normas de la empresa que cuenta esta lección:
 
 - Cada pregunta comprueba una de estas normas, distinta mientras haya, y "norma" es su \
 identificador. Si no comprueba ninguna, vacío.
-- Pregunta por lo que es propio de esta empresa: su cifra, su canal, su sitio, su orden de \
-pasos. Quien no haya hecho la lección no tiene que poder acertar por sentido común.
-- Las opciones incorrectas son lo que haría otra empresa igual de sensata, no conductas \
-imprudentes. Si la norma tiene una cifra, las otras opciones llevan cifras parecidas."""
+- Si la norma tiene una cifra, las otras opciones llevan cifras parecidas."""
 
 
 SISTEMA_CONTRASTE = """Compruebas que un curso cuenta bien las normas de una empresa. Lo que \

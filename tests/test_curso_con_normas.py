@@ -298,3 +298,12 @@ def test_sin_documentos_la_web_no_habla_de_fuentes(registro):
     c = generar_texto_curso("Tema", "operarios", registro.carpeta, registro, texto, texto)
     web = vista_previa(c, registro.carpeta).parent
     assert not any("De dónde sale" in x.read_text(encoding="utf-8") for x in web.glob("*.html"))
+
+
+def test_el_prompt_del_test_no_pide_imprudencias_con_normas(curso):
+    from minicursos.generacion import prompts
+
+    sin = prompts.test(curso.temario, curso.lecciones[0])
+    con = prompts.test(curso.temario, curso.lecciones[0], con_normas=True)
+    assert "errores típicos" in sin and "misma conducta responsable" not in sin
+    assert "errores típicos" not in con and "misma conducta responsable" in con

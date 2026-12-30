@@ -158,7 +158,7 @@ def generar_test(
     curso: Curso, leccion: Leccion, registro: Registro, texto_test: ProveedorTexto,
     indicaciones: str = "",
 ) -> TestLeccion:
-    mensaje = prompts.test(curso.temario, leccion)
+    mensaje = prompts.test(curso.temario, leccion, bool(curso.normas))
     if curso.normas:
         mensaje += prompts.normas_para_test(curso.normas_de(leccion.normas))
     test = generar_validado(

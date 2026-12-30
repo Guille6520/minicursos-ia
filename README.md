@@ -194,7 +194,7 @@ Necesitas Python 3.11, [uv](https://docs.astral.sh/uv/) y ffmpeg (en Windows: `w
 ```powershell
 python -m uv sync
 copy .env.example .env    # y rellena ANTHROPIC_API_KEY, CLOUDFLARE_ACCOUNT_ID y CLOUDFLARE_API_TOKEN
-python -m uv run pytest   # 236 tests, sin red: los proveedores son simulados
+python -m uv run pytest   # 237 tests, sin red: los proveedores son simulados
 ```
 
 | Orden | Qué hace |
