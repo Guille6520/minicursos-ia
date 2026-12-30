@@ -211,3 +211,21 @@ Las seis generaciones costaron 0,1086 €. Fueron a la vez, así que los segundo
 - **La norma perdida era culpa de mi código.** El documento dice «en el puesto 2, nunca en el 5», el modelo apuntó la cifra «puesto 5» y la comprobación la descartó por no ser literal. Ya está corregido. Al volver a pasar las respuestas guardadas, la norma entra en las tres; la tabla se queda con lo que salió.
 - **Una lección da por norma algo que no está en los documentos** y el test lo pregunta: avisar al jefe de turno si un palé pasa de altura (con-1, lección 1). El contraste, que está para eso, no lo vio. Hace falta que alguien lo lea.
 - **Más reintentos:** 7 en los tres cursos con documentos (5 por lecciones cortas y 2 por formato) y 2 en los otros tres, los dos por lecciones cortas.
+
+### Los mismos cursos, con otro prompt para el test
+
+El mismo día cambié el prompt del test para los cursos con documentos: las cuatro opciones son la misma conducta responsable y solo cambia el dato de la empresa. Rehíce solo los 9 tests, sobre las mismas lecciones y con Haiku. Los datos están en [tests-rehechos](medidas-documentos/tests-rehechos).
+
+| Aciertos, de 15 | 1 | 2 | 3 | Objetivo |
+|---|---|---|---|---|
+| Sin la lección, antes | 10 | 14 | 12 | 7 o menos |
+| Sin la lección, ahora | 10 | 6 | 7 | 7 o menos |
+| Con la lección, antes | 13 | 15 | 14 | 14 o más |
+| Con la lección, ahora | 15 | 15 | 15 | 14 o más |
+
+Costó 0,0173 €. En total son 23 de 45 sin la lección, frente a 36 antes. Al azar serían unas 11.
+
+- **El primer curso no baja.** Quedan preguntas que se aciertan por sentido común («¿quién cuelga la ficha?»), porque lo típico es lo correcto (calzos amarillos) o quizá por suerte.
+- **Cambié el prompt después de ver los fallos de esta misma empresa.** Que mejore aquí no demuestra que mejore con otra.
+- **Se pierde algo:** ahora hay más preguntas de recordar un dato y menos de decidir en una situación. Lo segundo queda para el caso práctico de cada lección.
+- Los cursos sin documentos usan el prompt de siempre, y sus tests se siguen adivinando.

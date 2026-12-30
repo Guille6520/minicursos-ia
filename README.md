@@ -160,10 +160,11 @@ Los detalles y las cifras están en [docs/notas-pruebas.md](docs/notas-pruebas.m
   - Creo que el problema es de fondo: en prevención de riesgos, la opción correcta casi siempre es la conducta prudente, y eso se adivina. No lo tengo separado del todo, porque en esos tests corregidos la correcta era la más corta en 11 de 15 y pudo ayudar. En el ejemplo actual está repartida (la más larga en 4, la más corta en 3) y Haiku las acierta igual. Son 15 preguntas y una ejecución de cada: ni demuestra que el cambio mejore el test ni que lo empeore.
   - Regenerar los tests pidiendo preguntas que exijan haber leído la lección tampoco sirvió: otra vez 15 de 15.
   - Lo que sí hace la prueba es decírselo a quien revisa, con una cifra en vez de una impresión.
-- **Los documentos de la empresa ayudan, pero no lo arreglan.**
+- **Los documentos de la empresa no bastaban: había que cambiar también las preguntas.**
   - Creía que un test sobre normas propias no se podría adivinar. Lo medí con una empresa inventada: tres cursos con sus documentos y tres sin ellos, solo el texto y sin que nadie corrigiera nada.
   - Sin leer la lección, Haiku acierta 10, 14 y 12 de 15 con documentos, y 15, 15 y 14 sin ellos. Mi objetivo era 7 o menos.
-  - Leyendo las preguntas, creo que el motivo son las opciones malas: muchas son imprudencias evidentes, así que gana la prudente aunque no se sepa la norma. El prompt pide lo contrario y no basta.
+  - Leyendo las preguntas, creo que el motivo son las opciones malas: muchas son imprudencias evidentes, así que gana la prudente aunque no se sepa la norma. El prompt pedía lo contrario, pero arrastraba del test normal la frase «errores típicos».
+  - Cambié el prompt para que las cuatro opciones sean la misma conducta y solo cambie el dato de la empresa (otro canal, otra distancia, otro sitio). Con las mismas lecciones bajó a 10, 6 y 7 de 15, y leyendo la lección acierta las 15 en los tres. Dos de tres cumplen. Es la misma empresa con la que encontré el problema, así que falta probarlo con otra.
   - Lo que sí funciona: encontró 14 de las 15 normas en las tres ejecuciones, avisó de la contradicción y del tema que faltaba, y no hizo caso a una orden escondida en un documento. La norma perdida era un fallo de mi comprobación, ya corregido.
   - Todo está en [docs/notas-pruebas.md](docs/notas-pruebas.md) y [docs/medidas-documentos](docs/medidas-documentos).
 - **Lo aprobado podía dejar de ser lo que aprobé.** Regenerar una pieza por la línea de órdenes no le quitaba el visto bueno, y se podía exportar algo que nadie había mirado. Lo encontré en una auditoría del proyecto; ahora la aprobación guarda una huella del contenido. El resto de lo que salió está en [docs/auditoria.md](docs/auditoria.md).
@@ -184,7 +185,7 @@ Los detalles y las cifras están en [docs/notas-pruebas.md](docs/notas-pruebas.m
 
 1. **Probar el paquete SCORM en un Moodle real** y en la plataforma que use la empresa.
 2. **Cronometrar la revisión con una persona de formación.** La app ya lleva el cronómetro. Ese es el tiempo que de verdad decide si se llega a las 24 horas.
-3. **Tests que no se adivinen en los cursos con documentos.** Probaría con opciones malas del mismo tipo que la buena (otro canal, otra distancia, otro sitio) y con un modelo mejor solo para el test.
+3. **Probar los cursos con documentos con los de una empresa de verdad.** Hasta ahora solo los he medido con una inventada, y sus normas están pensadas para que no se adivinen.
 4. **Usuarios y registro de quién aprueba qué** en la app de revisión, si la usara más de una persona.
 
 ## Puesta en marcha

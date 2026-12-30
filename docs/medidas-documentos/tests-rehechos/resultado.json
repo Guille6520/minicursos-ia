@@ -1,0 +1,20 @@
+{
+  "con-1": {
+    "aciertos_sin_leccion": 10,
+    "aciertos_con_leccion": 15,
+    "preguntas_con_norma": 15,
+    "coste_eur": 0.006067
+  },
+  "con-2": {
+    "aciertos_sin_leccion": 6,
+    "aciertos_con_leccion": 15,
+    "preguntas_con_norma": 15,
+    "coste_eur": 0.00591
+  },
+  "con-3": {
+    "aciertos_sin_leccion": 7,
+    "aciertos_con_leccion": 15,
+    "preguntas_con_norma": 15,
+    "coste_eur": 0.005361
+  }
+}

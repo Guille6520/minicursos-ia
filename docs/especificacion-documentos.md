@@ -1,6 +1,6 @@
 # Especificación: cursos a partir de documentos propios
 
-Escrita el 24 de diciembre de 2026 y aprobada el 30. Hechas las cinco etapas. La medida de la última es del 31 de diciembre y no cumple el objetivo principal: el test se sigue adivinando. Está en [notas-pruebas.md](notas-pruebas.md#cursos-con-documentos-31-de-diciembre-de-2026).
+Escrita el 24 de diciembre de 2026 y aprobada el 30. Hechas las cinco etapas. La medida de la última es del 31 de diciembre y no cumplía el objetivo principal, que el test no se adivine. Con otro prompt lo cumplen dos de los tres cursos. Está en [notas-pruebas.md](notas-pruebas.md#cursos-con-documentos-31-de-diciembre-de-2026).
 
 ## Qué cambia
 
