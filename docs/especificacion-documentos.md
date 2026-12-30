@@ -1,6 +1,6 @@
 # Especificación: cursos a partir de documentos propios
 
-Escrita el 24 de diciembre de 2026 y aprobada el 30. Hechas las etapas 1 y 2 del orden de trabajo, probadas solo en modo simulado.
+Escrita el 24 de diciembre de 2026 y aprobada el 30. Hechas las etapas 1, 2 y 3 del orden de trabajo, probadas solo en modo simulado.
 
 ## Qué cambia
 
