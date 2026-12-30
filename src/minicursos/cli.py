@@ -7,6 +7,7 @@
     uv run minicursos imagenes <carpeta> [--simulado]           # portada e imagen por lección
     uv run minicursos video <carpeta>                           # MP4 por lección con ffmpeg
     uv run minicursos todo --tema "..." --publico "..."       # todo lo anterior seguido
+    uv run minicursos normas <documentos> --tema "..." --publico "..."  # normas de la empresa
     uv run minicursos continuar <carpeta>                       # termina un curso a medias
     uv run minicursos revisar                                   # app de revisión (Streamlit)
     uv run minicursos exportar <carpeta>                        # web, Moodle y SCORM de lo aprobado
@@ -191,6 +192,52 @@ def todo(
     return carpeta / "informe.json"
 
 
+def normas(
+    documentos: list[Path], tema: str, publico: str, carpeta: Path | None, simulado: bool,
+    rehacer: bool,
+) -> Path | None:
+    from minicursos.documentos import DocumentoNoValido
+    from minicursos.generacion.normas import CarpetaOcupada, extraer_normas, preparar_lista
+    from minicursos.normas import ruta_normas
+
+    ajustes = cargar_ajustes()
+    datos = cargar_precios()
+    carpeta = carpeta or ajustes.carpeta_salida / nombre_carpeta(tema)
+    try:
+        archivos = [(d.name, d.read_bytes()) for d in documentos]
+        lista = preparar_lista(tema, publico, archivos, carpeta, rehacer)
+    except (DocumentoNoValido, CarpetaOcupada, OSError) as e:
+        print(e, file=sys.stderr)
+        return None
+    if not simulado and not lista.terminada:
+        print("El texto de los documentos se manda a la API de Anthropic.")
+    registro = _registro(carpeta, datos, ajustes)
+    try:
+        with registro.seguir("sacar normas"):
+            lista = extraer_normas(
+                lista, carpeta, registro, crear_texto(ajustes, simulado)[0],
+                avisar=lambda paso: print(f"- {paso}...", flush=True),
+            )
+    finally:
+        ruta = guardar_informe(registro, datos)
+    for aviso in lista.avisos:
+        print(f"  Aviso: {aviso}")
+    for n in lista.normas:
+        espera = "" if n in lista.utilizables else " [en espera]"
+        print(f"  {n.id}{espera}: {' '.join(n.que.split())} ({n.origen})")
+        for aviso in n.avisos:
+            print(f"      Aviso: {aviso}")
+    for c in lista.contradicciones:
+        print(f"  Se contradicen {' y '.join(c.normas)}: {c.motivo}")
+    for d in lista.descartadas:
+        print(f"  Descartada: {' '.join(d.que.split())} ({d.motivo})")
+    print(
+        f"{len(lista.normas)} normas, {len(lista.utilizables)} listas para el curso. "
+        f"Lista para leer: {ruta_normas(carpeta).with_suffix('.md')}"
+    )
+    return ruta
+
+
 def observar(carpeta: Path, html: Path | None) -> int:
     from minicursos.observabilidad import pagina_html, texto_resumen
     from minicursos.registro import leer_llamadas
@@ -276,6 +323,14 @@ def _ejecutar(argv: list[str] | None = None) -> int:
     p.add_argument("--en-serie", action="store_true", help="de una en una, sin adelantar nada")
     p.add_argument("--rehacer", action="store_true", help=REHACER)
 
+    p = sub.add_parser("normas", help="saca las normas de los documentos de una empresa")
+    p.add_argument("documentos", type=Path, nargs="+", help="PDF con texto, .docx, .txt o .md")
+    p.add_argument("--tema", required=True)
+    p.add_argument("--publico", required=True)
+    p.add_argument("--carpeta", type=Path, default=None)
+    p.add_argument("--simulado", action="store_true", help="sin red: copia frases del texto")
+    p.add_argument("--rehacer", action="store_true", help="borra la lista que hubiera")
+
     p = sub.add_parser("continuar", help="termina un curso a medias sin repetir lo hecho")
     p.add_argument("carpeta", type=Path)
     p.add_argument("--simulado", action="store_true", help="sin red: respuestas de prueba")
@@ -309,8 +364,19 @@ def _ejecutar(argv: list[str] | None = None) -> int:
         ruta = todo(
             args.tema, args.publico, args.carpeta, args.simulado, args.en_serie, args.rehacer
         )
+    elif args.orden == "normas":
+        ruta = normas(
+            args.documentos, args.tema, args.publico, args.carpeta, args.simulado, args.rehacer
+        )
+        if ruta is None:
+            return 1
     elif args.orden == "continuar":
         from minicursos.generacion.lanzar import continuar
+        from minicursos.normas import ruta_normas
+
+        if ruta_normas(args.carpeta).exists() and not (args.carpeta / "curso.json").exists():
+            print("Generar el curso desde la lista de normas aún no está hecho.", file=sys.stderr)
+            return 1
 
         continuar(args.carpeta, cargar_ajustes(), cargar_precios(), args.simulado)
         ruta = args.carpeta / "informe.json"

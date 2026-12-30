@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import re
 
+from minicursos.citas import igualar
 from minicursos.esquemas import (
     Caso,
     Decision,
@@ -20,6 +21,12 @@ from minicursos.esquemas import (
     Temario,
     Termino,
     TestLeccion,
+)
+from minicursos.normas import (
+    Contradicciones,
+    ContradiccionPropuesta,
+    NormaPropuesta,
+    TandaNormas,
 )
 
 # 4 secciones de 100 palabras = 400 palabras por lección
@@ -114,6 +121,41 @@ def test_falso(numero: int) -> TestLeccion:
 test_falso.__test__ = False  # que pytest no la confunda con un test
 
 
+_OBLIGA = re.compile(
+    r"\b(debe\w*|hay que|prohibid\w+|obligatori\w+|máxim\w+|mínim\w+|nunca|siempre"
+    r"|no se puede\w*|no superar\w*)\b", re.I,
+)
+
+
+def normas_falsas(mensaje: str) -> TandaNormas:
+    """Copia las frases que suenan a obligación. No entiende nada, pero las citas son de
+    verdad, así que el resto del flujo se prueba con los documentos que se le den."""
+    normas = []
+    for m in re.finditer(
+        r'<fragmento id="([^"]+)"[^>]*apartado="([^"]*)">\n(.*?)\n</fragmento>', mensaje, re.S
+    ):
+        texto = m.group(3).removeprefix(m.group(2))
+        for frase in re.split(r"(?<=[.!?])\s+|\n\n+| \| ", texto):
+            frase = frase.strip()
+            if _OBLIGA.search(frase) and 8 <= len(frase) <= 300:
+                normas.append(NormaPropuesta(
+                    que=igualar(frase)[0], cita=frase, fragmento=m.group(1),
+                    cifras=re.findall(r"\d+(?:[.,]\d+)* ?(?:metros|km/h|kg|minutos|horas)", frase),
+                ))
+    return TandaNormas(normas=normas)
+
+
+def contradicciones_falsas(mensaje: str) -> Contradicciones:
+    """Da por contradictorias las que solo cambian en la cifra."""
+    grupos: dict[str, list[str]] = {}
+    for m in re.finditer(r'<norma id="([^"]+)"[^>]*>.*?Cita: (.*?)</norma>', mensaje):
+        grupos.setdefault(re.sub(r"\d+", "#", m.group(2).lower()), []).append(m.group(1))
+    return Contradicciones(contradicciones=[
+        ContradiccionPropuesta(normas=ids, motivo="Dicen lo mismo con cifras distintas")
+        for frase, ids in grupos.items() if len(ids) > 1 and "#" in frase
+    ])
+
+
 def responder(sistema: str, mensaje: str, esquema: dict | None) -> str:
     """Decide qué devolver según el esquema que se pide."""
     titulo = (esquema or {}).get("title")
@@ -134,4 +176,8 @@ def responder(sistema: str, mensaje: str, esquema: dict | None) -> str:
             buenas = re.findall(rf"  (\d)\. {OPCION_BUENA}$", mensaje, flags=re.MULTILINE)
             return RespuestasTest(respuestas=[int(x) for x in buenas]).model_dump_json()
         return RespuestasTest(respuestas=[0] * 5).model_dump_json()
+    if titulo == "TandaNormas":
+        return normas_falsas(mensaje).model_dump_json()
+    if titulo == "Contradicciones":
+        return contradicciones_falsas(mensaje).model_dump_json()
     return "Texto de prueba."
