@@ -6,10 +6,12 @@ import pytest
 from pydantic import ValidationError
 
 from minicursos.config import cargar_ajustes
+from minicursos.documentos import Fragmento
 from minicursos.edicion_normas import (
     CitaNoEncontrada,
     aceptar,
     anadir,
+    comprobar_norma,
     corregir,
     decidir,
     en_su_sitio,
@@ -18,7 +20,13 @@ from minicursos.edicion_normas import (
 )
 from minicursos.generacion.lanzar import sacar_normas, seguir_con_normas
 from minicursos.generacion.normas import comparar_normas
-from minicursos.normas import cargar_normas, en_markdown, guardar_normas
+from minicursos.normas import (
+    Descartada,
+    NormaPropuesta,
+    cargar_normas,
+    en_markdown,
+    guardar_normas,
+)
 from minicursos.proveedores.simulado import TextoSimulado
 
 DOCUMENTO = """Paso previo.
@@ -137,3 +145,17 @@ def test_lo_decidido_se_guarda(lista, registro):
     anadir(lista, "Avisa al encargado de turno")
     guardar_normas(lista, registro.carpeta)
     assert cargar_normas(registro.carpeta) == lista
+
+
+def test_una_cifra_que_la_cita_dice_con_otras_palabras_no_descarta_la_norma():
+    # Pasó en las tres ejecuciones de docs/medidas-documentos
+    cita = "Las carretillas se dejan cargando en el puesto 2, nunca en el 5."
+    fragmento = Fragmento(id="d1-f1", documento="a.txt", texto=cita)
+
+    def comprobar(*cifras):
+        propuesta = NormaPropuesta(que=cita, cita=cita, fragmento="d1-f1", cifras=list(cifras))
+        return comprobar_norma(propuesta, {"d1-f1": fragmento}, "N1")
+
+    assert comprobar("puesto 2", "puesto 5").cifras == ["puesto 2"]
+    assert isinstance(comprobar("puesto 6"), Descartada)
+    assert isinstance(comprobar("5 metros"), Descartada)

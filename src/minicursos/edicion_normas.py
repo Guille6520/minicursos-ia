@@ -57,11 +57,18 @@ def comprobar_norma(
     sitio = localizar(propuesta.cita, fragmento.texto)
     if sitio is None:
         return descartar("la cita no está en el documento tal cual")
-    inventadas = [x for x in propuesta.cifras if localizar(x, propuesta.cita) is None]
+    # "En el puesto 2, nunca en el 5": el modelo apunta "puesto 5", que no está tal cual pero
+    # tampoco es inventado. Con que esté cada palabra me vale
+    inventadas = [
+        x for x in propuesta.cifras
+        if any(localizar(palabra, propuesta.cita) is None for palabra in x.split())
+    ]
     texto = " ".join((propuesta.que, propuesta.quien, propuesta.cuando))
     if inventadas := inventadas or cifras_que_faltan(texto, propuesta.cita):
         return descartar(f"lleva una cifra que la cita no dice: {', '.join(inventadas)}")
-    return _norma(propuesta.model_dump(), id_norma, fragmento, sitio)
+    datos = propuesta.model_dump()
+    datos["cifras"] = [x for x in propuesta.cifras if localizar(x, propuesta.cita)]
+    return _norma(datos, id_norma, fragmento, sitio)
 
 
 def norma_a_mano(
