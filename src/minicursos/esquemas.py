@@ -13,6 +13,8 @@ from typing import Annotated
 
 from pydantic import BaseModel, Field, field_validator, model_validator
 
+from minicursos.normas import Norma
+
 NUM_LECCIONES = 3
 PREGUNTAS_POR_LECCION = 5
 PALABRAS_MIN = 320
@@ -26,6 +28,9 @@ class LeccionPlan(BaseModel):
         min_length=2, max_length=4,
         description="Objetivos de aprendizaje de la lección, empezando por un verbo observable",
     )
+    normas: list[str] = Field(
+        default=[], description="Identificadores de las normas que enseña esta lección"
+    )
 
 
 class Temario(BaseModel):
@@ -38,6 +43,10 @@ class Temario(BaseModel):
     descripcion_portada: str = Field(
         min_length=20,
         description="Descripción en inglés de la imagen de portada, para un modelo de imagen"
+    )
+    sin_cubrir: list[str] = Field(
+        default=[],
+        description="Partes del tema de las que los documentos no dicen nada; vacía si no hay",
     )
 
     @model_validator(mode="after")
@@ -60,6 +69,9 @@ class Seccion(BaseModel):
     puntos_clave: list[str] = Field(
         min_length=2, max_length=4,
         description="Frases cortas para la diapositiva, de 90 caracteres como mucho",
+    )
+    normas: list[str] = Field(
+        default=[], description="Identificadores de las normas que cuenta esta sección"
     )
 
     @field_validator("puntos_clave")
@@ -85,6 +97,10 @@ class Leccion(BaseModel):
     @property
     def texto(self) -> str:
         return "\n\n".join(s.texto for s in self.secciones)
+
+    @property
+    def normas(self) -> list[str]:
+        return list(dict.fromkeys(n for s in self.secciones for n in s.normas))
 
     @property
     def palabras(self) -> int:
@@ -160,6 +176,7 @@ class Pregunta(BaseModel):
         default=None, ge=1, le=5,
         description="Número de la sección de la lección donde está la respuesta, desde 1",
     )
+    norma: str = Field(default="", description="Identificador de la norma que comprueba")
 
     @field_validator("opciones")
     @classmethod
@@ -209,6 +226,26 @@ class PruebaTest(BaseModel):
     huella: str
     sin_leccion: list[int]
     con_leccion: list[int]
+
+
+class Desacuerdo(BaseModel):
+    seccion: int = Field(ge=1, le=5, description="Número de la sección, desde 1")
+    motivo: str = Field(
+        min_length=5, max_length=300, description="Qué dice la sección y qué dice la norma"
+    )
+
+
+class Desacuerdos(BaseModel):
+    desacuerdos: list[Desacuerdo] = Field(description="Vacía si todo cuadra")
+
+
+class Contraste(BaseModel):
+    """Resultado de comparar cada sección con sus normas. Vale mientras no cambien."""
+
+    numero: int
+    modelo: str
+    huella: str
+    desacuerdos: list[Desacuerdo] = []
 
 
 class Diapositiva(BaseModel):
@@ -263,6 +300,9 @@ class Curso(BaseModel):
     audios: list[AudioLeccion] = []
     imagenes: list[Imagen] = []
     pruebas_test: list[PruebaTest] = []
+    # Solo en los cursos que salen de documentos: las normas con las que se escribió
+    normas: list[Norma] = []
+    contrastes: list[Contraste] = []
     videos: list[str] = Field(default=[], description="Rutas relativas de los MP4")
 
     def imagen(self, pieza: str) -> Imagen | None:
@@ -276,6 +316,9 @@ class Curso(BaseModel):
              if x.pieza == base or x.pieza.startswith(f"{base}_seccion_")),
             key=lambda x: x.pieza,
         )
+
+    def normas_de(self, ids: list[str]) -> list[Norma]:
+        return [n for n in self.normas if n.id in ids]
 
     def practica(self, numero: int) -> Practica | None:
         return next((x for x in self.practicas if x.numero == numero), None)

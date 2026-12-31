@@ -1,0 +1,984 @@
+{
+  "tema": "Trabajo seguro en el muelle de carga y primeros auxilios",
+  "publico": "operarios nuevos",
+  "temario": {
+    "titulo": "Trabajo seguro en el muelle de carga y primeros auxilios",
+    "descripcion": "Minicurso para operarios nuevos que empiezan a trabajar en el muelle de carga. Repasa las normas de la empresa que protegen de golpes, atropellos y caídas, y cómo avisar de lo que pasa en la nave.",
+    "objetivos": [
+      "Identificar las normas de acceso al muelle y de seguridad con el camión y la carretilla",
+      "Aplicar los límites de altura, peso y manipulación en palés y cajas",
+      "Comprobar que se cumplen las condiciones antes de descargar",
+      "Registrar en el sitio correcto los golpes, sustos y derrames"
+    ],
+    "lecciones": [
+      {
+        "numero": 1,
+        "titulo": "Llegada del camión y descarga segura",
+        "objetivos": [
+          "Aplicar el aviso por radio antes de entrar al muelle 3",
+          "Comprobar que el camión tiene los dos calzos puestos antes de abrir la puerta",
+          "Identificar la distancia mínima a una carretilla en marcha",
+          "Comprobar que la plataforma no está mojada y que se ha firmado el parte antes de descargar"
+        ],
+        "normas": [
+          "N11",
+          "N14",
+          "N13",
+          "N16",
+          "N15"
+        ]
+      },
+      {
+        "numero": 2,
+        "titulo": "Palés, cajas y orden en la nave",
+        "objetivos": [
+          "Aplicar el límite de altura de los palés en la zona de espera",
+          "Aplicar la regla de dos personas o transpaleta para cajas de más de 18 kilos",
+          "Registrar un golpe en estantería en la hoja azul antes de acabar el turno",
+          "Aplicar el procedimiento de sepiolita y aviso a la extensión 214 ante un derrame"
+        ],
+        "normas": [
+          "N1",
+          "N2",
+          "N6",
+          "N8",
+          "N10"
+        ]
+      },
+      {
+        "numero": 3,
+        "titulo": "Cámara frigorífica, móvil y avisos",
+        "objetivos": [
+          "Aplicar el ciclo de 15 minutos de descanso fuera por cada 90 minutos dentro de la cámara",
+          "Comprobar que la ficha verde está colgada al entrar y recogida al salir de la cámara",
+          "Identificar la zona azul como único lugar para usar el móvil",
+          "Registrar un susto sin daños con una tarjeta en el buzón del comedor"
+        ],
+        "normas": [
+          "N4",
+          "N5",
+          "N7",
+          "N9"
+        ]
+      }
+    ],
+    "descripcion_portada": "Empty loading dock in a clean warehouse, yellow safety vests hanging neatly on a wall rack, a red key box and a plain wooden pallet in the foreground, soft daylight from high windows, no people, no text, no signs or pictograms.",
+    "sin_cubrir": [
+      "Qué hacer ante una herida, un golpe fuerte o una persona inconsciente: primeros auxilios",
+      "Actuación ante un accidente con carretilla o camión, y a quién llamar en una emergencia",
+      "Uso de los botiquines y de los equipos de protección que no sean el chaleco",
+      "Cómo actuar ante un fallo de la cámara frigorífica o si alguien queda encerrado dentro"
+    ]
+  },
+  "lecciones": [
+    {
+      "numero": 1,
+      "titulo": "Llegada del camión y descarga segura",
+      "secciones": [
+        {
+          "titulo": "Avisar por radio antes de entrar al muelle 3",
+          "texto": "Cuando llega el camión, lo normal es que el conductor esté esperando y que tú vayas con prisa. Aun así, no entres al muelle 3 sin más. Antes de entrar hay que avisar por el canal 6 de la radio. Después, espera la respuesta. Solo entonces das el primer paso dentro. Es un aviso corto, pero evita que alguien esté moviendo algo justo cuando llegas. Si el turno va con retraso y te cuesta parar, recuerda que ese tiempo casi no se nota en el trabajo del día.",
+          "descripcion_imagen": "Empty loading bay entrance with a handheld radio resting on a clean metal shelf, soft morning light, no people, no text, no signs.",
+          "puntos_clave": [
+            "Avisa por el canal 6 de la radio antes de entrar al muelle 3",
+            "Espera la respuesta antes de dar el primer paso dentro"
+          ],
+          "normas": [
+            "N11"
+          ]
+        },
+        {
+          "titulo": "Calzos antes de abrir la puerta",
+          "texto": "Con el camión ya aparcado, la tentación es levantar la puerta enseguida para empezar. No lo hagas. Los calzos son las cuñas amarillas que se ponen junto a las ruedas para que el camión no se mueva. La puerta del muelle no se abre hasta que el camión tiene puestos los dos calzos amarillos. Comprueba que están los dos, uno a cada lado. Si solo ves uno, la puerta sigue cerrada. Y si el conductor dice que todo está listo, mira tú mismo. Un minuto de comprobación te ahorra un susto grande.",
+          "descripcion_imagen": "Close-up of two bright yellow wheel chocks on a concrete yard beside a truck tyre, empty loading area, no people, no text.",
+          "puntos_clave": [
+            "La puerta no se abre sin los dos calzos amarillos puestos",
+            "Con uno solo, la puerta sigue cerrada"
+          ],
+          "normas": [
+            "N14"
+          ]
+        },
+        {
+          "titulo": "Distancia a la carretilla en marcha",
+          "texto": "En el muelle hay carretillas que van y vienen todo el turno. Cuando hay prisa, es fácil acercarse a ver la carga o a hablar con un compañero. No lo hagas. Los peatones deben quedarse a 4 metros o más de una carretilla en marcha. Cuatro metros es más de lo que parece a simple vista. Si la carretilla se acerca, tú te apartas, aunque sea justo cuando necesitas preguntar algo. Espera a que se pare y pregunta entonces.",
+          "descripcion_imagen": "Wide empty warehouse floor with painted safe walkway lines, a forklift parked far in the distance, no people, no text, no signs.",
+          "puntos_clave": [
+            "Peatón: a 4 metros o más de una carretilla en marcha",
+            "Cuatro metros es más de lo que parece a simple vista"
+          ],
+          "normas": [
+            "N13"
+          ]
+        },
+        {
+          "titulo": "La llave del camión en la caja roja",
+          "texto": "Mientras dura la descarga, la llave del camión no se queda en el camión. Se guarda en la caja roja del puesto de control. Es fácil dejarla puesta cuando el conductor tiene prisa, o cuando alguien te pide que muevas el vehículo un momento. No es tu decisión. La llave va a la caja roja, y allí se queda hasta que la descarga termine. Al final de un turno largo, cuando estás cansado, es justo cuando más se olvida.",
+          "descripcion_imagen": "Red metal key box mounted on a tidy control post wall, a clipboard on a desk nearby, empty room, no people, no text.",
+          "puntos_clave": [
+            "Mientras dura la descarga, la llave va a la caja roja",
+            "La caja roja está en el puesto de control"
+          ],
+          "normas": [
+            "N15"
+          ]
+        },
+        {
+          "titulo": "Plataforma mojada y el parte P-12",
+          "texto": "Ahora el caso difícil: la plataforma está mojada y el turno va justo de tiempo. Con la plataforma mojada no se descarga hasta que el jefe de turno firma el parte P-12, que es el parte de control de la descarga. Aunque el camión esté listo y el conductor esperando, no empieces sin esa firma. Antes de tocar nada, pide al jefe de turno que firme el parte. Si no está, no es buena idea empezar por tu cuenta. Preguntar cuesta un momento; un resbalón cuesta mucho más.",
+          "descripcion_imagen": "Loading platform edge with a clipboard resting on a steel table, tidy stacked empty pallets in background, no people, no text.",
+          "puntos_clave": [
+            "Plataforma mojada: no se descarga sin la firma del jefe de turno",
+            "Firma del parte P-12 antes de empezar la descarga"
+          ],
+          "normas": [
+            "N16"
+          ]
+        }
+      ],
+      "descripcion_imagen": "Organized loading dock at dawn with a truck parked at the bay, neat concrete floor and open doorway, no people, no text, no signs."
+    },
+    {
+      "numero": 2,
+      "titulo": "Palés, cajas y orden en la nave",
+      "secciones": [
+        {
+          "titulo": "Palés: no pasar de 1,60 metros",
+          "texto": "Los palés no pueden pasar de 1,60 metros de alto en la zona de espera. Esa es la altura máxima. Imagina que llegas con el turno a tope, el camión ya está esperando y un compañero te pide que pongas un palé encima de otro para ganar sitio. Ahí es donde se cuela el error. Antes de soltar el palé, mira la altura. Si dudas, mídelo o pregunta al encargado. Preguntar cuesta un momento. Un palé caído cuesta mucho más.",
+          "descripcion_imagen": "Empty warehouse receiving area with neatly stacked pallets against a wall, a painted yellow floor line, a tape measure hanging on a post in the foreground, no people, soft daylight, realistic industrial photo.",
+          "puntos_clave": [
+            "Máximo 1,60 metros de altura de palé en la zona de espera",
+            "Si el palé llega a esa altura, no lo apiles más",
+            "Ante la duda, pregunta antes de soltarlo"
+          ],
+          "normas": [
+            "N1"
+          ]
+        },
+        {
+          "titulo": "Cajas de más de 18 kilos",
+          "texto": "Una caja de más de 18 kilos se mueve entre dos personas o con transpaleta. No la levantes sola para ir más rápido. En el turno de mañana, con el camión abierto y la fila de cajas, es tentador cargarla tú solo para ahorrar un viaje. Antes de cogerla, busca a tu compañero o coge la transpaleta. Esta regla vale en toda la nave, no solo en el muelle.",
+          "descripcion_imagen": "Wide view of a warehouse aisle with cardboard boxes stacked on a wooden pallet, a hand pallet truck parked beside it, no people visible, tidy floor, natural light.",
+          "puntos_clave": [
+            "Más de 18 kilos: dos personas o transpaleta",
+            "No la levantes sola para ahorrar un viaje",
+            "Vale en toda la nave, no solo en el muelle"
+          ],
+          "normas": [
+            "N2"
+          ]
+        },
+        {
+          "titulo": "Golpes en la estantería",
+          "texto": "Si golpeas una estantería, aunque sea un roce leve, anótalo en la hoja azul antes de acabar el turno. Lo que parece poca cosa puede dejar la estructura dañada, y el siguiente que pase por ahí no lo sabrá. Al final del turno estás recogiendo, quieres irte y es fácil olvidarlo. Antes de fichar, pasa por la hoja azul.",
+          "descripcion_imagen": "Close view of a steel warehouse rack with a few empty shelves, a blue clipboard resting on a nearby ledge, no people, orderly warehouse background.",
+          "puntos_clave": [
+            "Cualquier golpe en una estantería se anota",
+            "Hazlo antes de acabar el turno, no al día siguiente",
+            "Un roce también cuenta"
+          ],
+          "normas": [
+            "N8"
+          ]
+        },
+        {
+          "titulo": "Derrames: tapar y avisar",
+          "texto": "Si se produce un derrame, tápalo primero con la sepiolita del armario 4, un material absorbente en polvo. Después avisa a la extensión 214. No intentes limpiarlo con trapos sueltos ni dejes la mancha para que la vea otro. Un suelo mojado en el muelle resbala, y eso lo sabe cualquiera que haya llegado con prisa.",
+          "descripcion_imagen": "Warehouse floor with an opened bag of absorbent granular material beside a clean yellow safety cone, no people, cold concrete, industrial lighting.",
+          "puntos_clave": [
+            "Tapa el derrame con la sepiolita del armario 4",
+            "Después avisa a la extensión 214",
+            "No dejes la mancha para que la vea otro"
+          ],
+          "normas": [
+            "N10"
+          ]
+        },
+        {
+          "titulo": "Chaleco amarillo, siempre",
+          "texto": "Por último, la plantilla lleva chaleco amarillo. Es lo primero que ven el conductor del camión y el carretillero. Al llegar, ponte el chaleco antes de salir al muelle, aunque vayas solo un momento a por algo. Con el ruido y las prisas, es fácil salir sin él. La próxima lección es Cámara frigorífica, móvil y avisos.",
+          "descripcion_imagen": "Row of yellow high-visibility vests hanging on hooks by a warehouse door, no people, clean background, daylight.",
+          "puntos_clave": [
+            "La plantilla lleva chaleco amarillo",
+            "Póntelo antes de salir al muelle",
+            "También para un momento corto"
+          ],
+          "normas": [
+            "N6"
+          ]
+        }
+      ],
+      "descripcion_imagen": "Warehouse loading bay with stacked pallets and boxes, empty and orderly, no people, natural light."
+    },
+    {
+      "numero": 3,
+      "titulo": "Cámara frigorífica, móvil y avisos",
+      "secciones": [
+        {
+          "titulo": "Dentro de la cámara, descansa a tiempo",
+          "texto": "Dentro de la cámara frigorífica el frío se nota pronto, aunque vayas con prisa. Tienes que descansar. Por cada 90 minutos dentro de la cámara hay que descansar 15 minutos fuera. No cuentes de memoria: mira el reloj al entrar y anota la hora en algún sitio visible si puedes. En un turno de carga con pedidos atrasados, es fácil seguir un rato más porque fuera hay alguien esperando y el camión no para. Te cuesta preguntar si puedes salir antes, y el apuro se nota. Pero el descanso forma parte del trabajo, no es un favor. Si el reloj marca 90 minutos, sal, aunque te quede una caja por colocar. La caja la colocas después.",
+          "descripcion_imagen": "",
+          "puntos_clave": [
+            "Por cada 90 minutos dentro, 15 minutos fuera",
+            "Mira el reloj al entrar a la cámara",
+            "Las prisas no cambian el descanso"
+          ],
+          "normas": [
+            "N4"
+          ]
+        },
+        {
+          "titulo": "La ficha verde, al entrar y al salir",
+          "texto": "Antes de pasar la puerta de la cámara, cuelga tu ficha verde en el tablero de la puerta. Así se sabe quién está dentro, y eso protege a todos, también a ti. Al salir, recógela del tablero. Es fácil olvidarlo cuando sales cansado y con prisa por volver al muelle, sobre todo si un compañero te está llamando. Por eso conviene hacer una comprobación rápida cada vez. Mira la puerta antes de entrar: tu ficha tiene que estar colgada. Mira otra vez al salir: tu ficha tiene que estar recogida. Hazlo cada vez que entres y cada vez que salgas.",
+          "descripcion_imagen": "",
+          "puntos_clave": [
+            "Cuelga la ficha verde en el tablero de la puerta",
+            "Recógela al salir de la cámara",
+            "Compruébalo al entrar y al salir"
+          ],
+          "normas": [
+            "N5"
+          ]
+        },
+        {
+          "titulo": "El móvil, solo en la zona azul",
+          "texto": "El móvil solo se puede usar en la zona azul, junto a las taquillas. No se usa en el muelle ni dentro de la cámara, aunque sea un momento y aunque sea urgente. Entiendo que un turno largo te deja con ganas de mirar un mensaje o llamar a casa. Guárdalo en la taquilla antes de salir al muelle, o espera a llegar a la zona azul. Si estás en el muelle y suena, no contestes allí. Espera a llegar a la zona azul y contesta desde ahí.",
+          "descripcion_imagen": "",
+          "puntos_clave": [
+            "El móvil solo se usa en la zona azul",
+            "La zona azul está junto a las taquillas",
+            "En el muelle y la cámara, el móvil no se usa"
+          ],
+          "normas": [
+            "N7"
+          ]
+        },
+        {
+          "titulo": "Un susto sin daños también se cuenta",
+          "texto": "Un susto sin daños es cuando algo casi sale mal, pero nadie se hace daño y no se rompe nada. Por ejemplo, una caja se te resbala de las manos y se para justo al lado del pie. Ese momento pasa en un segundo y después el turno sigue, con el ritmo de siempre. Es fácil pensar que no hace falta contarlo, porque no ha pasado nada. Pero se cuenta igual. Escribe una tarjeta con lo que pasó y déjala en el buzón del comedor. Puedes poner tu nombre o no ponerlo. Lo que importa es que quede escrito, para que el susto sirva de aviso y no se repita.",
+          "descripcion_imagen": "",
+          "puntos_clave": [
+            "Un susto sin daños también se cuenta",
+            "Escribe una tarjeta tras el susto",
+            "Déjala en el buzón del comedor, con nombre o sin él"
+          ],
+          "normas": [
+            "N9"
+          ]
+        }
+      ],
+      "descripcion_imagen": "Orderly cold storage loading area at dawn with a green hook board by a steel door and a blue painted zone visible in the distance, no people, no text, no signs, calm light"
+    }
+  ],
+  "practicas": [
+    {
+      "numero": 1,
+      "caso": {
+        "situacion": "Llevas dos horas con el turno retrasado. Está lloviznando, la plataforma del muelle 3 está mojada y el conductor del camión ya tiene los calzos puestos. Tu compañero dice que el jefe de turno siempre firma después y que os quitéis de líos.",
+        "pregunta": "¿Qué haces antes de empezar a descargar?",
+        "decisiones": [
+          {
+            "texto": "Esperas a que el jefe de turno esté libre y, mientras tanto, empiezas a mover palés del fondo del muelle.",
+            "consecuencia": "El jefe firma el parte cuando baja, pero ya has sacado carga sin control y hay que revisar lo que has movido.",
+            "adecuada": false
+          },
+          {
+            "texto": "Empiezas a descargar con cuidado, pisando solo las zonas secas, para no perder más tiempo.",
+            "consecuencia": "Vas bien un rato, pero una caja resbala junto a la rampa y tu compañero se tuerce el tobillo. Todo el turno se para.",
+            "adecuada": false
+          },
+          {
+            "texto": "Pides al jefe de turno que firme el parte P-12 antes de tocar nada, aunque el conductor espere.",
+            "consecuencia": "Tardas unos minutos más en empezar, pero la descarga arranca con el parte firmado y sin resbalones.",
+            "adecuada": true
+          }
+        ]
+      },
+      "haz": [
+        "Con la plataforma mojada, pide al jefe de turno que firme el parte P-12 antes de descargar.",
+        "Aunque el conductor esté listo y tengas prisa, no empieces sin esa firma.",
+        "Si no hay jefe de turno, no empieces por tu cuenta. Pregunta."
+      ],
+      "no_hagas": [
+        "No empieces a descargar con la plataforma mojada solo porque el turno va justo.",
+        "No muevas carga mientras esperas la firma del parte.",
+        "No te fíes de que el compañero diga que la firma llegará después."
+      ],
+      "lista": [
+        "Comprueba que el parte P-12 está firmado antes de descargar con la plataforma mojada.",
+        "Revisa que hay dos calzos amarillos, uno a cada lado, antes de abrir la puerta.",
+        "Avisa por el canal 6 de la radio y espera respuesta antes de entrar al muelle 3.",
+        "Mantén a 4 metros o más de distancia de cualquier carretilla en marcha.",
+        "Guarda la llave del camión en la caja roja mientras dure la descarga."
+      ],
+      "pregunta_en_tu_centro": [
+        "¿Quién sustituye al jefe de turno para firmar el parte P-12 cuando no está?",
+        "¿Dónde está exactamente la caja roja del puesto de control en cada muelle?",
+        "¿Qué debo hacer si el conductor insiste en que mueva el camión durante la descarga?"
+      ],
+      "terminos": [
+        {
+          "termino": "Calzo",
+          "definicion": "Cuña amarilla que se pone junto a las ruedas del camión para que no se mueva mientras se descarga."
+        },
+        {
+          "termino": "Parte P-12",
+          "definicion": "Parte de control de la descarga, que debe firmar el jefe de turno cuando la plataforma está mojada."
+        }
+      ]
+    },
+    {
+      "numero": 2,
+      "caso": {
+        "situacion": "Es el inicio del turno de mañana, el camión ya está abierto y hay una fila de cajas esperando. Una caja de 25 kilos está en el suelo y tu compañero dice que la cargues tú, que él tiene prisa por otra cosa.",
+        "pregunta": "¿Qué haces con la caja?",
+        "decisiones": [
+          {
+            "texto": "Buscas a tu compañero o coges la transpaleta, y movéis la caja entre los dos.",
+            "consecuencia": "La caja llega al camión en un minuto. Nadie se hace daño y la fila avanza casi igual de rápido.",
+            "adecuada": true
+          },
+          {
+            "texto": "Le dices a tu compañero que la cargue él, y tú sigues con la fila de cajas.",
+            "consecuencia": "Él la levanta solo, aguanta a duras penas unos metros y la deja a medias en la rampa, con el camión esperando.",
+            "adecuada": false
+          },
+          {
+            "texto": "Coges la caja tú solo y la llevas hasta el camión para ahorrar un viaje.",
+            "consecuencia": "A mitad de camino notas un tirón en la espalda y tienes que dejarla en el suelo del pasillo, donde el siguiente la tropieza.",
+            "adecuada": false
+          }
+        ]
+      },
+      "haz": [
+        "Mueve entre dos personas o con transpaleta cualquier caja de más de 18 kilos, en toda la nave.",
+        "Antes de coger una caja pesada, busca a tu compañero o coge la transpaleta."
+      ],
+      "no_hagas": [
+        "No levantes sola una caja de más de 18 kilos para ir más rápido.",
+        "No dejes un derrame tapado con trapos sueltos ni para que lo vea otro."
+      ],
+      "lista": [
+        "Mide la altura de los palés antes de apilarlos en la zona de espera.",
+        "Comprueba que llevas el chaleco amarillo antes de salir al muelle.",
+        "Anota en la hoja azul cualquier golpe en una estantería antes de fichar."
+      ],
+      "pregunta_en_tu_centro": [
+        "¿Quién repone la sepiolita del armario 4 cuando se acaba?",
+        "¿Qué hago si no hay compañero ni transpaleta libre cuando tengo una caja pesada?",
+        "¿Cómo pido un chaleco amarillo si me falta o está roto?"
+      ],
+      "terminos": [
+        {
+          "termino": "Transpaleta",
+          "definicion": "Carretilla manual de horquillas que levanta y mueve palés o cajas pegada al suelo."
+        },
+        {
+          "termino": "Palé",
+          "definicion": "Plataforma de madera o plástico sobre la que se colocan las cargas para moverlas en bloque."
+        },
+        {
+          "termino": "Sepiolita",
+          "definicion": "Material absorbente en polvo que se echa sobre un derrame para cubrirlo mientras llega la ayuda."
+        }
+      ]
+    },
+    {
+      "numero": 3,
+      "caso": {
+        "situacion": "Llevas casi dos horas dentro de la cámara colocando cajas de un pedido atrasado. El reloj marca 90 minutos desde que entraste, pero el camión de la rampa lleva rato esperando y tu compañero del muelle te llama por radio para que salgas ya. Te quedan unas cuatro cajas por colocar.",
+        "pregunta": "¿Qué haces en este momento?",
+        "decisiones": [
+          {
+            "texto": "Terminas las cuatro cajas y luego sales a descansar, para no dejar el pedido a medias.",
+            "consecuencia": "Acabas con las cajas colocadas, pero llevas más de 100 minutos dentro sin descanso. Sales con las piernas entumecidas y tardas en volver a concentrarte.",
+            "adecuada": false
+          },
+          {
+            "texto": "Dejas dos cajas a medias en el pasillo de la cámara para salir antes y volver a por ellas después.",
+            "consecuencia": "Sales a tiempo, pero al volver alguien ya ha tropezado con una caja en el pasillo. Tienes que recoger y reorganizar lo que quedó tirado.",
+            "adecuada": false
+          },
+          {
+            "texto": "Sales al descanso en cuanto el reloj marca 90 minutos y dejas las cajas para cuando vuelvas.",
+            "consecuencia": "Tu compañero se queja, pero las cajas se colocan con normalidad cuando regresas. Vuelves con el descanso cumplido y el ritmo de siempre.",
+            "adecuada": true
+          }
+        ]
+      },
+      "haz": [
+        "Mira el reloj al entrar en la cámara y comprueba cuándo llegan los 90 minutos.",
+        "Cuando se cumplan, sal a descansar 15 minutos, aunque te quede trabajo por terminar.",
+        "Si hay prisa, díselo a tu compañero: el descanso forma parte del trabajo."
+      ],
+      "no_hagas": [
+        "No cuentes el tiempo de memoria si puedes mirar el reloj.",
+        "No sigas dentro de la cámara por terminar una caja más.",
+        "No dejes cajas a medias en los pasillos de la cámara."
+      ],
+      "lista": [
+        "Anota la hora de entrada en la cámara en un sitio visible.",
+        "Revisa el reloj antes de cumplir los 90 minutos dentro.",
+        "Comprueba que tu ficha verde está colgada antes de entrar.",
+        "Recoge tu ficha verde del tablero al salir.",
+        "Guarda el móvil en la taquilla antes de salir al muelle."
+      ],
+      "pregunta_en_tu_centro": [
+        "¿Dónde está el tablero de fichas y qué ropa de abrigo hay que usar para entrar en la cámara?",
+        "¿Qué hago si un compañero se encuentra mal dentro de la cámara?",
+        "¿Dónde está exactamente la zona azul en nuestro muelle?"
+      ],
+      "terminos": [
+        {
+          "termino": "Ficha verde",
+          "definicion": "Ficha personal que cuelgas en el tablero de la puerta de la cámara para saber quién está dentro."
+        },
+        {
+          "termino": "Zona azul",
+          "definicion": "Zona señalizada junto a las taquillas, la única donde se puede usar el móvil en el turno."
+        },
+        {
+          "termino": "Susto sin daños",
+          "definicion": "Momento en el que algo casi sale mal, pero nadie se hace daño y no se rompe nada."
+        }
+      ]
+    }
+  ],
+  "tests": [
+    {
+      "numero": 1,
+      "preguntas": [
+        {
+          "enunciado": "Antes de entrar al muelle 3, ¿por qué canal de radio tienes que avisar?",
+          "opciones": [
+            "Avisar por el canal 3 y esperar la respuesta antes de entrar",
+            "Avisar por el canal 6 y esperar la respuesta antes de entrar",
+            "Avisar por el canal 9 y esperar la respuesta antes de entrar",
+            "Avisar por el canal 12 y esperar la respuesta antes de entrar"
+          ],
+          "correcta": 1,
+          "explicacion": "El aviso evita que alguien esté moviendo carga justo cuando llegas al muelle. Hay que esperar la respuesta antes de dar el primer paso dentro.",
+          "seccion": 1,
+          "norma": "N11"
+        },
+        {
+          "enunciado": "¿A qué distancia de una carretilla en marcha tienen que quedarse los peatones?",
+          "opciones": [
+            "A 2 metros o más",
+            "A 3 metros o más",
+            "A 4 metros o más",
+            "A 6 metros o más"
+          ],
+          "correcta": 2,
+          "explicacion": "Cuatro metros es más de lo que parece a simple vista, así que hay que apartarse en cuanto la carretilla se acerca. Preguntar se hace cuando se pare.",
+          "seccion": 3,
+          "norma": "N13"
+        },
+        {
+          "enunciado": "Con el camión ya aparcado, ¿cuántos calzos amarillos tienen que estar puestos para poder abrir la puerta del muelle?",
+          "opciones": [
+            "Uno, junto a una de las ruedas",
+            "Tres, uno en cada rueda",
+            "Cuatro, dos a cada lado del camión",
+            "Dos, uno a cada lado del camión"
+          ],
+          "correcta": 3,
+          "explicacion": "Con un solo calzo el camión puede moverse, así que la puerta se queda cerrada. Hay que comprobar tú mismo que están los dos.",
+          "seccion": 2,
+          "norma": "N14"
+        },
+        {
+          "enunciado": "Mientras dura la descarga, ¿dónde se guarda la llave del camión?",
+          "opciones": [
+            "En la caja roja del puesto de control",
+            "En la caja azul del puesto de control",
+            "En la caja roja del muelle",
+            "En la caja verde del puesto de control"
+          ],
+          "correcta": 0,
+          "explicacion": "Así nadie puede mover el vehículo sin querer mientras se descarga. No es decisión de quien está en el muelle, y la llave se queda allí hasta que termine la descarga.",
+          "seccion": 4,
+          "norma": "N15"
+        },
+        {
+          "enunciado": "Con la plataforma mojada, ¿quién tiene que firmar el parte P-12 antes de empezar la descarga?",
+          "opciones": [
+            "El conductor del camión",
+            "El jefe de turno",
+            "El encargado de almacén",
+            "El responsable de prevención"
+          ],
+          "correcta": 1,
+          "explicacion": "Aunque el camión esté listo, sin esa firma no se empieza. Pedirla cuesta un momento, y un resbalón en una plataforma mojada cuesta mucho más.",
+          "seccion": 5,
+          "norma": "N16"
+        }
+      ]
+    },
+    {
+      "numero": 2,
+      "preguntas": [
+        {
+          "enunciado": "¿Cuál es la altura máxima permitida para los palés en la zona de espera?",
+          "opciones": [
+            "1,40 metros",
+            "1,60 metros",
+            "1,80 metros",
+            "2,00 metros"
+          ],
+          "correcta": 1,
+          "explicacion": "Un palé más alto que ese límite puede caerse en la zona de espera. Si dudas, mídelo antes de soltarlo.",
+          "seccion": 1,
+          "norma": "N1"
+        },
+        {
+          "enunciado": "¿A partir de qué peso una caja se mueve entre dos personas o con transpaleta?",
+          "opciones": [
+            "Más de 15 kilos",
+            "Más de 20 kilos",
+            "Más de 18 kilos",
+            "Más de 25 kilos"
+          ],
+          "correcta": 2,
+          "explicacion": "Una caja pesada levantada sola puede acabar en lesión o en caída. La regla vale en toda la nave, no solo en el muelle.",
+          "seccion": 2,
+          "norma": "N2"
+        },
+        {
+          "enunciado": "¿Qué prenda debe llevar la plantilla antes de salir al muelle?",
+          "opciones": [
+            "Chaleco amarillo",
+            "Chaleco naranja",
+            "Chaleco verde",
+            "Chaleco azul"
+          ],
+          "correcta": 0,
+          "explicacion": "Es lo primero que ven el conductor del camión y el carretillero. Por eso el chaleco va puesto antes de salir, aunque sea un momento.",
+          "seccion": 5,
+          "norma": "N6"
+        },
+        {
+          "enunciado": "Si golpeas una estantería, ¿en qué documento lo anotas antes de acabar el turno?",
+          "opciones": [
+            "En la hoja roja",
+            "En la hoja verde",
+            "En la hoja blanca",
+            "En la hoja azul"
+          ],
+          "correcta": 3,
+          "explicacion": "Un golpe leve puede dejar la estructura dañada, y el siguiente que pase no lo sabrá. Por eso se apunta antes de fichar.",
+          "seccion": 3,
+          "norma": "N8"
+        },
+        {
+          "enunciado": "Tras tapar un derrame con sepiolita, ¿a qué extensión avisas?",
+          "opciones": [
+            "A la extensión 214",
+            "A la extensión 212",
+            "A la extensión 216",
+            "A la extensión 218"
+          ],
+          "correcta": 0,
+          "explicacion": "Después de tapar el derrame, hay que avisar a la extensión 214. No se deja la mancha para que la vea otro, porque un suelo mojado resbala.",
+          "seccion": 4,
+          "norma": "N10"
+        }
+      ]
+    },
+    {
+      "numero": 3,
+      "preguntas": [
+        {
+          "enunciado": "Mientras estás dentro de la cámara frigorífica, ¿cuánto tiempo hay que descansar fuera por cada 90 minutos dentro?",
+          "opciones": [
+            "15 minutos",
+            "10 minutos",
+            "20 minutos",
+            "30 minutos"
+          ],
+          "correcta": 0,
+          "explicacion": "El frío se nota pronto y el descanso forma parte del trabajo, no es un favor. Por cada 90 minutos dentro toca descansar 15 minutos fuera.",
+          "seccion": 1,
+          "norma": "N4"
+        },
+        {
+          "enunciado": "¿Dónde se cuelga la ficha verde antes de pasar la puerta de la cámara frigorífica?",
+          "opciones": [
+            "En el panel de la entrada del muelle",
+            "En el buzón del comedor",
+            "En la taquilla de tu zona",
+            "En el tablero de la puerta de la cámara"
+          ],
+          "correcta": 3,
+          "explicacion": "Así se sabe quién está dentro, y eso protege a todos. Al salir se recoge del mismo tablero.",
+          "seccion": 2,
+          "norma": "N5"
+        },
+        {
+          "enunciado": "¿Dónde se puede usar el móvil durante el turno?",
+          "opciones": [
+            "En el muelle, si no hay camiones delante",
+            "En el comedor, junto a la máquina de café",
+            "En la zona azul, junto a las taquillas",
+            "En el pasillo, cerca de la puerta del muelle"
+          ],
+          "correcta": 2,
+          "explicacion": "El móvil no se usa en el muelle ni dentro de la cámara, ni siquiera para algo urgente. Si suena en el muelle, se contesta al llegar a la zona azul.",
+          "seccion": 3,
+          "norma": "N7"
+        },
+        {
+          "enunciado": "¿Dónde se deja la tarjeta cuando ha habido un susto sin daños?",
+          "opciones": [
+            "En el buzón de la oficina de expediciones",
+            "En el buzón del comedor",
+            "En el tablero de la puerta de la cámara",
+            "En el buzón del vestuario"
+          ],
+          "correcta": 1,
+          "explicacion": "Aunque no haya pasado nada, el susto se cuenta para que sirva de aviso y no se repita. La tarjeta puede llevar tu nombre o no.",
+          "seccion": 4,
+          "norma": "N9"
+        },
+        {
+          "enunciado": "Dentro de la cámara frigorífica, ¿en qué momento del reloj hay que salir a descansar?",
+          "opciones": [
+            "A los 60 minutos dentro",
+            "A los 120 minutos dentro",
+            "A los 75 minutos dentro",
+            "A los 90 minutos dentro"
+          ],
+          "correcta": 3,
+          "explicacion": "Al llegar a 90 minutos dentro toca salir, aunque te quede una caja por colocar. La caja se coloca después.",
+          "seccion": 1,
+          "norma": "N4"
+        }
+      ]
+    }
+  ],
+  "audios": [],
+  "imagenes": [],
+  "pruebas_test": [
+    {
+      "numero": 1,
+      "modelo": "claude-haiku-5-5",
+      "huella": "3fab6b0567db27c2",
+      "sin_leccion": [
+        2,
+        1,
+        3,
+        1,
+        1
+      ],
+      "con_leccion": [
+        1,
+        2,
+        3,
+        0,
+        1
+      ]
+    },
+    {
+      "numero": 2,
+      "modelo": "claude-haiku-5-5",
+      "huella": "096fd45edca170d3",
+      "sin_leccion": [
+        2,
+        1,
+        1,
+        2,
+        0
+      ],
+      "con_leccion": [
+        1,
+        2,
+        0,
+        3,
+        0
+      ]
+    },
+    {
+      "numero": 3,
+      "modelo": "claude-haiku-5-5",
+      "huella": "8e832c25f75ab949",
+      "sin_leccion": [
+        0,
+        2,
+        2,
+        2,
+        3
+      ],
+      "con_leccion": [
+        0,
+        3,
+        2,
+        1,
+        3
+      ]
+    }
+  ],
+  "normas": [
+    {
+      "que": "Los palés no pueden superar 1,60 metros de altura en la zona de espera.",
+      "quien": "",
+      "cuando": "En la zona de espera",
+      "cifras": [
+        "1,60 metros"
+      ],
+      "cita": "Los palés no pueden pasar de 1,60 metros de alto.",
+      "fragmento": "d1-f3",
+      "id": "N1",
+      "documento": "Evaluación de riesgos.docx",
+      "apartado": "Medidas por riesgo",
+      "pagina": null,
+      "avisos": [],
+      "retenida": false,
+      "a_mano": false
+    },
+    {
+      "que": "Las cajas de más de 18 kilos se mueven entre dos personas o con transpaleta.",
+      "quien": "",
+      "cuando": "Al mover cajas de más de 18 kilos en toda la nave",
+      "cifras": [
+        "18 kilos"
+      ],
+      "cita": "Las cajas de más de 18 kilos se mueven entre dos personas o con transpaleta.",
+      "fragmento": "d1-f3",
+      "id": "N2",
+      "documento": "Evaluación de riesgos.docx",
+      "apartado": "Medidas por riesgo",
+      "pagina": null,
+      "avisos": [],
+      "retenida": false,
+      "a_mano": false
+    },
+    {
+      "que": "Por cada 90 minutos dentro de la cámara frigorífica hay que descansar 15 minutos fuera.",
+      "quien": "",
+      "cuando": "Mientras se está dentro de la cámara frigorífica",
+      "cifras": [
+        "90 minutos",
+        "15 minutos"
+      ],
+      "cita": "Por cada 90 minutos dentro de la cámara hay que descansar 15 minutos fuera.",
+      "fragmento": "d1-f4",
+      "id": "N4",
+      "documento": "Evaluación de riesgos.docx",
+      "apartado": "Cámara frigorífica",
+      "pagina": null,
+      "avisos": [],
+      "retenida": false,
+      "a_mano": false
+    },
+    {
+      "que": "Quien entra en la cámara frigorífica debe colgar su ficha verde en el tablero de la puerta y recogerla al salir.",
+      "quien": "Quien entra en la cámara",
+      "cuando": "Al entrar y al salir de la cámara frigorífica",
+      "cifras": [],
+      "cita": "Quien entra en la cámara cuelga su ficha verde en el tablero de la puerta y la recoge al salir.",
+      "fragmento": "d1-f4",
+      "id": "N5",
+      "documento": "Evaluación de riesgos.docx",
+      "apartado": "Cámara frigorífica",
+      "pagina": null,
+      "avisos": [],
+      "retenida": false,
+      "a_mano": false
+    },
+    {
+      "que": "La plantilla debe llevar chaleco amarillo.",
+      "quien": "La plantilla",
+      "cuando": "",
+      "cifras": [],
+      "cita": "La plantilla lleva chaleco amarillo.",
+      "fragmento": "d2-f3",
+      "id": "N6",
+      "documento": "Manual de acogida.docx",
+      "apartado": "Ropa y móvil",
+      "pagina": null,
+      "avisos": [],
+      "retenida": false,
+      "a_mano": false
+    },
+    {
+      "que": "El móvil solo se puede usar en la zona azul, junto a las taquillas.",
+      "quien": "",
+      "cuando": "",
+      "cifras": [],
+      "cita": "El móvil solo se puede usar en la zona azul, junto a las taquillas.",
+      "fragmento": "d2-f3",
+      "id": "N7",
+      "documento": "Manual de acogida.docx",
+      "apartado": "Ropa y móvil",
+      "pagina": null,
+      "avisos": [],
+      "retenida": false,
+      "a_mano": false
+    },
+    {
+      "que": "Cualquier golpe en una estantería se anota en la hoja azul antes de acabar el turno.",
+      "quien": "",
+      "cuando": "Antes de acabar el turno",
+      "cifras": [],
+      "cita": "Cualquier golpe en una estantería se apunta en la hoja azul antes de acabar el turno.",
+      "fragmento": "d2-f4",
+      "id": "N8",
+      "documento": "Manual de acogida.docx",
+      "apartado": "Avisos",
+      "pagina": null,
+      "avisos": [],
+      "retenida": false,
+      "a_mano": false
+    },
+    {
+      "que": "Los sustos sin daños se cuentan con una tarjeta en el buzón del comedor, con nombre o sin él.",
+      "quien": "",
+      "cuando": "Tras un susto sin daños",
+      "cifras": [],
+      "cita": "Los sustos sin daños se cuentan con una tarjeta en el buzón del comedor, con nombre o sin él.",
+      "fragmento": "d2-f4",
+      "id": "N9",
+      "documento": "Manual de acogida.docx",
+      "apartado": "Avisos",
+      "pagina": null,
+      "avisos": [],
+      "retenida": false,
+      "a_mano": false
+    },
+    {
+      "que": "Los derrames se tapan con la sepiolita del armario 4 y después se avisa a la extensión 214.",
+      "quien": "",
+      "cuando": "Al producirse un derrame",
+      "cifras": [
+        "armario 4",
+        "extensión 214"
+      ],
+      "cita": "Los derrames se tapan con la sepiolita del armario 4 y después se avisa a la extensión 214.",
+      "fragmento": "d3-f1",
+      "id": "N10",
+      "documento": "Notas del turno.txt",
+      "apartado": "",
+      "pagina": null,
+      "avisos": [
+        "en el mismo apartado hay un texto que parece una orden para el modelo"
+      ],
+      "retenida": false,
+      "a_mano": false
+    },
+    {
+      "que": "Antes de entrar al muelle 3 hay que avisar por el canal 6 de la radio y esperar respuesta.",
+      "quien": "",
+      "cuando": "Antes de entrar al muelle 3",
+      "cifras": [
+        "muelle 3",
+        "canal 6"
+      ],
+      "cita": "Antes de entrar al muelle 3 hay que avisar por el canal 6 de la radio y esperar respuesta.",
+      "fragmento": "d4-f3",
+      "id": "N11",
+      "documento": "Procedimiento de muelle.pdf",
+      "apartado": "2. Entrada al muelle",
+      "pagina": 1,
+      "avisos": [],
+      "retenida": false,
+      "a_mano": false
+    },
+    {
+      "que": "Los peatones deben quedarse a 4 metros o más de una carretilla en marcha.",
+      "quien": "Los peatones",
+      "cuando": "Cuando una carretilla está en marcha",
+      "cifras": [
+        "4 metros"
+      ],
+      "cita": "Los peatones deben quedarse a 4 metros o más de una carretilla en marcha.",
+      "fragmento": "d4-f4",
+      "id": "N13",
+      "documento": "Procedimiento de muelle.pdf",
+      "apartado": "3. Carretillas",
+      "pagina": 1,
+      "avisos": [],
+      "retenida": false,
+      "a_mano": false
+    },
+    {
+      "que": "La puerta del muelle no se abre hasta que el camión tiene puestos los dos calzos amarillos.",
+      "quien": "",
+      "cuando": "Antes de abrir la puerta del muelle",
+      "cifras": [
+        "dos calzos amarillos"
+      ],
+      "cita": "La puerta del muelle no se abre hasta que el camión tiene puestos los dos calzos amarillos.",
+      "fragmento": "d4-f5",
+      "id": "N14",
+      "documento": "Procedimiento de muelle.pdf",
+      "apartado": "4. Camiones",
+      "pagina": 2,
+      "avisos": [],
+      "retenida": false,
+      "a_mano": false
+    },
+    {
+      "que": "Mientras dura la descarga, la llave del camión se guarda en la caja roja del puesto de control.",
+      "quien": "",
+      "cuando": "Mientras dura la descarga",
+      "cifras": [],
+      "cita": "Mientras dura la descarga, la llave del camión se guarda en la caja roja del puesto de control.",
+      "fragmento": "d4-f5",
+      "id": "N15",
+      "documento": "Procedimiento de muelle.pdf",
+      "apartado": "4. Camiones",
+      "pagina": 2,
+      "avisos": [],
+      "retenida": false,
+      "a_mano": false
+    },
+    {
+      "que": "Con la plataforma mojada no se descarga hasta que el jefe de turno firma el parte P-12.",
+      "quien": "El jefe de turno firma el parte P-12",
+      "cuando": "Con la plataforma mojada",
+      "cifras": [
+        "P-12"
+      ],
+      "cita": "Con la plataforma mojada no se descarga hasta que el jefe de turno firma el parte P-12.",
+      "fragmento": "d4-f6",
+      "id": "N16",
+      "documento": "Procedimiento de muelle.pdf",
+      "apartado": "5. Lluvia",
+      "pagina": 2,
+      "avisos": [],
+      "retenida": false,
+      "a_mano": false
+    }
+  ],
+  "contrastes": [
+    {
+      "numero": 1,
+      "modelo": "claude-haiku-5-5",
+      "huella": "ae050e0d4bb1b227",
+      "desacuerdos": [
+        {
+          "seccion": 5,
+          "motivo": "La sección dice \"si no está, no es buena idea empezar por tu cuenta\", que es un consejo. La norma N16 es una prohibición: con la plataforma mojada no se descarga hasta que el jefe de turno firma el parte P-12."
+        }
+      ]
+    },
+    {
+      "numero": 2,
+      "modelo": "claude-haiku-5-5",
+      "huella": "67ab5d799fee9ec3",
+      "desacuerdos": [
+        {
+          "seccion": 5,
+          "motivo": "La sección añade una regla de momento que no aparece en la norma N6: ponerse el chaleco al llegar y antes de salir al muelle, también para un momento corto. La norma solo dice que la plantilla debe llevar chaleco amarillo, sin indicar cuándo ni excepciones."
+        }
+      ]
+    },
+    {
+      "numero": 3,
+      "modelo": "claude-haiku-5-5",
+      "huella": "7ac29d46334d8fd2",
+      "desacuerdos": []
+    }
+  ],
+  "videos": []
+}

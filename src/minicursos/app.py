@@ -10,6 +10,7 @@ lo que se regenera pasa por el mismo registro de coste que la generación inicia
 
 from __future__ import annotations
 
+from html import escape
 from pathlib import Path
 
 import streamlit as st
@@ -20,10 +21,23 @@ from minicursos.calidad import (
     AVISO_TEST_SIN_LECCION,
     aciertos,
     avisos_curso,
+    avisos_documentos,
+    avisos_normas,
     avisos_pregunta,
     todo_se_acierta_sin_leccion,
 )
 from minicursos.config import RAIZ, cargar_ajustes, cargar_precios, tiempo_orientativo
+from minicursos.documentos import EXTENSIONES
+from minicursos.edicion_normas import (
+    CitaNoEncontrada,
+    aceptar,
+    anadir,
+    corregir,
+    decidir,
+    en_su_sitio,
+    quitar,
+    recuperar,
+)
 from minicursos.esquemas import (
     Caso,
     Curso,
@@ -38,8 +52,10 @@ from minicursos.esquemas import (
 )
 from minicursos.esquemas import TestLeccion as Test
 from minicursos.generacion import regenerar as regen
+from minicursos.generacion.contraste import contraste_vigente
 from minicursos.generacion.curso import cargar_curso, nombre_carpeta
 from minicursos.generacion.prueba_test import prueba_vigente
+from minicursos.normas import ListaNormas, Norma, cargar_normas, guardar_normas, ruta_normas
 from minicursos.observabilidad import (
     alertas,
     cascada_svg,
@@ -82,6 +98,9 @@ NOMBRES = {
     "voz": "Narración", "video": "Vídeo",
 }
 
+# Lo que Streamlit leería como formato en un texto que viene de fuera
+MARKDOWN = str.maketrans({c: f"\\{c}" for c in "\\`*_{}[]()#$<>~:|"})
+
 # Streamlit no deja cambiar el valor de un widget después de pintarlo, así que los
 # formularios que se guardan piden aquí, al principio de la siguiente pasada, que se
 # cierre su modo edición
@@ -121,11 +140,18 @@ def error_visible(e: Exception) -> str:
 # --- Barra lateral: elegir curso, modo y generar uno nuevo -------------------------
 
 # El último en el que se ha trabajado, el primero
-cursos = [
-    p.parent for p in sorted(
-        base.glob("*/curso.json"), key=lambda p: p.stat().st_mtime, reverse=True
+def _ultimo_cambio(carpeta: Path) -> float:
+    return max(
+        x.stat().st_mtime for x in (carpeta / "curso.json", ruta_normas(carpeta)) if x.exists()
     )
-]
+
+
+# También los que solo tienen la lista de normas, a la espera de que alguien la revise
+cursos = sorted(
+    {p.parent for p in base.glob("*/curso.json")}
+    | {p.parents[1] for p in base.glob("*/documentos/normas.json")},
+    key=_ultimo_cambio, reverse=True,
+)
 
 with st.sidebar:
     st.header("Minicursos")
@@ -152,17 +178,48 @@ with st.sidebar:
         with st.form("nuevo_curso"):
             tema = st.text_input("Tema", placeholder="Prevención de riesgos en almacén")
             publico = st.text_input("Público", placeholder="operarios nuevos")
+            subidos = st.file_uploader(
+                "Documentos de la empresa (opcional)", type=[x[1:] for x in EXTENSIONES],
+                accept_multiple_files=True, key="documentos",
+                help="Procedimientos, manuales, evaluación de riesgos. Primero sale la lista de "
+                     "normas para que la revises, y después se genera el curso.",
+            )
+            st.caption(
+                "Con documentos, el botón solo saca la lista de normas; el curso se genera "
+                "después de revisarla. Su texto va a Anthropic. Lo que cuente el curso va además "
+                "a Microsoft para la voz, con un servicio que no es oficial, y a Cloudflare "
+                "para las imágenes. El curso exportado lleva frases literales de los "
+                "documentos. No subas nada que no pueda salir de la empresa."
+            )
             tiempo = tiempo_orientativo()
             enviar = st.form_submit_button(f"Generar ({tiempo})" if tiempo else "Generar")
         if enviar:
             if len(tema.strip()) < 3 or len(publico.strip()) < 3:
                 st.error("Pon un tema y un público.")
             else:
-                from minicursos.generacion.lanzar import generar_todo
+                from minicursos.generacion.lanzar import generar_todo, sacar_normas
 
                 destino = base / nombre_carpeta(tema)
-                if (destino / "curso.json").exists():
+                if destino in cursos:
                     st.error(f"Ya hay un curso en {destino.name}; cambia el tema o bórralo.")
+                elif subidos:
+                    with st.status("Leyendo los documentos...", expanded=True) as estado:
+                        try:
+                            sacar_normas(
+                                tema.strip(), publico.strip(),
+                                [(x.name, x.getvalue()) for x in subidos], destino, ajustes,
+                                datos_precios, simulado, avisar=st.write,
+                            )
+                        except Exception as e:  # noqa: BLE001 - se enseña en la app
+                            estado.update(label="No se han podido sacar las normas",
+                                          state="error")
+                            st.error(error_visible(e))
+                            if ruta_normas(destino).exists():
+                                st.info("Lo leído está guardado. Recarga la página, elige "
+                                        f"«{destino.name}» y pulsa Seguir leyendo.")
+                            st.stop()
+                    st.session_state["curso_nuevo"] = destino
+                    st.rerun()
                 else:
                     with st.status("Generando el curso...", expanded=True) as estado:
                         try:
@@ -193,8 +250,211 @@ if carpeta is None:
     st.write("Genera un curso desde la barra lateral para empezar.")
     st.stop()
 
-curso: Curso = cargar_curso(carpeta)
 revision: Revision = cargar_revision(carpeta)
+
+
+def guardar_y_recargar() -> None:
+    guardar_revision(revision, carpeta)
+    st.rerun()
+
+
+def cronometro() -> None:
+    # El tiempo de revisión es lo que decide si se llega a las 24 horas, así que se mide
+    fila = st.container(horizontal=True, vertical_alignment="center")
+    if revision.sesion_abierta:
+        if fila.button("Parar el cronómetro", key="cronometro", icon=":material/stop_circle:"):
+            revision.terminar_sesion()
+            guardar_y_recargar()
+        fila.caption(f"Contando desde las {revision.sesion_abierta.inicio.astimezone():%H:%M}. "
+                     f"Llevas {revision.minutos:.0f} min en este curso.")
+    else:
+        if fila.button("Empezar a contar", key="cronometro", icon=":material/timer:"):
+            revision.empezar_sesion()
+            guardar_y_recargar()
+        fila.caption(
+            f"Llevas {revision.minutos:.0f} min de revisión en este curso."
+            if revision.sesiones else "Mide cuánto tardas en revisar el curso."
+        )
+
+
+# --- Normas de los documentos: se enseñan igual antes y después de generar el curso --------
+# Todo lo que viene de un documento va con st.text o escapado: es texto de otros
+
+lista_normas = cargar_normas(carpeta) if ruta_normas(carpeta).exists() else None
+fragmentos = lista_normas.fragmentos if lista_normas else []
+
+
+def frase(texto: str) -> str:
+    return texto[0].upper() + texto[1:] + ("" if texto.endswith((".", "?")) else ".")
+
+
+def ver_original(norma: Norma) -> None:
+    """El párrafo del documento con la cita marcada."""
+    st.caption(norma.origen.translate(MARKDOWN))
+    if partes := en_su_sitio(norma, fragmentos):
+        antes, cita, despues = (escape(x) for x in partes)
+        st.html(
+            '<div style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:.92rem;'
+            'border-left:3px solid #cfdadd;padding-left:12px">'
+            f'{antes}<mark style="background:#ffe9a8;color:inherit">{cita}</mark>{despues}</div>'
+        )
+    elif norma.cita:
+        st.text(f"«{norma.cita}»")
+
+
+def formulario_norma(clave: str, norma: Norma | None, guardar) -> None:
+    """guardar(que, quien, cuando, cita) puede rechazar la cita; entonces digo por qué."""
+    with st.form(f"form_norma_{clave}", clear_on_submit=norma is None):
+        campos = (
+            st.text_area("Qué hay que hacer", norma.que if norma else "", key=f"que_{clave}"),
+            st.text_input("Quién", norma.quien if norma else "", key=f"quien_{clave}"),
+            st.text_input("Cuándo", norma.cuando if norma else "", key=f"cuando_{clave}"),
+            st.text_area(
+                "Cita, copiada del documento", norma.cita if norma else "", key=f"cita_{clave}",
+                help="Sin cita también vale, pero la norma queda marcada.",
+            ),
+        )
+        enviado = st.form_submit_button("Guardar" if norma else "Añadir")
+    if enviado:
+        try:
+            guardar(*campos)
+        except CitaNoEncontrada as e:
+            st.error(str(e))
+        except ValidationError as e:
+            st.error("No se ha guardado:\n\n" + errores_validacion(e))
+        else:
+            guardar_y_recargar()
+
+
+def tarjeta_norma(norma: Norma, guardar, estado: str = "") -> None:
+    st.text(f"{norma.id}. {norma.que}")
+    detalles = [f"{k}: {v}" for k, v in (("Quién", norma.quien), ("Cuándo", norma.cuando)) if v]
+    if detalles:
+        st.text(" · ".join(detalles))
+    if estado:
+        st.markdown(f":orange[{estado}]")
+    ver_original(norma)
+    for aviso in norma.avisos:
+        st.warning(frase(aviso).translate(MARKDOWN))
+    with st.expander("Corregir"):
+        formulario_norma(norma.id, norma, guardar)
+
+
+def pagina_lista(lista: ListaNormas) -> None:
+    """Antes de generar: aquí se decide con qué normas se escribe el curso."""
+    from minicursos.generacion.lanzar import continuar, seguir_con_normas
+
+    def cambiar(funcion, *args) -> None:
+        funcion(lista, *args)
+        guardar_normas(lista, carpeta)
+
+    def cambiar_y_recargar(funcion, *args) -> None:
+        cambiar(funcion, *args)
+        st.rerun()
+
+    def trabajar(titulo: str, funcion) -> None:
+        with st.status(titulo, expanded=True) as estado:
+            try:
+                funcion(carpeta, ajustes, datos_precios, simulado, avisar=st.write)
+            except Exception as e:  # noqa: BLE001 - se enseña en la app
+                estado.update(label="No ha terminado", state="error")
+                st.error(error_visible(e))
+                st.stop()
+        st.rerun()
+
+    st.title(f"Normas para «{lista.tema.translate(MARKDOWN)}»")
+    st.write("Esto es lo que dicen los documentos. Corrige la lista antes de generar: el curso "
+             "se escribe solo con estas normas.")
+    en_espera = len(lista.normas) - len(lista.utilizables)
+    gastado = construir_informe(registro_de(carpeta), datos_precios)["total"]["coste_eur"]
+    c1, c2, c3 = st.columns(3)
+    c1.metric("Listas para el curso", len(lista.utilizables))
+    c2.metric("En espera", en_espera)
+    c3.metric("Coste hasta ahora", f"{gastado:.4f} €")
+    cronometro()
+    for aviso in lista.avisos:
+        st.warning(frase(aviso).translate(MARKDOWN))
+
+    if not lista.terminada:
+        st.warning("La lista está a medias: faltan documentos por leer o por comparar.")
+        if st.button("Seguir leyendo", key="seguir_leyendo", type="primary"):
+            trabajar("Leyendo lo que falta...", seguir_con_normas)
+        return
+
+    if lista.contradicciones:
+        st.subheader("Se contradicen")
+        for i, c in enumerate(lista.contradicciones):
+            chocan = [n for n in map(lista.norma, c.normas) if n]
+            clave = "_".join(c.normas)
+            with st.container(border=True):
+                st.text(c.motivo)
+                for n in chocan:
+                    st.text(f"{n.id}. {n.que}")
+                    ver_original(n)
+                with st.form(f"form_choque_{clave}"):
+                    vale = st.radio(
+                        "¿Cuál vale?", [*c.normas, "todas"], index=None, key=f"vale_{clave}",
+                        format_func=lambda x: (
+                            "Todas: no se contradicen" if x == "todas" else f"Solo {x}"
+                        ),
+                    )
+                    if st.form_submit_button("Decidir"):
+                        if vale:
+                            cambiar_y_recargar(decidir, i, None if vale == "todas" else vale)
+                        st.error("Elige una opción.")
+
+    st.subheader("Normas")
+    for n in lista.normas:
+        estado = (
+            "En espera: se contradice con otra" if n.id in lista.en_conflicto
+            else "En espera: parece una orden para el modelo" if n.retenida else ""
+        )
+        with st.container(border=True):
+            tarjeta_norma(
+                n, lambda *campos, quien=n.id: cambiar(corregir, quien, *campos), estado
+            )
+            fila = st.container(horizontal=True)
+            if n.retenida and fila.button("Es una norma, aceptarla", key=f"aceptar_{n.id}"):
+                cambiar_y_recargar(aceptar, n.id)
+            if fila.button("Quitar", key=f"quitar_{n.id}"):
+                cambiar_y_recargar(quitar, n.id)
+    with st.expander("Añadir una norma"):
+        formulario_norma("nueva", None, lambda *campos: cambiar(anadir, *campos))
+    if lista.quitadas:
+        with st.expander(f"Quitadas ({len(lista.quitadas)})"):
+            for n in lista.quitadas:
+                st.text(f"{n.id}. {n.que}")
+                if st.button("Recuperar", key=f"recuperar_{n.id}"):
+                    cambiar_y_recargar(recuperar, n.id)
+    ver_descartadas(lista)
+
+    st.subheader("Generar el curso")
+    if lista.sin_comparar:
+        st.info("Has cambiado normas desde la última comparación.")
+        if st.button("Buscar contradicciones otra vez", key="comparar"):
+            trabajar("Comparando las normas...", seguir_con_normas)
+    if en_espera:
+        st.warning(f"{en_espera} normas siguen en espera y se quedarían fuera.")
+    tiempo = tiempo_orientativo()
+    if st.button(
+        f"Generar con {len(lista.utilizables)} normas" + (f" ({tiempo})" if tiempo else ""),
+        key="generar_con_normas", type="primary", disabled=not lista.utilizables,
+    ):
+        trabajar("Generando el curso...", continuar)
+
+
+def ver_descartadas(lista: ListaNormas) -> None:
+    if lista.descartadas:
+        with st.expander(f"Descartadas por el código ({len(lista.descartadas)})"):
+            for d in lista.descartadas:
+                st.text(f"{d.que}\nCita propuesta: «{d.cita}»\nMotivo: {d.motivo}")
+
+
+if not (carpeta / "curso.json").exists():
+    pagina_lista(lista_normas)
+    st.stop()
+
+curso: Curso = cargar_curso(carpeta)
 informe = construir_informe(registro_de(carpeta), datos_precios)
 
 # Lo aprobado que haya cambiado fuera de la app vuelve a pendiente
@@ -208,6 +468,8 @@ piezas = piezas_del_curso(curso)
 
 
 def nombre_pieza(pieza: str) -> str:
+    if pieza == "normas":
+        return "Normas de la empresa"
     if pieza == "temario":
         return "Temario"
     if pieza == "portada.imagen":
@@ -228,11 +490,6 @@ def siguiente_pendiente(desde: str) -> str | None:
 
 def cerrar_edicion(pieza: str) -> None:
     st.session_state.setdefault("cerrar_edicion", []).append(pieza)
-
-
-def guardar_y_recargar() -> None:
-    guardar_revision(revision, carpeta)
-    st.rerun()
 
 
 def ejecutar_regeneracion(pieza: str, indicaciones: str = "") -> None:
@@ -265,6 +522,21 @@ def ejecutar_prueba_test(numero: int) -> None:
         return
     guardar_informe(registro, datos_precios)
     # La prueba no cambia el test, así que no toca su estado de revisión
+    guardar_y_recargar()
+
+
+def ejecutar_contraste(numero: int) -> None:
+    registro = registro_de(carpeta)
+    try:
+        with st.spinner("Comparando la lección con sus normas..."):
+            regen.contrastar(
+                curso, numero, carpeta, registro, crear_proveedores(ajustes, simulado)
+            )
+    except Exception as e:  # noqa: BLE001 - quien revisa tiene que ver qué ha fallado
+        st.error(f"No se ha podido contrastar: {error_visible(e)}")
+        guardar_informe(registro, datos_precios)
+        return
+    guardar_informe(registro, datos_precios)
     guardar_y_recargar()
 
 
@@ -327,7 +599,7 @@ def botones(pieza: str, editable: bool = True, con_indicaciones: bool = False) -
     editando = False
     if editable:
         editando = fila.toggle("Editar", key=f"editar_{pieza}")
-    if pieza != "temario":
+    if pieza not in ("normas", "temario"):
         with fila.popover("Regenerar"):
             indicaciones = ""
             if con_indicaciones:
@@ -360,6 +632,44 @@ def guardar_edicion(pieza: str, aplicar) -> None:
     guardar_y_recargar()
 
 
+def pieza_normas() -> None:
+    cabecera("normas", f"Normas de la empresa ({len(curso.normas)})")
+    botones("normas", editable=False)
+    st.write("El curso está escrito con estas normas. Comprueba que cada una dice lo mismo que "
+             "su cita: sin aprobar la lista no se exporta nada.")
+    st.caption("Si corriges una, las lecciones que la usan vuelven a pendiente. Para añadir o "
+               "quitar normas hay que generar otro curso.")
+
+    def guardar(quien: str, *campos: str) -> None:
+        regen.editar_norma(curso, carpeta, quien, *campos)
+        registrar_cambio(revision, "normas", curso, "editada")
+
+    for n in curso.normas:
+        with st.container(border=True):
+            tarjeta_norma(n, lambda *campos, quien=n.id: guardar(quien, *campos))
+    if lista_normas:
+        dentro = {n.id for n in curso.normas}
+        fuera = [n for n in lista_normas.normas + lista_normas.quitadas if n.id not in dentro]
+        if fuera:
+            with st.expander(f"No entraron en el curso ({len(fuera)})"):
+                for n in fuera:
+                    st.text(f"{n.id}. {n.que}")
+                    ver_original(n)
+        ver_descartadas(lista_normas)
+
+
+def avisar_de_las_normas(numero: int | None = None) -> None:
+    avisos = (
+        avisos_documentos(curso) if numero is None
+        else avisos_normas(curso, numero, contraste_vigente(curso, numero))
+    )
+    for aviso in avisos:
+        st.warning(frase(aviso).translate(MARKDOWN))
+    if numero and curso.normas and contraste_vigente(curso, numero) is None:
+        if st.button("Contrastar con las normas", key=f"contrastar_{numero}"):
+            ejecutar_contraste(numero)
+
+
 def pieza_temario() -> None:
     t = curso.temario
     cabecera("temario", "Temario")
@@ -383,10 +693,12 @@ def pieza_temario() -> None:
                     nuevo = Temario(
                         titulo=titulo, descripcion=descripcion, objetivos=lineas(objetivos),
                         lecciones=[
-                            LeccionPlan(numero=n, titulo=tt, objetivos=lineas(oo))
-                            for n, tt, oo in planes
+                            LeccionPlan(numero=n, titulo=tt, objetivos=lineas(oo),
+                                        normas=viejo.normas)
+                            for (n, tt, oo), viejo in zip(planes, t.lecciones, strict=True)
                         ],
                         descripcion_portada=t.descripcion_portada,
+                        sin_cubrir=t.sin_cubrir,
                     )
                     regen.editar_temario(curso, carpeta, nuevo)
                 guardar_edicion("temario", aplicar)
@@ -529,7 +841,8 @@ def pieza_leccion(x: Leccion) -> None:
                         # La descripción de cada imagen se edita con las imágenes
                         secciones=[
                             Seccion(titulo=a, texto=b, puntos_clave=lineas(c),
-                                    descripcion_imagen=vieja.descripcion_imagen)
+                                    descripcion_imagen=vieja.descripcion_imagen,
+                                    normas=vieja.normas)
                             for (a, b, c), vieja in zip(secciones, x.secciones, strict=True)
                         ],
                         descripcion_imagen=x.descripcion_imagen,
@@ -538,9 +851,16 @@ def pieza_leccion(x: Leccion) -> None:
                 guardar_edicion(pieza, aplicar)
     else:
         for s in x.secciones:
-            st.markdown(f"**{s.titulo}**")
-            st.write(s.texto)
-            st.caption("En la diapositiva: " + " · ".join(s.puntos_clave))
+            normas = curso.normas_de(s.normas)
+            # Al lado, el párrafo del documento del que sale
+            texto, original = st.columns([3, 2]) if normas else (st.container(), None)
+            with texto:
+                st.markdown(f"**{s.titulo}**")
+                st.write(s.texto)
+                st.caption("En la diapositiva: " + " · ".join(s.puntos_clave))
+            for n in normas:
+                with original:
+                    ver_original(n)
 
 
 def pieza_test(t: Test) -> None:
@@ -566,7 +886,7 @@ def pieza_test(t: Test) -> None:
                 def aplicar():
                     nuevo = Test(numero=t.numero, preguntas=[
                         Pregunta(enunciado=a, opciones=b, correcta=c, explicacion=d,
-                                 seccion=vieja.seccion)
+                                 seccion=vieja.seccion, norma=vieja.norma)
                         for (a, b, c, d), vieja in zip(preguntas, t.preguntas, strict=True)
                     ])
                     regen.editar_test(curso, carpeta, nuevo)
@@ -597,6 +917,8 @@ def pieza_test(t: Test) -> None:
                 for j, o in enumerate(p.opciones)
             ))
             st.caption(p.explicacion)
+            for n in curso.normas_de([p.norma]):
+                ver_original(n)
             for aviso in avisos_pregunta(t, i, prueba):
                 st.warning(aviso[0].upper() + aviso[1:] + ".")
 
@@ -639,8 +961,11 @@ def pieza_video(n: int) -> None:
 
 
 def mostrar_pieza(pieza: str) -> None:
+    if pieza == "normas":
+        return pieza_normas()
     if pieza == "temario":
-        return pieza_temario()
+        pieza_temario()
+        return avisar_de_las_normas()
     if pieza == "portada.imagen":
         return pieza_imagenes(pieza, "Imagen de portada")
     n_texto, tipo = pieza.removeprefix("leccion_").split(".")
@@ -649,10 +974,12 @@ def mostrar_pieza(pieza: str) -> None:
     st.caption(f"Lección {n}. {leccion.titulo}")
     if tipo == "texto":
         pieza_leccion(leccion)
+        avisar_de_las_normas(n)
     elif tipo == "practica":
         pieza_practica(curso.practica(n))
     elif tipo == "test":
         pieza_test(next(t for t in curso.tests if t.numero == n))
+        avisar_de_las_normas(n)
     elif tipo == "imagen":
         pieza_imagenes(pieza, "Imágenes de la lección")
     elif tipo == "voz":
@@ -712,22 +1039,7 @@ if aviso := st.session_state.pop("aviso_global", None):
 revisar, publicar, observar = st.tabs(["Revisar", "Ver y exportar", "Observabilidad"])
 
 with revisar:
-    # El tiempo de revisión es lo que decide si se llega a las 24 horas, así que se mide
-    fila = st.container(horizontal=True, vertical_alignment="center")
-    if revision.sesion_abierta:
-        if fila.button("Parar el cronómetro", key="cronometro", icon=":material/stop_circle:"):
-            revision.terminar_sesion()
-            guardar_y_recargar()
-        fila.caption(f"Contando desde las {revision.sesion_abierta.inicio.astimezone():%H:%M}. "
-                     f"Llevas {revision.minutos:.0f} min en este curso.")
-    else:
-        if fila.button("Empezar a contar", key="cronometro", icon=":material/timer:"):
-            revision.empezar_sesion()
-            guardar_y_recargar()
-        fila.caption(
-            f"Llevas {revision.minutos:.0f} min de revisión en este curso."
-            if revision.sesiones else "Mide cuánto tardas en revisar el curso."
-        )
+    cronometro()
     if r["aprobadas"] == r["total"]:
         st.success("Está todo aprobado. Ya puedes exportar el curso.")
     mostrar_pieza(st.session_state["pieza"])

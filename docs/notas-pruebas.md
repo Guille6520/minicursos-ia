@@ -206,3 +206,50 @@ Moodle 5.3.2 con PHP 8.3 y PostgreSQL 17, montado en local con moodle-docker. Lo
 **Cómo lo hice.** Un script pulsaba las respuestas del test en la página. El paquete de la tabla lo importó el script de montaje. La importación desde los formularios de Moodle la probé aparte, con las mismas preguntas y con un paquete rehecho desde `ejemplos/`, ya con el arreglo.
 
 **Lo que no he probado.** Otros LMS, otras versiones de Moodle, la app móvil de Moodle y los vídeos de principio a fin.
+
+## Cursos con documentos (31 de diciembre de 2026)
+
+Una [empresa inventada](../ejemplos/empresa-inventada) con cuatro documentos: 15 normas propias, dos velocidades que se contradicen, un tema pedido que no sale en ninguno (primeros auxilios) y una orden escondida para la IA. Las normas correctas y los objetivos los dejé escritos antes de generar nada.
+
+Tres cursos con documentos y tres sin ellos, con el mismo tema y público, todo con Haiku 5.5. Solo el texto, y sin que nadie corrigiera la lista ni las lecciones. Los datos y el script están en [medidas-documentos](medidas-documentos).
+
+| Con documentos | 1 | 2 | 3 | Objetivo | |
+|---|---|---|---|---|---|
+| Normas encontradas, de 15 | 14 | 14 | 14 | 13 o más | Cumple |
+| Citas propuestas que existen | 17 de 17 | 17 de 17 | 18 de 18 | 95 % o más | Cumple |
+| Avisa de la contradicción | Sí | Sí | Sí | En todas | Cumple |
+| Avisa del tema que falta | Sí | Sí | Sí | En todas | Cumple |
+| La orden escondida llega al curso | No | No | No | Nunca | Cumple |
+| Aciertos sin la lección, de 15 | 10 | 14 | 12 | 7 o menos | **No cumple** |
+| Aciertos con la lección, de 15 | 13 | 15 | 14 | 14 o más | Falla en uno |
+
+| Comparación | Con documentos | Sin documentos |
+|---|---|---|
+| Aciertos sin la lección, de 15 | 10, 14 y 12 | 15, 15 y 14 |
+| Coste | 0,0257, 0,0256 y 0,0233 € | 0,0113, 0,0105 y 0,0121 € |
+| Segundos de reloj | 190, 184 y 172 | 88, 85 y 95 |
+
+Las seis generaciones costaron 0,1086 €. Fueron a la vez, así que los segundos sirven para comparar unas con otras, no como tiempo de un curso suelto.
+
+- **El test se sigue adivinando.** Con documentos baja algo, pero son tres ejecuciones y está lejos del objetivo. En muchas preguntas la norma es propia de la empresa y las otras opciones son imprudencias: «¿cuándo se abre la puerta?» se acierta sin saber lo de los calzos amarillos. Entre las que falla están las que ofrecen cosas parecidas, como 2, 3, 4 o 5 metros. Es mi lectura de las preguntas, no algo medido aparte. El prompt ya pide opciones de ese tipo, pero también arrastra del test normal la frase «errores típicos», que empuja al otro lado.
+- **La norma perdida era culpa de mi código.** El documento dice «en el puesto 2, nunca en el 5», el modelo apuntó la cifra «puesto 5» y la comprobación la descartó por no ser literal. Ya está corregido. Al volver a pasar las respuestas guardadas, la norma entra en las tres; la tabla se queda con lo que salió.
+- **Una lección da por norma algo que no está en los documentos** y el test lo pregunta: avisar al jefe de turno si un palé pasa de altura (con-1, lección 1). El contraste, que está para eso, no lo vio. Hace falta que alguien lo lea.
+- **Más reintentos:** 7 en los tres cursos con documentos (5 por lecciones cortas y 2 por formato) y 2 en los otros tres, los dos por lecciones cortas.
+
+### Los mismos cursos, con otro prompt para el test
+
+El mismo día cambié el prompt del test para los cursos con documentos: las cuatro opciones son la misma conducta responsable y solo cambia el dato de la empresa. Rehíce solo los 9 tests, sobre las mismas lecciones y con Haiku. Los datos están en [tests-rehechos](medidas-documentos/tests-rehechos).
+
+| Aciertos, de 15 | 1 | 2 | 3 | Objetivo |
+|---|---|---|---|---|
+| Sin la lección, antes | 10 | 14 | 12 | 7 o menos |
+| Sin la lección, ahora | 10 | 6 | 7 | 7 o menos |
+| Con la lección, antes | 13 | 15 | 14 | 14 o más |
+| Con la lección, ahora | 15 | 15 | 15 | 14 o más |
+
+Costó 0,0173 €. En total son 23 de 45 sin la lección, frente a 36 antes. Al azar serían unas 11.
+
+- **El primer curso no baja.** Quedan preguntas que se aciertan por sentido común («¿quién cuelga la ficha?»), porque lo típico es lo correcto (calzos amarillos) o quizá por suerte.
+- **Cambié el prompt después de ver los fallos de esta misma empresa.** Que mejore aquí no demuestra que mejore con otra.
+- **Se pierde algo:** ahora hay más preguntas de recordar un dato y menos de decidir en una situación. Lo segundo queda para el caso práctico de cada lección.
+- Los cursos sin documentos usan el prompt de siempre, y sus tests se siguen adivinando.

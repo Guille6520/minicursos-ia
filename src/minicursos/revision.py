@@ -87,7 +87,7 @@ def _ahora() -> str:
 
 def piezas_del_curso(curso: Curso) -> list[str]:
     """Todas las piezas que existen ahora mismo, en el orden en que se revisan."""
-    piezas = []
+    piezas = ["normas"] if curso.normas else []
     if curso.temario:
         piezas.append("temario")
     if curso.imagen("portada"):
@@ -154,7 +154,9 @@ def huella_pieza(curso: Curso, carpeta: Path, pieza: str) -> str:
         return next((x for x in lista if x.numero == n), None)
 
     datos, archivos = [], []
-    if pieza == "temario":
+    if pieza == "normas":
+        datos = curso.normas
+    elif pieza == "temario":
         datos = [curso.temario]
     elif tipo == "imagen":
         datos = [curso.imagen("portada")] if nombre == "portada" else curso.imagenes_leccion(n)
@@ -167,6 +169,11 @@ def huella_pieza(curso: Curso, carpeta: Path, pieza: str) -> str:
     else:
         listas = {"texto": curso.lecciones, "practica": curso.practicas, "test": curso.tests}
         datos = [de(listas[tipo])]
+        # Van también las normas que cuenta la lección: si cambia una, lo aprobado con la
+        # versión anterior vuelve a pendiente
+        leccion = de(curso.lecciones)
+        if leccion and curso.normas:
+            datos += curso.normas_de(leccion.normas)
 
     h = hashlib.sha256()
     for x in datos:

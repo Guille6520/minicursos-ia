@@ -36,6 +36,27 @@ def _resumir_error(e: Exception) -> str:
     return f"- {e}"
 
 
+# Campos que solo tienen sentido en un curso con documentos
+CAMPOS_NORMAS = ("normas", "norma", "sin_cubrir")
+
+
+def esquema_curso(modelo: type[BaseModel], con_normas: bool) -> dict:
+    """El esquema que ve el modelo. Sin documentos, los campos de las normas no están: si los
+    viera, los rellenaría con algo. Con documentos son obligatorios, para que no se los salte."""
+    esquema = modelo.model_json_schema()
+    for parte in (esquema, *esquema.get("$defs", {}).values()):
+        campos = parte.get("properties", {})
+        for nombre in CAMPOS_NORMAS:
+            if nombre not in campos:
+                continue
+            if con_normas:
+                campos[nombre].pop("default", None)
+                parte.setdefault("required", []).append(nombre)
+            else:
+                del campos[nombre]
+    return esquema
+
+
 def generar_validado(
     registro: Registro,
     pieza: str,
@@ -44,8 +65,9 @@ def generar_validado(
     sistema: str,
     mensaje: str,
     max_tokens: int = 16000,
+    esquema: dict | None = None,
 ) -> M:
-    esquema = modelo.model_json_schema()
+    esquema = esquema or modelo.model_json_schema()
     peticion = mensaje
     ultimo_error = ""
 

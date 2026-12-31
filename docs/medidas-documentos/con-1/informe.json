@@ -1,0 +1,231 @@
+{
+  "generado": "2026-12-30T23:25:45+00:00",
+  "cambio_usd_por_eur": 1.0704,
+  "fuente_cambio": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml (2026-12-18)",
+  "total": {
+    "llamadas": 23,
+    "errores": 2,
+    "tokens_entrada": 67893,
+    "tokens_salida": 41532,
+    "caracteres": 0,
+    "neuronas": 0,
+    "segundos": 189.285,
+    "coste_usd": 0.027555,
+    "coste_eur": 0.025743
+  },
+  "por_operacion": {
+    "texto": {
+      "llamadas": 23,
+      "errores": 2,
+      "tokens_entrada": 67893,
+      "tokens_salida": 41532,
+      "caracteres": 0,
+      "neuronas": 0,
+      "segundos": 189.285,
+      "coste_usd": 0.027555,
+      "coste_eur": 0.025743
+    }
+  },
+  "por_pieza": {
+    "leccion_1.contraste": {
+      "llamadas": 1,
+      "errores": 0,
+      "tokens_entrada": 3013,
+      "tokens_salida": 776,
+      "caracteres": 0,
+      "neuronas": 0,
+      "segundos": 3.822,
+      "coste_usd": 0.000689,
+      "coste_eur": 0.000644
+    },
+    "leccion_1.practica": {
+      "llamadas": 1,
+      "errores": 0,
+      "tokens_entrada": 4332,
+      "tokens_salida": 3012,
+      "caracteres": 0,
+      "neuronas": 0,
+      "segundos": 14.78,
+      "coste_usd": 0.001939,
+      "coste_eur": 0.001812
+    },
+    "leccion_1.prueba_test": {
+      "llamadas": 2,
+      "errores": 0,
+      "tokens_entrada": 3606,
+      "tokens_salida": 46,
+      "caracteres": 0,
+      "neuronas": 0,
+      "segundos": 1.078,
+      "coste_usd": 0.000384,
+      "coste_eur": 0.000358
+    },
+    "leccion_1.test": {
+      "llamadas": 1,
+      "errores": 0,
+      "tokens_entrada": 3633,
+      "tokens_salida": 2671,
+      "caracteres": 0,
+      "neuronas": 0,
+      "segundos": 12.59,
+      "coste_usd": 0.001699,
+      "coste_eur": 0.001587
+    },
+    "leccion_1.texto": {
+      "llamadas": 1,
+      "errores": 0,
+      "tokens_entrada": 3053,
+      "tokens_salida": 4768,
+      "caracteres": 0,
+      "neuronas": 0,
+      "segundos": 21.954,
+      "coste_usd": 0.002689,
+      "coste_eur": 0.002512
+    },
+    "leccion_2.contraste": {
+      "llamadas": 1,
+      "errores": 0,
+      "tokens_entrada": 2440,
+      "tokens_salida": 352,
+      "caracteres": 0,
+      "neuronas": 0,
+      "segundos": 1.96,
+      "coste_usd": 0.00042,
+      "coste_eur": 0.000392
+    },
+    "leccion_2.practica": {
+      "llamadas": 1,
+      "errores": 0,
+      "tokens_entrada": 3797,
+      "tokens_salida": 2139,
+      "caracteres": 0,
+      "neuronas": 0,
+      "segundos": 12.366,
+      "coste_usd": 0.001449,
+      "coste_eur": 0.001354
+    },
+    "leccion_2.prueba_test": {
+      "llamadas": 2,
+      "errores": 0,
+      "tokens_entrada": 3630,
+      "tokens_salida": 46,
+      "caracteres": 0,
+      "neuronas": 0,
+      "segundos": 1.136,
+      "coste_usd": 0.000386,
+      "coste_eur": 0.000361
+    },
+    "leccion_2.test": {
+      "llamadas": 1,
+      "errores": 0,
+      "tokens_entrada": 3098,
+      "tokens_salida": 1316,
+      "caracteres": 0,
+      "neuronas": 0,
+      "segundos": 6.357,
+      "coste_usd": 0.000968,
+      "coste_eur": 0.000904
+    },
+    "leccion_2.texto": {
+      "llamadas": 2,
+      "errores": 1,
+      "tokens_entrada": 7052,
+      "tokens_salida": 6927,
+      "caracteres": 0,
+      "neuronas": 0,
+      "segundos": 27.618,
+      "coste_usd": 0.004169,
+      "coste_eur": 0.003895
+    },
+    "leccion_3.contraste": {
+      "llamadas": 1,
+      "errores": 0,
+      "tokens_entrada": 2682,
+      "tokens_salida": 290,
+      "caracteres": 0,
+      "neuronas": 0,
+      "segundos": 1.848,
+      "coste_usd": 0.000413,
+      "coste_eur": 0.000386
+    },
+    "leccion_3.practica": {
+      "llamadas": 1,
+      "errores": 0,
+      "tokens_entrada": 3973,
+      "tokens_salida": 2967,
+      "caracteres": 0,
+      "neuronas": 0,
+      "segundos": 13.089,
+      "coste_usd": 0.001881,
+      "coste_eur": 0.001757
+    },
+    "leccion_3.prueba_test": {
+      "llamadas": 2,
+      "errores": 0,
+      "tokens_entrada": 4103,
+      "tokens_salida": 222,
+      "caracteres": 0,
+      "neuronas": 0,
+      "segundos": 2.147,
+      "coste_usd": 0.000521,
+      "coste_eur": 0.000487
+    },
+    "leccion_3.test": {
+      "llamadas": 1,
+      "errores": 0,
+      "tokens_entrada": 3281,
+      "tokens_salida": 1466,
+      "caracteres": 0,
+      "neuronas": 0,
+      "segundos": 6.375,
+      "coste_usd": 0.001061,
+      "coste_eur": 0.000991
+    },
+    "leccion_3.texto": {
+      "llamadas": 2,
+      "errores": 1,
+      "tokens_entrada": 6948,
+      "tokens_salida": 7960,
+      "caracteres": 0,
+      "neuronas": 0,
+      "segundos": 33.877,
+      "coste_usd": 0.004675,
+      "coste_eur": 0.004367
+    },
+    "normas.contradicciones": {
+      "llamadas": 1,
+      "errores": 0,
+      "tokens_entrada": 2621,
+      "tokens_salida": 435,
+      "caracteres": 0,
+      "neuronas": 0,
+      "segundos": 3.254,
+      "coste_usd": 0.00048,
+      "coste_eur": 0.000448
+    },
+    "normas.d1-f1": {
+      "llamadas": 1,
+      "errores": 0,
+      "tokens_entrada": 3240,
+      "tokens_salida": 4138,
+      "caracteres": 0,
+      "neuronas": 0,
+      "segundos": 14.992,
+      "coste_usd": 0.002393,
+      "coste_eur": 0.002236
+    },
+    "temario": {
+      "llamadas": 1,
+      "errores": 0,
+      "tokens_entrada": 3391,
+      "tokens_salida": 2001,
+      "caracteres": 0,
+      "neuronas": 0,
+      "segundos": 10.042,
+      "coste_usd": 0.00134,
+      "coste_eur": 0.001251
+    }
+  },
+  "nota_cloudflare": "Coste a precio de lista. Se gastaron 0 neuronas; las primeras 10000 de cada día son gratis, así que el coste real puede ser menor.",
+  "tiempo_reloj_s": 190.2
+}

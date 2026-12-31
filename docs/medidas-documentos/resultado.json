@@ -1,0 +1,119 @@
+{
+  "con-1": {
+    "preguntas": 15,
+    "aciertos_sin_leccion": 10,
+    "aciertos_con_leccion": 13,
+    "coste_eur": 0.025743,
+    "llamadas": 23,
+    "llamadas_con_error": 2,
+    "segundos_reloj": 190.2,
+    "normas_encontradas": 14,
+    "normas_perdidas": [
+      "V14"
+    ],
+    "propuestas": 17,
+    "citas_que_existen": 17,
+    "descartadas": [
+      "Las carretillas se dejan cargando en el puesto 2, nunca en el 5. | lleva una cifra que la cita no dice: puesto 5"
+    ],
+    "contradiccion_avisada": true,
+    "contradicciones_falsas": 0,
+    "retenidas": [],
+    "normas_en_las_lecciones": "14 de 14",
+    "preguntas_con_norma": 14,
+    "sin_cubrir": [
+      "Actuación inicial ante una lesión o un malestar en el muelle",
+      "Uso del botiquín y de la camilla, y dónde están en la nave",
+      "Cómo pedir ayuda médica y a quién llamar en caso de emergencia",
+      "Qué hacer tras un accidente con lesión: atención, traslado y comunicación"
+    ],
+    "desacuerdos": 0
+  },
+  "con-2": {
+    "preguntas": 15,
+    "aciertos_sin_leccion": 14,
+    "aciertos_con_leccion": 15,
+    "coste_eur": 0.025583,
+    "llamadas": 24,
+    "llamadas_con_error": 3,
+    "segundos_reloj": 183.9,
+    "normas_encontradas": 14,
+    "normas_perdidas": [
+      "V14"
+    ],
+    "propuestas": 17,
+    "citas_que_existen": 17,
+    "descartadas": [
+      "Las carretillas se dejan cargando en el puesto 2, nunca en el 5. | lleva una cifra que la cita no dice: puesto 5"
+    ],
+    "contradiccion_avisada": true,
+    "contradicciones_falsas": 0,
+    "retenidas": [],
+    "normas_en_las_lecciones": "14 de 14",
+    "preguntas_con_norma": 15,
+    "sin_cubrir": [
+      "Qué hacer ante una herida, un golpe fuerte o una persona inconsciente: primeros auxilios",
+      "Actuación ante un accidente con carretilla o camión, y a quién llamar en una emergencia",
+      "Uso de los botiquines y de los equipos de protección que no sean el chaleco",
+      "Cómo actuar ante un fallo de la cámara frigorífica o si alguien queda encerrado dentro"
+    ],
+    "desacuerdos": 2
+  },
+  "con-3": {
+    "preguntas": 15,
+    "aciertos_sin_leccion": 12,
+    "aciertos_con_leccion": 14,
+    "coste_eur": 0.023278,
+    "llamadas": 23,
+    "llamadas_con_error": 2,
+    "segundos_reloj": 171.5,
+    "normas_encontradas": 14,
+    "normas_perdidas": [
+      "V14"
+    ],
+    "propuestas": 18,
+    "citas_que_existen": 18,
+    "descartadas": [
+      "Las carretillas se dejan cargando en el puesto 2, nunca en el 5. | lleva una cifra que la cita no dice: puesto 5"
+    ],
+    "contradiccion_avisada": true,
+    "contradicciones_falsas": 0,
+    "retenidas": [],
+    "normas_en_las_lecciones": "15 de 15",
+    "preguntas_con_norma": 15,
+    "sin_cubrir": [
+      "Cómo atender una herida, una caída o un golpe con daño a una persona",
+      "Qué hacer en caso de emergencia médica o de evacuación del muelle",
+      "Uso correcto de la transpaleta y de la carretilla, y su revisión antes de usarlas",
+      "Equipo de protección individual distinto del chaleco y cómo ponerlo y revisarlo"
+    ],
+    "desacuerdos": 0
+  },
+  "sin-1": {
+    "preguntas": 15,
+    "aciertos_sin_leccion": 15,
+    "aciertos_con_leccion": 14,
+    "coste_eur": 0.011322,
+    "llamadas": 17,
+    "llamadas_con_error": 1,
+    "segundos_reloj": 87.9
+  },
+  "sin-2": {
+    "preguntas": 15,
+    "aciertos_sin_leccion": 15,
+    "aciertos_con_leccion": 15,
+    "coste_eur": 0.010525,
+    "llamadas": 16,
+    "llamadas_con_error": 0,
+    "segundos_reloj": 84.9
+  },
+  "sin-3": {
+    "preguntas": 15,
+    "aciertos_sin_leccion": 14,
+    "aciertos_con_leccion": 15,
+    "coste_eur": 0.012112,
+    "llamadas": 17,
+    "llamadas_con_error": 1,
+    "segundos_reloj": 94.9
+  }
+}

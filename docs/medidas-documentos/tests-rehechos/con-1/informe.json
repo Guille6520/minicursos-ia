@@ -1,0 +1,98 @@
+{
+  "generado": "2026-12-30T23:31:59+00:00",
+  "cambio_usd_por_eur": 1.0704,
+  "fuente_cambio": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml (2026-12-18)",
+  "total": {
+    "llamadas": 9,
+    "errores": 0,
+    "tokens_entrada": 19290,
+    "tokens_salida": 9130,
+    "caracteres": 0,
+    "neuronas": 0,
+    "segundos": 41.829,
+    "coste_usd": 0.006494,
+    "coste_eur": 0.006067
+  },
+  "por_operacion": {
+    "texto": {
+      "llamadas": 9,
+      "errores": 0,
+      "tokens_entrada": 19290,
+      "tokens_salida": 9130,
+      "caracteres": 0,
+      "neuronas": 0,
+      "segundos": 41.829,
+      "coste_usd": 0.006494,
+      "coste_eur": 0.006067
+    }
+  },
+  "por_pieza": {
+    "leccion_1.prueba_test": {
+      "llamadas": 2,
+      "errores": 0,
+      "tokens_entrada": 2980,
+      "tokens_salida": 42,
+      "caracteres": 0,
+      "neuronas": 0,
+      "segundos": 1.265,
+      "coste_usd": 0.000319,
+      "coste_eur": 0.000298
+    },
+    "leccion_1.test": {
+      "llamadas": 1,
+      "errores": 0,
+      "tokens_entrada": 3750,
+      "tokens_salida": 1929,
+      "caracteres": 0,
+      "neuronas": 0,
+      "segundos": 8.355,
+      "coste_usd": 0.001339,
+      "coste_eur": 0.001251
+    },
+    "leccion_2.prueba_test": {
+      "llamadas": 2,
+      "errores": 0,
+      "tokens_entrada": 2854,
+      "tokens_salida": 42,
+      "caracteres": 0,
+      "neuronas": 0,
+      "segundos": 1.28,
+      "coste_usd": 0.000306,
+      "coste_eur": 0.000286
+    },
+    "leccion_2.test": {
+      "llamadas": 1,
+      "errores": 0,
+      "tokens_entrada": 3215,
+      "tokens_salida": 3320,
+      "caracteres": 0,
+      "neuronas": 0,
+      "segundos": 13.752,
+      "coste_usd": 0.001982,
+      "coste_eur": 0.001851
+    },
+    "leccion_3.prueba_test": {
+      "llamadas": 2,
+      "errores": 0,
+      "tokens_entrada": 3093,
+      "tokens_salida": 46,
+      "caracteres": 0,
+      "neuronas": 0,
+      "segundos": 1.246,
+      "coste_usd": 0.000332,
+      "coste_eur": 0.00031
+    },
+    "leccion_3.test": {
+      "llamadas": 1,
+      "errores": 0,
+      "tokens_entrada": 3398,
+      "tokens_salida": 3751,
+      "caracteres": 0,
+      "neuronas": 0,
+      "segundos": 15.931,
+      "coste_usd": 0.002215,
+      "coste_eur": 0.00207
+    }
+  },
+  "nota_cloudflare": "Coste a precio de lista. Se gastaron 0 neuronas; las primeras 10000 de cada día son gratis, así que el coste real puede ser menor."
+}

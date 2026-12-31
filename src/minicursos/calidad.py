@@ -14,7 +14,8 @@ from __future__ import annotations
 
 from math import comb
 
-from minicursos.esquemas import Pregunta, PruebaTest, TestLeccion
+from minicursos.citas import cifras_que_faltan
+from minicursos.esquemas import Contraste, Curso, Pregunta, PruebaTest, TestLeccion
 
 # La correcta se marca si mide 1,25 veces la media de las otras tres, o si la media de las
 # otras mide 1,25 veces lo que ella
@@ -124,3 +125,57 @@ def avisos_test(test: TestLeccion, prueba: PruebaTest | None = None) -> list[str
         for i in range(len(test.preguntas))
         for aviso in avisos_pregunta(test, i, prueba)
     ]
+
+
+# --- Cursos a partir de documentos
+
+
+def avisos_documentos(curso: Curso) -> list[str]:
+    """Lo que no cubren los documentos y lo que no ha entrado en el curso."""
+    if not curso.normas:
+        return []
+    avisos = [
+        f"los documentos no dicen nada de esto: {x}"
+        for x in (curso.temario.sin_cubrir if curso.temario else [])
+    ]
+    contadas = {n for x in curso.lecciones for n in x.normas}
+    if fuera := [n for n in curso.normas if n.id not in contadas]:
+        avisos.append(
+            "normas que no cuenta ninguna lección: "
+            + "; ".join(f"{n.id} ({n.que})" for n in fuera)
+        )
+    return avisos
+
+
+def avisos_normas(curso: Curso, numero: int, contraste: Contraste | None = None) -> list[str]:
+    """Avisos de una lección y de su test en un curso con documentos. El contraste solo
+    cuenta si es de esta misma versión de la lección."""
+    if not curso.normas:
+        return []
+    avisos = []
+    leccion = next(x for x in curso.lecciones if x.numero == numero)
+    for i, s in enumerate(leccion.secciones, 1):
+        normas = curso.normas_de(s.normas)
+        if not normas:
+            avisos.append(f"Sección {i}: no se apoya en ninguna norma de los documentos")
+            continue
+        texto = " ".join((s.texto, *s.puntos_clave))
+        if sobran := cifras_que_faltan(texto, " ".join(n.cita for n in normas)):
+            avisos.append(
+                f"Sección {i}: dice {', '.join(sobran)} y sus citas no. Puede ser parte de un "
+                "ejemplo o una cifra inventada"
+            )
+    if contraste is None:
+        avisos.append("falta contrastar esta versión de la lección con sus normas")
+    else:
+        avisos += [
+            f"Sección {d.seccion}: otro modelo cree que no cuadra con su norma. {d.motivo}"
+            for d in contraste.desacuerdos
+        ]
+    test = next((t for t in curso.tests if t.numero == numero), None)
+    for i, p in enumerate(test.preguntas if test else [], 1):
+        if not p.norma:
+            avisos.append(f"Pregunta {i}: no comprueba ninguna norma de los documentos")
+        elif p.norma not in leccion.normas:
+            avisos.append(f"Pregunta {i}: comprueba {p.norma}, que la lección ya no cuenta")
+    return avisos
