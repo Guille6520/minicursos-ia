@@ -1,0 +1,2 @@
+# Con saltos de línea de Windows, bash no puede ejecutar el script
+*.sh text eol=lf
