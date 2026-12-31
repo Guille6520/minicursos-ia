@@ -17,6 +17,7 @@ El curso de ejemplo de este repositorio se generó entero en **80 segundos** y c
 - **Curso de ejemplo:** [ejemplos/prevencion-riesgos-almacen](ejemplos/prevencion-riesgos-almacen). Incluye la web exportada, las preguntas para Moodle, el informe de coste y el registro de cada llamada.
 - **Verlo en el navegador:** https://guille6520.github.io/minicursos-ia/ejemplos/prevencion-riesgos-almacen/web/
 - **Un trozo de la lección 2, con su narración:** [docs/video/leccion-2-recorte.mp4](docs/video/leccion-2-recorte.mp4)
+- **En pruebas, en otra rama:** [cursos a partir de los documentos de una empresa](https://github.com/Guille6520/minicursos-ia/tree/cursos-con-documentos). Funciona y está medido con una empresa inventada, pero aún no lo he revisado entero. El resumen está en el [PR 9](https://github.com/Guille6520/minicursos-ia/pull/9).
 
 ## Cómo funciona
 
