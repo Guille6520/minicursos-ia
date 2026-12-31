@@ -170,13 +170,13 @@ Los detalles y las cifras están en [docs/notas-pruebas.md](docs/notas-pruebas.m
 - **Las lecciones prometían cosas que el curso no hacía.**
   - La primera versión anunciaba una «lección siguiente» que no existía. Se arregló pasando el temario completo a cada lección.
   - En el primer curso de ejemplo, una lección hablaba de una evaluación con fotografía que el test no tiene. En el actual, un objetivo pedía señalar riesgos en un plano que no existe. Esto no lo detecta el código, solo la revisión.
-- **SCORM 1.2 sin probar en un LMS real.**
-  - Lo comprobado: el manifiesto y el paquete con tests, y las páginas en el navegador con una API de SCORM simulada (con 4 de 5 aciertos apunta un 80 y «passed»).
-  - Lo que falta: probarlo en un Moodle de verdad.
+- **El vídeo no seguía por donde iba, y solo se vio en un Moodle real.**
+  - Probé el paquete SCORM y las preguntas en un Moodle 5.3.2. Las notas, el aprobado con 80, los subtítulos y las 15 preguntas salieron bien, pero al volver a una lección el vídeo empezaba desde el principio. Está arreglado y tiene su test. El detalle está en las [notas de pruebas](docs/notas-pruebas.md).
+  - Moodle pone por defecto la nota de la mejor lección: con 80, 100 y 40 llega un 100 aunque haya una suspensa. Se cambia en la actividad, eligiendo la media.
 
 ## Qué haría después
 
-1. **Probar el paquete SCORM en un Moodle real** y en la plataforma que use la empresa.
+1. **Probar el paquete SCORM en la plataforma que use la empresa.** Solo lo he probado en Moodle.
 2. **Cronometrar la revisión con una persona de formación.** La app ya lleva el cronómetro. Ese es el tiempo que de verdad decide si se llega a las 24 horas.
 3. **Documentos de la empresa como fuente** (su evaluación de riesgos, sus procedimientos), para que las lecciones citen sus normas en vez de remitir a ellas. Así el test podría preguntar por esas normas, que no se adivinan, y la prueba con otro modelo diría si lo consigue.
 4. **Usuarios y registro de quién aprueba qué** en la app de revisión, si la usara más de una persona.
@@ -188,7 +188,7 @@ Necesitas Python 3.11, [uv](https://docs.astral.sh/uv/) y ffmpeg (en Windows: `w
 ```powershell
 python -m uv sync
 copy .env.example .env    # y rellena ANTHROPIC_API_KEY, CLOUDFLARE_ACCOUNT_ID y CLOUDFLARE_API_TOKEN
-python -m uv run pytest   # 147 tests, sin red: los proveedores son simulados
+python -m uv run pytest   # 148 tests, sin red: los proveedores son simulados
 ```
 
 | Orden | Qué hace |

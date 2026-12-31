@@ -98,7 +98,7 @@ Precios oficiales por millón de tokens, consultados el 18 de diciembre de 2026 
 - **Solo sale lo aprobado.** Sin el temario aprobado no se exporta nada; una lección sale si su texto está aprobado, y dentro de ella solo la imagen, la narración, el vídeo y el test que también lo estén. Lo que se queda fuera se dice al exportar.
 - **Web estática**: un índice, una página por lección y una guía para imprimir. El test va de pregunta en pregunta y se corrige en el navegador. Se puede abrir con doble clic o colgar en cualquier servidor.
 - **XML de Moodle** con las preguntas aprobadas, una categoría por lección, porque es el formato de importación de preguntas más extendido en las plataformas que usan las empresas.
-- **SCORM 1.2** porque es la versión que aceptan prácticamente todos los LMS. Las mismas páginas de la web estática buscan la API de SCORM: si la encuentran, marcan la lección como completada o, si hay test, apuntan la nota (aprobado con 4 de 5). Un SCO por lección. Lo he comprobado con tests del manifiesto y del paquete, pero **no lo he probado todavía en un LMS real**.
+- **SCORM 1.2** porque es la versión que aceptan prácticamente todos los LMS. Las mismas páginas de la web estática buscan la API de SCORM: si la encuentran, marcan la lección como completada o, si hay test, apuntan la nota (aprobado con 4 de 5). Un SCO por lección. Lo he comprobado con tests del manifiesto y del paquete, y en un Moodle 5.3.2 real. En otros LMS no lo he probado.
 
 ## Prueba del test con otro modelo
 

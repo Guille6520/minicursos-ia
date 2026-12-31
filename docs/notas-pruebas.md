@@ -93,7 +93,7 @@ Las ediciones cambiaron el texto de las lecciones 1 y 3, así que regeneré las 
 
 **Exportación.** Salieron las 3 lecciones, nada se quedó fuera, y 15 preguntas en `preguntas_moodle.xml`.
 
-**SCORM 1.2, probado a mano y sin LMS real.** Serví la web exportada en local dentro de una página que hacía de LMS, con una API de SCORM 1.2 falsa que apuntaba cada llamada. Al abrir la lección se llamó a `LMSInitialize`, se marcó `incomplete` y se guardó. Al corregir el test con 4 de 5 aciertos se apuntaron una nota de 80 sobre 100 y el estado `passed`. Esta prueba no está automatizada, y sigue faltando probarlo en un Moodle de verdad.
+**SCORM 1.2, probado a mano y sin LMS real.** Serví la web exportada en local dentro de una página que hacía de LMS, con una API de SCORM 1.2 falsa que apuntaba cada llamada. Al abrir la lección se llamó a `LMSInitialize`, se marcó `incomplete` y se guardó. Al corregir el test con 4 de 5 aciertos se apuntaron una nota de 80 sobre 100 y el estado `passed`. Esta prueba no está automatizada. En un Moodle de verdad lo probé después: está al final de estas notas.
 
 ## Prueba del test con otro modelo (20 de diciembre de 2026)
 
@@ -182,3 +182,27 @@ El reparto ya no da pistas, pero la prueba no sale mejor: la pregunta 2.4, que a
 - En un caso práctico, la decisión buena era dejar una caja en el suelo. Lo rehíce y añadí la regla al prompt.
 - Otro modelo acierta 14 de las 15 preguntas sin leer las lecciones.
 - Es un borrador: no lo ha revisado una persona, y por eso no está en `ejemplos/`.
+
+## SCORM y preguntas en un Moodle real (24 de diciembre de 2026)
+
+Moodle 5.3.2 con PHP 8.3 y PostgreSQL 17, montado en local con moodle-docker. Los pasos para repetirlo están en [pruebas/moodle](../pruebas/moodle/README.md). Usé el paquete SCORM del curso de ejemplo, que no está en el repositorio (SHA-256 `553c69c0c2760abf53e94b8522545af77e61455ece1c1bc9552d9192c0d7fd2a`), y `preguntas_moodle.xml`, con un alumno de prueba.
+
+| Qué miré | Resultado |
+|---|---|
+| Importar el paquete y abrir las 3 lecciones | Bien |
+| Vídeo y subtítulos | Bien en las 3, reproduciendo unos segundos de cada una |
+| La nota llega al libro de calificaciones | Bien: con 3 de 5 llega un 60 |
+| Aprobado a partir de 80 | Bien: 20, 40 y 60 salen suspensos; 80 y 100, aprobados |
+| Salir y volver a entrar | La nota y el estado se mantienen. **El vídeo volvía al principio**: arreglado |
+| Repetir con peor nota | El aprobado se queda. En un intento nuevo con un 20, el libro tampoco baja |
+| Importar las 15 preguntas | Las 15 iguales al XML, con su respuesta correcta y su explicación |
+
+![Lección abierta en Moodle, con el vídeo retomado en el minuto 1:06 y los subtítulos](img/moodle-leccion.jpg)
+
+**El fallo.** Moodle tenía guardado el segundo 65, pero el vídeo empezaba en 0,1. A veces sus datos cargan antes que `curso.js`, y el código esperaba un evento que ya había pasado. Lo reproduje con un test, lo arreglé y volví a probar el mismo paquete cambiando solo ese archivo: las 3 lecciones siguen en el segundo 65. Los paquetes exportados antes del arreglo tienen el fallo y hay que volver a exportarlos.
+
+**La nota del curso.** Moodle usa por defecto la nota de la mejor lección. Con 80, 100 y 40, al libro llega un 100 aunque la tercera esté suspensa. Con el método de calificación por media, el cálculo de Moodle da 73.
+
+**Cómo lo hice.** Un script pulsaba las respuestas del test en la página. El paquete de la tabla lo importó el script de montaje. La importación desde los formularios de Moodle la probé aparte, con las mismas preguntas y con un paquete rehecho desde `ejemplos/`, ya con el arreglo.
+
+**Lo que no he probado.** Otros LMS, otras versiones de Moodle, la app móvil de Moodle y los vídeos de principio a fin.
